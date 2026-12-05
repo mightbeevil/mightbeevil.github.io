@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.HALFAND_1_1 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">HALFAND_1_1.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> Cipher.*;
+<A NAME="8"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="9"></A>
+<A NAME="10"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> HALFAND_1_1 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/Circuit.java.html">Circuit</A> {
+<A NAME="11"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S;
+<A NAME="12"></A>
+<A NAME="13"></A>    <FONT ID="Protected">protected</FONT> BigInteger[] gtt;
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Public">public</FONT> HALFAND_1_1() {
+<A NAME="16"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">1</FONT>, <FONT ID="IntegerLiteral">1</FONT>, <FONT ID="StringLiteral">"HALFAND"</FONT>);
+<A NAME="17"></A>    }
+<A NAME="18"></A>
+<A NAME="19"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/HALFAND_1_1.java.html">HALFAND_1_1</A> newInstance() {
+<A NAME="20"></A>    <FONT ID="If">if</FONT> (Circuit.isForGarbling)
+<A NAME="21"></A>        <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> <A HREF="../YaoGC/G_HALFAND_1_1.java.html">G_HALFAND_1_1</A>();
+<A NAME="22"></A>    <FONT ID="Else">else</FONT>
+<A NAME="23"></A>        <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> <A HREF="../YaoGC/E_HALFAND_1_1.java.html">E_HALFAND_1_1</A>();
+<A NAME="24"></A>    }
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> build() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="27"></A>    createInputWires();
+<A NAME="28"></A>    createOutputWires();
+<A NAME="29"></A>    }
+<A NAME="30"></A>
+<A NAME="31"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createInputWires() {
+<A NAME="32"></A>    <FONT ID="Super">super</FONT>.createInputWires();
+<A NAME="33"></A>
+<A NAME="34"></A>    inputWires[<FONT ID="IntegerLiteral">0</FONT>].addObserver(<FONT ID="This">this</FONT>, <FONT ID="New">new</FONT> <A HREF="../YaoGC/TransitiveObservable.java.html">TransitiveObservable.Socket</A>(inputWires, <FONT ID="IntegerLiteral">0</FONT>));
+<A NAME="35"></A>    }
+<A NAME="36"></A>
+<A NAME="37"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createOutputWires() {
+<A NAME="38"></A>    outputWires[<FONT ID="IntegerLiteral">0</FONT>] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>();
+<A NAME="39"></A>    }
+<A NAME="40"></A>
+<A NAME="41"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> compute() {
+<A NAME="42"></A>    <FONT ID="Int">int</FONT> input  = inputWires[<FONT ID="IntegerLiteral">0</FONT>].value;
+<A NAME="43"></A>
+<A NAME="44"></A>    outputWires[<FONT ID="IntegerLiteral">0</FONT>].value = input &amp; S;
+<A NAME="45"></A>    }
+<A NAME="46"></A>
+<A NAME="47"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execute() {
+<A NAME="48"></A>    S = OSWAP_2L_2L.S;
+<A NAME="49"></A>
+<A NAME="50"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWire  = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="51"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="If">if</FONT> (inWire.value != Wire.UNKNOWN_SIG) {
+<A NAME="54"></A>        compute();
+<A NAME="55"></A>    }
+<A NAME="56"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="57"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="58"></A>        outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="59"></A>
+<A NAME="60"></A>        execYao();
+<A NAME="61"></A>    }
+<A NAME="62"></A>    outWire.setReady();
+<A NAME="63"></A>    }
+<A NAME="64"></A>
+<A NAME="65"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Void">void</FONT> execYao();
+<A NAME="66"></A>
+<A NAME="67"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> sendGTT() {
+<A NAME="68"></A>        <FONT ID="Try">try</FONT> {
+<A NAME="69"></A>        <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="70"></A>        Utils.writeBigInteger(gtt[<FONT ID="IntegerLiteral">1</FONT>], bytelength, oos);
+<A NAME="71"></A>                
+<A NAME="72"></A>            oos.flush();
+<A NAME="73"></A>        }
+<A NAME="74"></A>        <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="75"></A>            e.printStackTrace();
+<A NAME="76"></A>            System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="77"></A>        }
+<A NAME="78"></A>    }
+<A NAME="79"></A>    
+<A NAME="80"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> receiveGTT() {
+<A NAME="81"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="82"></A>        gtt = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="83"></A>
+<A NAME="84"></A>        <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="85"></A>        gtt[<FONT ID="IntegerLiteral">0</FONT>] = BigInteger.ZERO;
+<A NAME="86"></A>        gtt[<FONT ID="IntegerLiteral">1</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="87"></A>    }
+<A NAME="88"></A>    <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="89"></A>        e.printStackTrace();
+<A NAME="90"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="91"></A>    }
+<A NAME="92"></A>    }
+<A NAME="93"></A>
+<A NAME="94"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> fillTruthTable() {
+<A NAME="95"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWire  = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="96"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="97"></A>
+<A NAME="98"></A>        BigInteger[] label = {inWire.lbl, Wire.conjugate(inWire.lbl)};
+<A NAME="99"></A>        <FONT ID="If">if</FONT> (inWire.invd == <FONT ID="True">true</FONT>) {
+<A NAME="100"></A>            BigInteger tmp = label[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="101"></A>            label[<FONT ID="IntegerLiteral">0</FONT>] = label[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="102"></A>            label[<FONT ID="IntegerLiteral">1</FONT>] = tmp;
+<A NAME="103"></A>        }
+<A NAME="104"></A>        
+<A NAME="105"></A>        <FONT ID="Int">int</FONT> k = outWire.serialNum;
+<A NAME="106"></A>
+<A NAME="107"></A>    gtt = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="108"></A>
+<A NAME="109"></A>    <FONT ID="Int">int</FONT> cIn = inWire.lbl.testBit(<FONT ID="IntegerLiteral">0</FONT>) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="110"></A>
+<A NAME="111"></A>    BigInteger[] lb = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="112"></A>    lb[    cIn &amp; S ] = Cipher.encrypt(label[cIn], k, BigInteger.ZERO);
+<A NAME="113"></A>    lb[<FONT ID="IntegerLiteral">1</FONT>- (cIn &amp; S)] = Wire.conjugate(lb[cIn &amp; S]);
+<A NAME="114"></A>
+<A NAME="115"></A>    <FONT ID="SingleLineComment">// if (S == 0) {
+<A NAME="116"></A></FONT>    <FONT ID="SingleLineComment">//     lb[0] = Cipher.encrypt(label[cIn], k, BigInteger.ZERO);
+<A NAME="117"></A></FONT>    <FONT ID="SingleLineComment">//     lb[1] = Wire.conjugate(lb[0]);
+<A NAME="118"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="119"></A></FONT>    <FONT ID="SingleLineComment">// else {
+<A NAME="120"></A></FONT>    <FONT ID="SingleLineComment">//     lb[cIn] = Cipher.encrypt(label[cIn], k, BigInteger.ZERO);
+<A NAME="121"></A></FONT>    <FONT ID="SingleLineComment">//     lb[1-cIn] = Wire.conjugate(lb[cIn]);
+<A NAME="122"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="123"></A></FONT>    outWire.lbl = lb[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="124"></A>
+<A NAME="125"></A>    gtt[<FONT ID="IntegerLiteral">0</FONT> ^ cIn] = lb[<FONT ID="IntegerLiteral">0</FONT>    ];
+<A NAME="126"></A>    gtt[<FONT ID="IntegerLiteral">1</FONT> ^ cIn] = lb[<FONT ID="IntegerLiteral">1</FONT> &amp; S];
+<A NAME="127"></A>
+<A NAME="128"></A>    <FONT ID="SingleLineComment">// if (S == 0) {
+<A NAME="129"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[0 ^ cIn] = lb[0];
+<A NAME="130"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[1 ^ cIn] = lb[0];
+<A NAME="131"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="132"></A></FONT>    <FONT ID="SingleLineComment">// else {
+<A NAME="133"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[0 ^ cIn] = lb[0];
+<A NAME="134"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[1 ^ cIn] = lb[1];
+<A NAME="135"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="136"></A></FONT>    }
+<A NAME="137"></A>
+<A NAME="138"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> encryptTruthTable() {
+<A NAME="139"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> inWire  = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="140"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="141"></A>
+<A NAME="142"></A>        BigInteger[] label = {inWire.lbl, Wire.conjugate(inWire.lbl)};
+<A NAME="143"></A>        <FONT ID="If">if</FONT> (inWire.invd == <FONT ID="True">true</FONT>) {
+<A NAME="144"></A>            BigInteger tmp = label[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="145"></A>            label[<FONT ID="IntegerLiteral">0</FONT>] = label[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="146"></A>            label[<FONT ID="IntegerLiteral">1</FONT>] = tmp;
+<A NAME="147"></A>        }
+<A NAME="148"></A>        
+<A NAME="149"></A>        <FONT ID="Int">int</FONT> k = outWire.serialNum;
+<A NAME="150"></A>
+<A NAME="151"></A>    <FONT ID="Int">int</FONT> cIn = inWire.lbl.testBit(<FONT ID="IntegerLiteral">0</FONT>) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="152"></A>
+<A NAME="153"></A>    <FONT ID="SingleLineComment">// if (cIn == 1)
+<A NAME="154"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[1] = Cipher.encrypt(label[0], k, gtt[1]);
+<A NAME="155"></A></FONT>    <FONT ID="SingleLineComment">// if (cIn == 0)
+<A NAME="156"></A></FONT>    <FONT ID="SingleLineComment">//     gtt[1] = Cipher.encrypt(label[1], k, gtt[1]);
+<A NAME="157"></A></FONT>
+<A NAME="158"></A>    gtt[<FONT ID="IntegerLiteral">1</FONT>] = Cipher.encrypt(label[<FONT ID="IntegerLiteral">1</FONT> ^ cIn], k, gtt[<FONT ID="IntegerLiteral">1</FONT>]);
+<A NAME="159"></A>    }
+<A NAME="160"></A>}</pre>
+</BODY>
+</HTML>

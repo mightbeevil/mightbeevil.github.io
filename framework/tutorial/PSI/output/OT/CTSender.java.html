@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.CTSender (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">CTSender.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> CTSender <FONT ID="Extends">extends</FONT> <A HREF="../OT/Sender.java.html">Sender</A> {
+<A NAME="7"></A>
+<A NAME="8"></A>    <FONT ID="Public">public</FONT> CTSender(<FONT ID="Int">int</FONT> numOfPairs, <FONT ID="Int">int</FONT> msgBitLength, 
+<A NAME="9"></A>          ObjectInputStream in, ObjectOutputStream out) {
+<A NAME="10"></A>    <FONT ID="Super">super</FONT>(numOfPairs, msgBitLength, in, out);
+<A NAME="11"></A>    }
+<A NAME="12"></A>
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger[][] msgPairs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="14"></A>    <FONT ID="Super">super</FONT>.execProtocol(msgPairs);
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="SingleLineComment">// receive choices
+<A NAME="17"></A></FONT>    BigInteger choices = (BigInteger) ois.readObject();
+<A NAME="18"></A>    <FONT ID="Int">int</FONT> numOfChoices = ois.readInt();
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="If">if</FONT> (numOfChoices != numOfPairs)
+<A NAME="21"></A>        <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Unmatched transfer sender and receiver: "</FONT> + 
+<A NAME="22"></A>                numOfChoices + <FONT ID="StringLiteral">" != "</FONT> + numOfPairs);
+<A NAME="23"></A>
+<A NAME="24"></A>    <FONT ID="SingleLineComment">// send messages
+<A NAME="25"></A></FONT>    BigInteger[] toSend = <FONT ID="New">new</FONT> BigInteger[numOfChoices];
+<A NAME="26"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfChoices; i++)
+<A NAME="27"></A>        toSend[i] = msgPairs[i][choices.testBit(i)? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="28"></A>    oos.writeObject(toSend);
+<A NAME="29"></A>    oos.flush();
+<A NAME="30"></A>    }
+<A NAME="31"></A>}
+<A NAME="32"></A></pre>
+</BODY>
+</HTML>

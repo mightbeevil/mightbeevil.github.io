@@ -1,0 +1,143 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.NPOTSender (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">NPOTSender.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher.Cipher</A>;
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> NPOTSender <FONT ID="Extends">extends</FONT> <A HREF="../OT/Sender.java.html">Sender</A> {
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="12"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> certainty = <FONT ID="IntegerLiteral">80</FONT>;
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> qLength = <FONT ID="IntegerLiteral">128</FONT>;
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> pLength = <FONT ID="IntegerLiteral">1024</FONT>;
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Private">private</FONT> BigInteger p, q, g, C, r;
+<A NAME="18"></A>    <FONT ID="Private">private</FONT> BigInteger Cr, gr;
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> NPOTSender(<FONT ID="Int">int</FONT> numOfPairs, <FONT ID="Int">int</FONT> msgBitLength,
+<A NAME="21"></A>              ObjectInputStream in, ObjectOutputStream out) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>(numOfPairs, msgBitLength, in, out);
+<A NAME="23"></A>
+<A NAME="24"></A>    StopWatch.pointTimeStamp(<FONT ID="StringLiteral">"right before NPOT public key generation"</FONT>);
+<A NAME="25"></A>    initialize();
+<A NAME="26"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"NPOT public key generation"</FONT>);
+<A NAME="27"></A>    }
+<A NAME="28"></A>
+<A NAME="29"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger[][] msgPairs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="30"></A>    <FONT ID="Super">super</FONT>.execProtocol(msgPairs);
+<A NAME="31"></A>
+<A NAME="32"></A>    step1();
+<A NAME="33"></A>    }
+<A NAME="34"></A>
+<A NAME="35"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> initialize() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="36"></A>    File keyfile = <FONT ID="New">new</FONT> File(<FONT ID="StringLiteral">"NPOTKey"</FONT>);
+<A NAME="37"></A>    <FONT ID="If">if</FONT> (keyfile.exists()) {
+<A NAME="38"></A>        FileInputStream fin = <FONT ID="New">new</FONT> FileInputStream(keyfile);
+<A NAME="39"></A>        ObjectInputStream fois = <FONT ID="New">new</FONT> ObjectInputStream(fin);
+<A NAME="40"></A>        
+<A NAME="41"></A>        C = (BigInteger) fois.readObject();
+<A NAME="42"></A>        p = (BigInteger) fois.readObject();
+<A NAME="43"></A>        q = (BigInteger) fois.readObject();
+<A NAME="44"></A>        g = (BigInteger) fois.readObject();
+<A NAME="45"></A>        gr = (BigInteger) fois.readObject();
+<A NAME="46"></A>        r = (BigInteger) fois.readObject();
+<A NAME="47"></A>        fois.close();
+<A NAME="48"></A>
+<A NAME="49"></A>        oos.writeObject(C);
+<A NAME="50"></A>        oos.writeObject(p);
+<A NAME="51"></A>        oos.writeObject(q);
+<A NAME="52"></A>        oos.writeObject(g);
+<A NAME="53"></A>        oos.writeObject(gr);
+<A NAME="54"></A>        oos.writeInt(msgBitLength);
+<A NAME="55"></A>        oos.flush();
+<A NAME="56"></A>
+<A NAME="57"></A>        Cr = C.modPow(r, p);
+<A NAME="58"></A>    }
+<A NAME="59"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="60"></A>        BigInteger rr;
+<A NAME="61"></A>
+<A NAME="62"></A>        <FONT ID="While">while</FONT> (<FONT ID="True">true</FONT>) {
+<A NAME="63"></A>        q = <FONT ID="New">new</FONT> BigInteger(qLength, certainty, rnd);
+<A NAME="64"></A>        rr = <FONT ID="New">new</FONT> BigInteger(pLength - q.bitLength(), rnd);
+<A NAME="65"></A>        p = q.multiply(rr).add(BigInteger.ONE);
+<A NAME="66"></A>        <FONT ID="If">if</FONT> (p.isProbablePrime(certainty)) {
+<A NAME="67"></A>            <FONT ID="While">while</FONT> (<FONT ID="True">true</FONT>) {
+<A NAME="68"></A>            g = (<FONT ID="New">new</FONT> BigInteger(qLength, rnd)).mod(q);
+<A NAME="69"></A>            <FONT ID="If">if</FONT> (g.modPow(BigInteger.valueOf(<FONT ID="IntegerLiteral">2</FONT>), p).equals(BigInteger.ONE) == <FONT ID="False">false</FONT>) {
+<A NAME="70"></A>                g = g.modPow(BigInteger.valueOf(<FONT ID="IntegerLiteral">2</FONT>), p);
+<A NAME="71"></A>                r = (<FONT ID="New">new</FONT> BigInteger(qLength, rnd)).mod(q);
+<A NAME="72"></A>                gr = g.modPow(r, p);
+<A NAME="73"></A>                BigInteger tmp = (<FONT ID="New">new</FONT> BigInteger(qLength, rnd)).mod(q);
+<A NAME="74"></A>                C = tmp.modPow(tmp, p);
+<A NAME="75"></A>
+<A NAME="76"></A>                oos.writeObject(C);
+<A NAME="77"></A>                oos.writeObject(p);
+<A NAME="78"></A>                oos.writeObject(q);
+<A NAME="79"></A>                oos.writeObject(g);
+<A NAME="80"></A>                oos.writeObject(gr);
+<A NAME="81"></A>                oos.writeInt(msgBitLength);
+<A NAME="82"></A>                oos.flush();
+<A NAME="83"></A>
+<A NAME="84"></A>                Cr = C.modPow(r, p);
+<A NAME="85"></A>
+<A NAME="86"></A>                FileOutputStream fout = <FONT ID="New">new</FONT> FileOutputStream(keyfile);
+<A NAME="87"></A>                ObjectOutputStream foos = <FONT ID="New">new</FONT> ObjectOutputStream(fout);
+<A NAME="88"></A>        
+<A NAME="89"></A>                foos.writeObject(C);
+<A NAME="90"></A>                foos.writeObject(p);
+<A NAME="91"></A>                foos.writeObject(q);
+<A NAME="92"></A>                foos.writeObject(g);
+<A NAME="93"></A>                foos.writeObject(gr);
+<A NAME="94"></A>                foos.writeObject(r);
+<A NAME="95"></A>
+<A NAME="96"></A>                foos.flush();
+<A NAME="97"></A>                foos.close();
+<A NAME="98"></A>
+<A NAME="99"></A>                <FONT ID="Return">return</FONT>;
+<A NAME="100"></A>            }
+<A NAME="101"></A>            }
+<A NAME="102"></A>        }
+<A NAME="103"></A>        }
+<A NAME="104"></A>
+<A NAME="105"></A>    }
+<A NAME="106"></A>    }
+<A NAME="107"></A>
+<A NAME="108"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> step1() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="109"></A>    BigInteger[] pk0 = (BigInteger[]) ois.readObject();
+<A NAME="110"></A>    BigInteger[] pk1 = <FONT ID="New">new</FONT> BigInteger[numOfPairs];
+<A NAME="111"></A>    BigInteger[][] msg = <FONT ID="New">new</FONT> BigInteger[numOfPairs][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="112"></A>
+<A NAME="113"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfPairs; i++) {
+<A NAME="114"></A>        pk0[i] = pk0[i].modPow(r, p);
+<A NAME="115"></A>        pk1[i] = Cr.multiply(pk0[i].modInverse(p)).mod(p);
+<A NAME="116"></A>
+<A NAME="117"></A>        msg[i][<FONT ID="IntegerLiteral">0</FONT>] = Cipher.encrypt(pk0[i], msgPairs[i][<FONT ID="IntegerLiteral">0</FONT>], msgBitLength);
+<A NAME="118"></A>        msg[i][<FONT ID="IntegerLiteral">1</FONT>] = Cipher.encrypt(pk1[i], msgPairs[i][<FONT ID="IntegerLiteral">1</FONT>], msgBitLength);
+<A NAME="119"></A>    }
+<A NAME="120"></A>
+<A NAME="121"></A>    oos.writeObject(msg);
+<A NAME="122"></A>    oos.flush();
+<A NAME="123"></A>    }
+<A NAME="124"></A>}</pre>
+</BODY>
+</HTML>

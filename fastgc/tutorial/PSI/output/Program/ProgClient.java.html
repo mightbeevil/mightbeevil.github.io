@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.ProgClient (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">ProgClient.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.net.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="7"></A><FONT ID="Import">import</FONT> OT.*;
+<A NAME="8"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="9"></A>
+<A NAME="10"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> ProgClient <FONT ID="Extends">extends</FONT> <A HREF="../Program/Program.java.html">Program</A> {
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> String serverIPname = <FONT ID="StringLiteral">"localhost"</FONT>;             <FONT ID="SingleLineComment">// server IP name
+<A NAME="13"></A></FONT>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT>    serverPort   = <FONT ID="IntegerLiteral">23456</FONT>;                   <FONT ID="SingleLineComment">// server port number
+<A NAME="14"></A></FONT>    <FONT ID="Private">private</FONT> Socket       sock         = <FONT ID="Null">null</FONT>;                    <FONT ID="SingleLineComment">// Socket object for communicating
+<A NAME="15"></A></FONT>
+<A NAME="16"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> otNumOfPairs;
+<A NAME="17"></A>    <FONT ID="Protected">protected</FONT> Receiver rcver;
+<A NAME="18"></A>
+<A NAME="19"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> run() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="20"></A>    create_socket_and_connect();
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>.run();
+<A NAME="23"></A>
+<A NAME="24"></A>    cleanup();
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> init() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="28"></A>    System.out.println(Program.iterCount);
+<A NAME="29"></A>    ProgCommon.oos.writeInt(Program.iterCount);
+<A NAME="30"></A>    ProgCommon.oos.flush();
+<A NAME="31"></A>
+<A NAME="32"></A>    <FONT ID="Super">super</FONT>.init();
+<A NAME="33"></A>    }
+<A NAME="34"></A>
+<A NAME="35"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> create_socket_and_connect() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="36"></A>    sock = <FONT ID="New">new</FONT> java.net.Socket(serverIPname, serverPort);          <FONT ID="SingleLineComment">// create socket and connect
+<A NAME="37"></A></FONT>    ProgCommon.oos  = <FONT ID="New">new</FONT> java.io.ObjectOutputStream(sock.getOutputStream());  
+<A NAME="38"></A>    ProgCommon.ois  = <FONT ID="New">new</FONT> java.io.ObjectInputStream(sock.getInputStream());
+<A NAME="39"></A>    }
+<A NAME="40"></A>
+<A NAME="41"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> cleanup() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="42"></A>    ProgCommon.oos.close();                                        <FONT ID="SingleLineComment">// close everything
+<A NAME="43"></A></FONT>    ProgCommon.ois.close();
+<A NAME="44"></A>    sock.close();
+<A NAME="45"></A>    }
+<A NAME="46"></A>
+<A NAME="47"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="48"></A>    Wire.labelBitLength = ProgCommon.ois.readInt();
+<A NAME="49"></A>    Circuit.isForGarbling = <FONT ID="False">false</FONT>;
+<A NAME="50"></A>    Circuit.setIOStream(ProgCommon.ois, ProgCommon.oos);
+<A NAME="51"></A>
+<A NAME="52"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"circuit preparation"</FONT>);
+<A NAME="53"></A>    }
+<A NAME="54"></A>
+<A NAME="55"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> initializeOT() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="56"></A>    ProgCommon.oos.writeInt(otNumOfPairs);
+<A NAME="57"></A>    ProgCommon.oos.flush();
+<A NAME="58"></A>
+<A NAME="59"></A>    rcver = <FONT ID="New">new</FONT> OTExtReceiver(otNumOfPairs, ProgCommon.ois, ProgCommon.oos);
+<A NAME="60"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"OT preparation"</FONT>);
+<A NAME="61"></A>    }
+<A NAME="62"></A>}</pre>
+</BODY>
+</HTML>

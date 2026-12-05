@@ -1,0 +1,303 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.State (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">State.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> State {
+<A NAME="9"></A>
+<A NAME="10"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Class">class</FONT> StaticWire {
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> <FONT ID="Int">int</FONT> value = Wire.UNKNOWN_SIG;
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> BigInteger lbl = <FONT ID="Null">null</FONT>;
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> <FONT ID="Boolean">boolean</FONT> invd = <FONT ID="False">false</FONT>;
+<A NAME="14"></A>
+<A NAME="15"></A>    StaticWire() {}
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> StaticWire(<FONT ID="Int">int</FONT> v) {
+<A NAME="18"></A>        value = v;
+<A NAME="19"></A>    }
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Public">public</FONT> StaticWire(BigInteger label) {
+<A NAME="22"></A>        lbl = label;
+<A NAME="23"></A>    }
+<A NAME="24"></A>    }
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="Public">public</FONT> StaticWire wires[];
+<A NAME="27"></A>    <FONT ID="Public">public</FONT> BigInteger plainValue = <FONT ID="Null">null</FONT>;  <FONT ID="SingleLineComment">// The non-negative integer the state object represents.
+<A NAME="28"></A></FONT>
+<A NAME="29"></A>    <FONT ID="Public">public</FONT> State(StaticWire[] ws) {
+<A NAME="30"></A>    wires = ws;
+<A NAME="31"></A>
+<A NAME="32"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; ws.length; i++) {
+<A NAME="33"></A>        <FONT ID="If">if</FONT> (ws[i].value == Wire.UNKNOWN_SIG) {
+<A NAME="34"></A>        plainValue = <FONT ID="Null">null</FONT>;
+<A NAME="35"></A>        <FONT ID="Return">return</FONT> ;
+<A NAME="36"></A>        }
+<A NAME="37"></A>    }
+<A NAME="38"></A>        
+<A NAME="39"></A>    plainValue = BigInteger.ZERO;
+<A NAME="40"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; ws.length; i++) {
+<A NAME="41"></A>        <FONT ID="If">if</FONT> (ws[i].value == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="42"></A>        plainValue = plainValue.setBit(i);
+<A NAME="43"></A>    }
+<A NAME="44"></A>    }
+<A NAME="45"></A>
+<A NAME="46"></A>    <FONT ID="Public">public</FONT> State(BigInteger v, <FONT ID="Int">int</FONT> length) {
+<A NAME="47"></A>    wires = <FONT ID="New">new</FONT> StaticWire[length];
+<A NAME="48"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; length; i++) {
+<A NAME="49"></A>        wires[i] = <FONT ID="New">new</FONT> StaticWire();
+<A NAME="50"></A>        wires[i].value = v.testBit(i) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="51"></A>    }
+<A NAME="52"></A>
+<A NAME="53"></A>    plainValue = v;
+<A NAME="54"></A>    }
+<A NAME="55"></A>
+<A NAME="56"></A>    <FONT ID="Private">private</FONT> State(<FONT ID="Int">int</FONT> length) {
+<A NAME="57"></A>    wires = <FONT ID="New">new</FONT> StaticWire[length];
+<A NAME="58"></A>    plainValue = <FONT ID="Null">null</FONT>;
+<A NAME="59"></A>    }
+<A NAME="60"></A>
+<A NAME="61"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> flattenStateArray(<A HREF="../YaoGC/State.java.html">State</A>[] as) {
+<A NAME="62"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(as.length * as[<FONT ID="IntegerLiteral">0</FONT>].wires.length);
+<A NAME="63"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; as.length; i++) 
+<A NAME="64"></A>            <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; as[<FONT ID="IntegerLiteral">0</FONT>].wires.length; j++) {
+<A NAME="65"></A>        res.wires[i*<FONT ID="IntegerLiteral">8</FONT>+j] = <FONT ID="New">new</FONT> StaticWire();
+<A NAME="66"></A>        res.wires[i*<FONT ID="IntegerLiteral">8</FONT>+j].value = as[i].wires[j].value;
+<A NAME="67"></A>            res.wires[i*<FONT ID="IntegerLiteral">8</FONT>+j].lbl = as[i].wires[j].lbl;
+<A NAME="68"></A>            res.wires[i*<FONT ID="IntegerLiteral">8</FONT>+j].invd = as[i].wires[j].invd;
+<A NAME="69"></A>        }
+<A NAME="70"></A>
+<A NAME="71"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="72"></A>    }
+<A NAME="73"></A>
+<A NAME="74"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> extractState(<A HREF="../YaoGC/State.java.html">State</A> s, <FONT ID="Int">int</FONT> start, <FONT ID="Int">int</FONT> end) {
+<A NAME="75"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(end-start);
+<A NAME="76"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; end-start; i++) {
+<A NAME="77"></A>        <FONT ID="SingleLineComment">// res.wires[i] = new StaticWire();
+<A NAME="78"></A></FONT>        <FONT ID="SingleLineComment">// res.wires[i].value = s.wires[i+start].value;
+<A NAME="79"></A></FONT>        <FONT ID="SingleLineComment">// res.wires[i].lbl = s.wires[i+start].lbl;
+<A NAME="80"></A></FONT>        <FONT ID="SingleLineComment">// res.wires[i].invd = s.wires[i+start].invd;
+<A NAME="81"></A></FONT>
+<A NAME="82"></A>        res.wires[i] = s.wires[i+start];
+<A NAME="83"></A>    }
+<A NAME="84"></A>
+<A NAME="85"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="86"></A>    }
+<A NAME="87"></A>
+<A NAME="88"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> fromWires(<A HREF="../YaoGC/Wire.java.html">Wire</A>[] ws) {
+<A NAME="89"></A>    <A HREF="../YaoGC/State.java.html">State.StaticWire</A>[] swires = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State.StaticWire</A>[ws.length];
+<A NAME="90"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; ws.length; i++) {
+<A NAME="91"></A>        swires[i] = <FONT ID="New">new</FONT> StaticWire();
+<A NAME="92"></A>        swires[i].value = ws[i].value;
+<A NAME="93"></A>        swires[i].lbl   = ws[i].lbl;
+<A NAME="94"></A>        swires[i].invd  = ws[i].invd;
+<A NAME="95"></A>    }
+<A NAME="96"></A>
+<A NAME="97"></A>    <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(swires);
+<A NAME="98"></A>    }
+<A NAME="99"></A>
+<A NAME="100"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> fromLabels(BigInteger[] lbs) {
+<A NAME="101"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(lbs.length);
+<A NAME="102"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; lbs.length; i++)
+<A NAME="103"></A>        res.wires[i] = <FONT ID="New">new</FONT> StaticWire(lbs[i]);
+<A NAME="104"></A>
+<A NAME="105"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="106"></A>    }
+<A NAME="107"></A>
+<A NAME="108"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> fromLabels(BigInteger[] lbs, <FONT ID="Int">int</FONT> begin, <FONT ID="Int">int</FONT> end) {
+<A NAME="109"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(end - begin);
+<A NAME="110"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = begin; i &lt; end; i++)
+<A NAME="111"></A>        res.wires[i-begin] = <FONT ID="New">new</FONT> StaticWire(lbs[i]);
+<A NAME="112"></A>
+<A NAME="113"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="114"></A>    }
+<A NAME="115"></A>
+<A NAME="116"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> fromConcatenation(<A HREF="../YaoGC/State.java.html">State</A> s1, <A HREF="../YaoGC/State.java.html">State</A> s2) {
+<A NAME="117"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(s1.getWidth() + s2.getWidth());
+<A NAME="118"></A>
+<A NAME="119"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; s1.getWidth(); i++) 
+<A NAME="120"></A>        res.wires[i] = s1.wires[i];
+<A NAME="121"></A>
+<A NAME="122"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; s2.getWidth(); i++) 
+<A NAME="123"></A>        res.wires[i+s1.getWidth()] = s2.wires[i];
+<A NAME="124"></A>
+<A NAME="125"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="126"></A>    }
+<A NAME="127"></A>
+<A NAME="128"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger toBigInteger(<A HREF="../YaoGC/State.java.html">State</A> s) {
+<A NAME="129"></A>    BigInteger res = BigInteger.ZERO;
+<A NAME="130"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; s.wires.length; i++) {
+<A NAME="131"></A>        <FONT ID="If">if</FONT> (s.wires[i].value == Wire.UNKNOWN_SIG) {
+<A NAME="132"></A>        <FONT ID="Return">return</FONT> <FONT ID="Null">null</FONT>;
+<A NAME="133"></A>        }
+<A NAME="134"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (s.wires[i].value == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="135"></A>        res = res.setBit(i);
+<A NAME="136"></A>    }
+<A NAME="137"></A>
+<A NAME="138"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="139"></A>    }
+<A NAME="140"></A>
+<A NAME="141"></A>    <FONT ID="Public">public</FONT> <FONT ID="Int">int</FONT> getWidth() {
+<A NAME="142"></A>    <FONT ID="Return">return</FONT> wires.length;
+<A NAME="143"></A>    }
+<A NAME="144"></A>
+<A NAME="145"></A>    <FONT ID="MultiLineComment">/*
+<A NAME="146"></A>     * Return "true" ONLY IF it is CERTAIN that the value denoted
+<A NAME="147"></A>     * by "this" object is larger than that denoted by "s". Namely, if
+<A NAME="148"></A>     * "false" is returned, it is still possible that ("this" &gt; "s").
+<A NAME="149"></A>     */</FONT>
+<A NAME="150"></A>    <FONT ID="SingleLineComment">// public boolean largerThan(State s) {
+<A NAME="151"></A></FONT>    <FONT ID="SingleLineComment">//  if (plainValue != null &amp;&amp; s.plainValue != null)
+<A NAME="152"></A></FONT>    <FONT ID="SingleLineComment">//      return plainValue.compareTo(s.plainValue) &gt; 0;
+<A NAME="153"></A></FONT>
+<A NAME="154"></A>    <FONT ID="SingleLineComment">//  // if (highestBit() &gt; s.highestBit())
+<A NAME="155"></A></FONT>    <FONT ID="SingleLineComment">//  //     return true;
+<A NAME="156"></A></FONT>        
+<A NAME="157"></A>    <FONT ID="SingleLineComment">//  // if (highestBit() &lt; s.highestBit())
+<A NAME="158"></A></FONT>    <FONT ID="SingleLineComment">//  //     return false;
+<A NAME="159"></A></FONT>
+<A NAME="160"></A>    <FONT ID="SingleLineComment">//  // for (int i = wires.length-1; i &gt;= 0; i--) 
+<A NAME="161"></A></FONT>    <FONT ID="SingleLineComment">//  //     if (wires[i].value == 1 &amp;&amp; s.wires[i].value == 1)
+<A NAME="162"></A></FONT>    <FONT ID="SingleLineComment">//  //  continue ;
+<A NAME="163"></A></FONT>    <FONT ID="SingleLineComment">//  //     else if (wires[i].value == 0 &amp;&amp; s.wires[i].value == 0)
+<A NAME="164"></A></FONT>    <FONT ID="SingleLineComment">//  //  continue ;
+<A NAME="165"></A></FONT>    <FONT ID="SingleLineComment">//  //     else if (wires[i].value == 1 &amp;&amp; s.wires[i].value == 0)
+<A NAME="166"></A></FONT>    <FONT ID="SingleLineComment">//  //  return true;
+<A NAME="167"></A></FONT>    <FONT ID="SingleLineComment">//  //     else if (wires[i].value == 0 &amp;&amp; s.wires[i].value == 1)
+<A NAME="168"></A></FONT>    <FONT ID="SingleLineComment">//  //  return false;
+<A NAME="169"></A></FONT>    <FONT ID="SingleLineComment">//  //     else
+<A NAME="170"></A></FONT>    <FONT ID="SingleLineComment">//  //  return false; // because the relation is unclear.
+<A NAME="171"></A></FONT>
+<A NAME="172"></A>    <FONT ID="SingleLineComment">//  // Exception e = new Exception("Should never run here.");
+<A NAME="173"></A></FONT>    <FONT ID="SingleLineComment">//  // e.printStackTrace();
+<A NAME="174"></A></FONT>    <FONT ID="SingleLineComment">//  // System.exit(1);
+<A NAME="175"></A></FONT>
+<A NAME="176"></A>    <FONT ID="SingleLineComment">//  return false; // this line should never be reached.
+<A NAME="177"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="178"></A></FONT>
+<A NAME="179"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> signExtend(<A HREF="../YaoGC/State.java.html">State</A> s, <FONT ID="Int">int</FONT> width) {
+<A NAME="180"></A>    <FONT ID="If">if</FONT> (s.getWidth() &gt; width) {
+<A NAME="181"></A>        (<FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"s is already wider than width."</FONT>)).printStackTrace();
+<A NAME="182"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="183"></A>    }
+<A NAME="184"></A>    <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (s.getWidth() == width)
+<A NAME="185"></A>        <FONT ID="Return">return</FONT> s;
+<A NAME="186"></A>
+<A NAME="187"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(width);
+<A NAME="188"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; width; i++)
+<A NAME="189"></A>        <FONT ID="If">if</FONT> (i &lt; s.wires.length)
+<A NAME="190"></A>        res.wires[i] = s.wires[i];
+<A NAME="191"></A>        <FONT ID="Else">else</FONT>
+<A NAME="192"></A>        res.wires[i] = s.wires[s.wires.length-<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="193"></A>
+<A NAME="194"></A>    res.plainValue = s.plainValue;
+<A NAME="195"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="196"></A>    }
+<A NAME="197"></A>
+<A NAME="198"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <A HREF="../YaoGC/State.java.html">State</A> concatenate(<A HREF="../YaoGC/State.java.html">State</A> s1, <A HREF="../YaoGC/State.java.html">State</A> s2) {
+<A NAME="199"></A>    <FONT ID="Int">int</FONT> width = s1.getWidth() + s2.getWidth();
+<A NAME="200"></A>    <A HREF="../YaoGC/State.java.html">State</A> res = <FONT ID="New">new</FONT> <A HREF="../YaoGC/State.java.html">State</A>(width);
+<A NAME="201"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; width; i++)
+<A NAME="202"></A>        <FONT ID="If">if</FONT> (i &lt; s2.wires.length)
+<A NAME="203"></A>        res.wires[i] = s2.wires[i];
+<A NAME="204"></A>        <FONT ID="Else">else</FONT>
+<A NAME="205"></A>        res.wires[i] = s1.wires[i-s2.wires.length];
+<A NAME="206"></A>
+<A NAME="207"></A>    <FONT ID="If">if</FONT> (s1.plainValue == <FONT ID="Null">null</FONT> || s2.plainValue == <FONT ID="Null">null</FONT>)
+<A NAME="208"></A>        res.plainValue = <FONT ID="Null">null</FONT>;
+<A NAME="209"></A>    <FONT ID="Else">else</FONT>
+<A NAME="210"></A>        res.plainValue = s1.plainValue.shiftLeft(s2.getWidth()).xor(s2.plainValue);
+<A NAME="211"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="212"></A>    }
+<A NAME="213"></A>
+<A NAME="214"></A>    <FONT ID="Public">public</FONT> BigInteger[] toLabels() {
+<A NAME="215"></A>    BigInteger[] res = <FONT ID="New">new</FONT> BigInteger[getWidth()];
+<A NAME="216"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; res.length; i++)
+<A NAME="217"></A>        res[i] = wires[i].lbl;
+<A NAME="218"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="219"></A>    }
+<A NAME="220"></A>
+<A NAME="221"></A>    <FONT ID="MultiLineComment">/*
+<A NAME="222"></A>     * Return the highest bit that is potentially "1".
+<A NAME="223"></A>     */</FONT>
+<A NAME="224"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> highestBit() {
+<A NAME="225"></A>    <FONT ID="If">if</FONT> (plainValue != <FONT ID="Null">null</FONT>)
+<A NAME="226"></A>        <FONT ID="Return">return</FONT> plainValue.bitCount();
+<A NAME="227"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="228"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = wires.length-<FONT ID="IntegerLiteral">1</FONT>; i &gt;= <FONT ID="IntegerLiteral">0</FONT>; i--) {
+<A NAME="229"></A>        <FONT ID="If">if</FONT> (wires[i].value == <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="230"></A>            <FONT ID="Continue">continue</FONT>;
+<A NAME="231"></A>        <FONT ID="Else">else</FONT> 
+<A NAME="232"></A>            <FONT ID="Return">return</FONT> i;
+<A NAME="233"></A>        }
+<A NAME="234"></A>        
+<A NAME="235"></A>        Exception e = <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Should never run here."</FONT>);
+<A NAME="236"></A>        e.printStackTrace();
+<A NAME="237"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="238"></A>        <FONT ID="Return">return</FONT> -<FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="239"></A>    }
+<A NAME="240"></A>    }
+<A NAME="241"></A>
+<A NAME="242"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> debugPrint(String msg) {
+<A NAME="243"></A>    System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] STATE:"</FONT> + plainValue + <FONT ID="StringLiteral">"\t"</FONT>);
+<A NAME="244"></A>
+<A NAME="245"></A>    BigInteger[] lbs = <FONT ID="New">new</FONT> BigInteger[wires.length];
+<A NAME="246"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; lbs.length; i++) {
+<A NAME="247"></A>        <FONT ID="If">if</FONT> (wires[i].value != Wire.UNKNOWN_SIG)
+<A NAME="248"></A>        lbs[i] = BigInteger.valueOf(wires[i].value);
+<A NAME="249"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (wires[i].invd == <FONT ID="False">false</FONT>)
+<A NAME="250"></A>        lbs[i] = wires[i].lbl;
+<A NAME="251"></A>        <FONT ID="Else">else</FONT>
+<A NAME="252"></A>        lbs[i] = Wire.conjugate(wires[i].lbl);
+<A NAME="253"></A>    }
+<A NAME="254"></A>
+<A NAME="255"></A>    Wire.printLabels(msg, lbs);
+<A NAME="256"></A>    <FONT ID="If">if</FONT> (Circuit.isForGarbling)
+<A NAME="257"></A>        Wire.printConjuLabels(msg, lbs);
+<A NAME="258"></A>
+<A NAME="259"></A>    System.out.println();
+<A NAME="260"></A>    }
+<A NAME="261"></A>
+<A NAME="262"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> debugPrint(String msg, <FONT ID="Int">int</FONT> start, <FONT ID="Int">int</FONT> end) {
+<A NAME="263"></A>    System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] STATE:"</FONT> + plainValue + <FONT ID="StringLiteral">"\t"</FONT>);
+<A NAME="264"></A>
+<A NAME="265"></A>    BigInteger[] lbs = <FONT ID="New">new</FONT> BigInteger[end - start];
+<A NAME="266"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; end-start; i++) {
+<A NAME="267"></A>        <FONT ID="If">if</FONT> (wires[i+start].value != Wire.UNKNOWN_SIG)
+<A NAME="268"></A>        lbs[i] = BigInteger.valueOf(wires[i+start].value);
+<A NAME="269"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (wires[i+start].invd == <FONT ID="False">false</FONT>)
+<A NAME="270"></A>        lbs[i] = wires[i+start].lbl;
+<A NAME="271"></A>        <FONT ID="Else">else</FONT>
+<A NAME="272"></A>        lbs[i] = Wire.conjugate(wires[i+start].lbl);
+<A NAME="273"></A>    }
+<A NAME="274"></A>
+<A NAME="275"></A>    Wire.printLabels(msg, lbs);
+<A NAME="276"></A>    <FONT ID="If">if</FONT> (Circuit.isForGarbling)
+<A NAME="277"></A>        Wire.printConjuLabels(msg, lbs);
+<A NAME="278"></A>
+<A NAME="279"></A>    System.out.println();
+<A NAME="280"></A>    }
+<A NAME="281"></A>
+<A NAME="282"></A>}
+<A NAME="283"></A>
+<A NAME="284"></A></pre>
+</BODY>
+</HTML>

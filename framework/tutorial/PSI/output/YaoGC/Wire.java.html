@@ -1,0 +1,155 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Wire (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Wire.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> Wire <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/TransitiveObservable.java.html">TransitiveObservable</A> {
+<A NAME="9"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> UNKNOWN_SIG = -<FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="SingleLineComment">// These four fields are for garbling
+<A NAME="12"></A></FONT>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> K = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="14"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> labelBitLength;    <FONT ID="SingleLineComment">// 79 bit for label; 1 bit for encoded permutation
+<A NAME="15"></A></FONT>
+<A NAME="16"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger R;
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> serialNum;
+<A NAME="19"></A>    <FONT ID="Public">public</FONT> <FONT ID="Int">int</FONT> value = UNKNOWN_SIG;
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> BigInteger lbl;
+<A NAME="21"></A>    <FONT ID="Public">public</FONT> <FONT ID="Boolean">boolean</FONT> invd = <FONT ID="False">false</FONT>;
+<A NAME="22"></A>
+<A NAME="23"></A>    <FONT ID="Public">public</FONT> Wire() {
+<A NAME="24"></A>    serialNum = K++;
+<A NAME="25"></A>    lbl = <FONT ID="New">new</FONT> BigInteger(labelBitLength, rnd);
+<A NAME="26"></A>    <FONT ID="SingleLineComment">// lbl = lbl.clearBit(0);
+<A NAME="27"></A></FONT>    }
+<A NAME="28"></A>
+<A NAME="29"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> reset() {
+<A NAME="30"></A>    lbl = <FONT ID="New">new</FONT> BigInteger(labelBitLength, rnd);
+<A NAME="31"></A>    <FONT ID="SingleLineComment">// lbl = lbl.clearBit(0);
+<A NAME="32"></A></FONT>    }
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger[] newLabelPair() {
+<A NAME="35"></A>    BigInteger[] res = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="36"></A>    res[<FONT ID="IntegerLiteral">0</FONT>] = <FONT ID="New">new</FONT> BigInteger(labelBitLength, rnd);
+<A NAME="37"></A>    <FONT ID="SingleLineComment">// res[0] = res[0].clearBit(0); 
+<A NAME="38"></A></FONT>    res[<FONT ID="IntegerLiteral">1</FONT>] = conjugate(res[<FONT ID="IntegerLiteral">0</FONT>]);
+<A NAME="39"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="40"></A>    }
+<A NAME="41"></A>    
+<A NAME="42"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger conjugate(BigInteger label) {
+<A NAME="43"></A>    <FONT ID="If">if</FONT> (label == <FONT ID="Null">null</FONT>)
+<A NAME="44"></A>        <FONT ID="Return">return</FONT> <FONT ID="Null">null</FONT>;
+<A NAME="45"></A>
+<A NAME="46"></A>    <FONT ID="Return">return</FONT> label.xor(R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>));
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> setLabel(BigInteger label) {
+<A NAME="50"></A>    lbl = label;
+<A NAME="51"></A>    }
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> setReady() {
+<A NAME="54"></A>    setChanged();
+<A NAME="55"></A>    notifyObservers();
+<A NAME="56"></A>    }
+<A NAME="57"></A>
+<A NAME="58"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> connectTo(<A HREF="../YaoGC/Wire.java.html">Wire</A>[] ws, <FONT ID="Int">int</FONT> idx) {
+<A NAME="59"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> w = ws[idx];
+<A NAME="60"></A>
+<A NAME="61"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; w.observers.size(); i++) {
+<A NAME="62"></A>        <A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A> ob = w.observers.get(i);
+<A NAME="63"></A>        <A HREF="../YaoGC/TransitiveObservable.java.html">TransitiveObservable.Socket</A> s = w.exports.get(i);
+<A NAME="64"></A>        <FONT ID="This">this</FONT>.addObserver(ob, s);
+<A NAME="65"></A>        s.updateSocket(<FONT ID="This">this</FONT>);
+<A NAME="66"></A>    }
+<A NAME="67"></A>
+<A NAME="68"></A>    w.deleteObservers();
+<A NAME="69"></A>    ws[idx] = <FONT ID="This">this</FONT>;
+<A NAME="70"></A>    }
+<A NAME="71"></A>
+<A NAME="72"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> fixWire(<FONT ID="Int">int</FONT> v) {
+<A NAME="73"></A>    <FONT ID="This">this</FONT>.value = v;
+<A NAME="74"></A>    
+<A NAME="75"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="This">this</FONT>.observers.size(); i++) {
+<A NAME="76"></A>        <A HREF="../YaoGC/Circuit.java.html">Circuit</A> c = (<A HREF="../YaoGC/Circuit.java.html">Circuit</A>) <FONT ID="This">this</FONT>.observers.get(i);
+<A NAME="77"></A>        c.inDegree--;
+<A NAME="78"></A>        <FONT ID="If">if</FONT> (c.inDegree == <FONT ID="IntegerLiteral">0</FONT>) {
+<A NAME="79"></A>        c.compute();
+<A NAME="80"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; c.outDegree; j++)
+<A NAME="81"></A>            c.outputWires[j].fixWire(c.outputWires[j].value);
+<A NAME="82"></A>        }
+<A NAME="83"></A>    }
+<A NAME="84"></A>    }
+<A NAME="85"></A>
+<A NAME="86"></A>    <FONT ID="SingleLineComment">// protected static BigInteger getNonce(BigInteger lp) {
+<A NAME="87"></A></FONT>    <FONT ID="SingleLineComment">//  return lp.shiftRight(1);
+<A NAME="88"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="89"></A></FONT>
+<A NAME="90"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> getLSB(BigInteger lp) {
+<A NAME="91"></A>    <FONT ID="Return">return</FONT> lp.testBit(<FONT ID="IntegerLiteral">0</FONT>) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="92"></A>    }
+<A NAME="93"></A>
+<A NAME="94"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printLabel(String msg, BigInteger lbl) {
+<A NAME="95"></A>    <FONT ID="If">if</FONT> (lbl == <FONT ID="Null">null</FONT>)
+<A NAME="96"></A>        System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] null"</FONT>);
+<A NAME="97"></A>    <FONT ID="Else">else</FONT>
+<A NAME="98"></A>        System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] "</FONT> + lbl.toString(<FONT ID="IntegerLiteral">16</FONT>));
+<A NAME="99"></A>    }
+<A NAME="100"></A>
+<A NAME="101"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printConjuLabel(String msg, BigInteger lbl) {
+<A NAME="102"></A>    <FONT ID="If">if</FONT> (lbl == <FONT ID="Null">null</FONT>)
+<A NAME="103"></A>        System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] null"</FONT>);
+<A NAME="104"></A>    <FONT ID="Else">else</FONT>
+<A NAME="105"></A>        System.out.println(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] "</FONT> + conjugate(lbl).toString(<FONT ID="IntegerLiteral">16</FONT>));
+<A NAME="106"></A>    }
+<A NAME="107"></A>
+<A NAME="108"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printLabels(String msg, BigInteger[] lbs) {
+<A NAME="109"></A>    System.out.print(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] "</FONT>);
+<A NAME="110"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; lbs.length; i++) {
+<A NAME="111"></A>        <FONT ID="If">if</FONT> (lbs[i] == <FONT ID="Null">null</FONT>)
+<A NAME="112"></A>        System.out.print(<FONT ID="StringLiteral">"null"</FONT>);
+<A NAME="113"></A>        <FONT ID="Else">else</FONT>
+<A NAME="114"></A>        System.out.print(lbs[i].toString(<FONT ID="IntegerLiteral">16</FONT>));
+<A NAME="115"></A>        <FONT ID="If">if</FONT> (i != lbs.length-<FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="116"></A>        System.out.print(<FONT ID="StringLiteral">", "</FONT>);
+<A NAME="117"></A>        <FONT ID="Else">else</FONT>
+<A NAME="118"></A>        System.out.println();
+<A NAME="119"></A>    }
+<A NAME="120"></A>    }
+<A NAME="121"></A>
+<A NAME="122"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printConjuLabels(String msg, BigInteger[] lbs) {
+<A NAME="123"></A>    System.out.print(<FONT ID="StringLiteral">"["</FONT> + msg + <FONT ID="StringLiteral">"] "</FONT>);
+<A NAME="124"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; lbs.length; i++) {
+<A NAME="125"></A>        <FONT ID="If">if</FONT> (lbs[i] == <FONT ID="Null">null</FONT>)
+<A NAME="126"></A>        System.out.print(<FONT ID="StringLiteral">"null"</FONT>);
+<A NAME="127"></A>        <FONT ID="Else">else</FONT>
+<A NAME="128"></A>        System.out.print(conjugate(lbs[i]).toString(<FONT ID="IntegerLiteral">16</FONT>));
+<A NAME="129"></A>        <FONT ID="If">if</FONT> (i != lbs.length-<FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="130"></A>        System.out.print(<FONT ID="StringLiteral">", "</FONT>);
+<A NAME="131"></A>        <FONT ID="Else">else</FONT>
+<A NAME="132"></A>        System.out.println();
+<A NAME="133"></A>    }
+<A NAME="134"></A>    }
+<A NAME="135"></A>}
+<A NAME="136"></A></pre>
+</BODY>
+</HTML>

@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.XOR_2_1 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">XOR_2_1.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> XOR_2_1 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/SimpleCircuit_2_1.java.html">SimpleCircuit_2_1</A> {
+<A NAME="10"></A>    <FONT ID="Public">public</FONT> XOR_2_1() {
+<A NAME="11"></A>    <FONT ID="Super">super</FONT>(<FONT ID="StringLiteral">"XOR_2_1"</FONT>);
+<A NAME="12"></A>    }
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> compute() {
+<A NAME="15"></A>    <FONT ID="Int">int</FONT> left  = inputWires[<FONT ID="IntegerLiteral">0</FONT>].value;
+<A NAME="16"></A>    <FONT ID="Int">int</FONT> right = inputWires[<FONT ID="IntegerLiteral">1</FONT>].value;
+<A NAME="17"></A>
+<A NAME="18"></A>    outputWires[<FONT ID="IntegerLiteral">0</FONT>].value = left ^ right;
+<A NAME="19"></A>    }
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execute() {
+<A NAME="22"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="23"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="24"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="If">if</FONT> (inWireL.value != Wire.UNKNOWN_SIG &amp;&amp; inWireR.value != Wire.UNKNOWN_SIG) {
+<A NAME="27"></A>        compute();
+<A NAME="28"></A>    }
+<A NAME="29"></A>    <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (inWireL.value != Wire.UNKNOWN_SIG) {
+<A NAME="30"></A>        <FONT ID="If">if</FONT> (inWireL.value == <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="31"></A>        outWire.invd = inWireR.invd;
+<A NAME="32"></A>        <FONT ID="Else">else</FONT>
+<A NAME="33"></A>        outWire.invd = !inWireR.invd;
+<A NAME="34"></A>
+<A NAME="35"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="36"></A>        outWire.setLabel(inWireR.lbl);
+<A NAME="37"></A>    }
+<A NAME="38"></A>    <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (inWireR.value != Wire.UNKNOWN_SIG) {
+<A NAME="39"></A>        <FONT ID="If">if</FONT> (inWireR.value == <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="40"></A>        outWire.invd = inWireL.invd;
+<A NAME="41"></A>        <FONT ID="Else">else</FONT>
+<A NAME="42"></A>        outWire.invd = !inWireL.invd;
+<A NAME="43"></A>
+<A NAME="44"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="45"></A>        outWire.setLabel(inWireL.lbl);
+<A NAME="46"></A>    }
+<A NAME="47"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="48"></A>        <FONT ID="If">if</FONT> (collapse()) {
+<A NAME="49"></A>
+<A NAME="50"></A>        }
+<A NAME="51"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="52"></A>        BigInteger l = inWireL.lbl;
+<A NAME="53"></A>        BigInteger r = inWireR.lbl;
+<A NAME="54"></A>    
+<A NAME="55"></A>        BigInteger out = l.xor(r);
+<A NAME="56"></A>    
+<A NAME="57"></A>        outWire.invd = inWireL.invd ^ inWireR.invd;
+<A NAME="58"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="59"></A>        outWire.setLabel(out);
+<A NAME="60"></A>        }
+<A NAME="61"></A>    }
+<A NAME="62"></A>
+<A NAME="63"></A>    <FONT ID="SingleLineComment">// System.out.print("XOR: " + Color.blue);
+<A NAME="64"></A></FONT>    <FONT ID="SingleLineComment">// if (inWireL.value == Wire.UNKNOWN_SIG) 
+<A NAME="65"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print("(" + 
+<A NAME="66"></A></FONT>    <FONT ID="SingleLineComment">//           ((!inWireL.invd) ? 
+<A NAME="67"></A></FONT>    <FONT ID="SingleLineComment">//            (inWireL.lbl + ", " + Wire.conjugate(inWireL.lbl)) :
+<A NAME="68"></A></FONT>    <FONT ID="SingleLineComment">//            (Wire.conjugate(inWireL.lbl) + ", " + inWireL.lbl))
+<A NAME="69"></A></FONT>    <FONT ID="SingleLineComment">//           + ") XOR ");
+<A NAME="70"></A></FONT>    <FONT ID="SingleLineComment">// else
+<A NAME="71"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print(inWireL.value + " XOR ");
+<A NAME="72"></A></FONT>
+<A NAME="73"></A>    <FONT ID="SingleLineComment">// if (inWireR.value == Wire.UNKNOWN_SIG)
+<A NAME="74"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print("(" + 
+<A NAME="75"></A></FONT>    <FONT ID="SingleLineComment">//           ((!inWireR.invd) ? 
+<A NAME="76"></A></FONT>    <FONT ID="SingleLineComment">//            (inWireR.lbl + ", " + Wire.conjugate(inWireR.lbl)) :
+<A NAME="77"></A></FONT>    <FONT ID="SingleLineComment">//            (Wire.conjugate(inWireR.lbl) + ", " + inWireR.lbl))
+<A NAME="78"></A></FONT>    <FONT ID="SingleLineComment">//           + ") = ");
+<A NAME="79"></A></FONT>    <FONT ID="SingleLineComment">// else
+<A NAME="80"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print(inWireR.value + " = ");
+<A NAME="81"></A></FONT>
+<A NAME="82"></A>    <FONT ID="SingleLineComment">// if (outWire.value == Wire.UNKNOWN_SIG)
+<A NAME="83"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print("(" + 
+<A NAME="84"></A></FONT>    <FONT ID="SingleLineComment">//           ((!outWire.invd) ? 
+<A NAME="85"></A></FONT>    <FONT ID="SingleLineComment">//            (outWire.lbl + ", " + Wire.conjugate(outWire.lbl)) :
+<A NAME="86"></A></FONT>    <FONT ID="SingleLineComment">//            (Wire.conjugate(outWire.lbl) + ", " + outWire.lbl))
+<A NAME="87"></A></FONT>    <FONT ID="SingleLineComment">//           + ").");
+<A NAME="88"></A></FONT>    <FONT ID="SingleLineComment">// else
+<A NAME="89"></A></FONT>    <FONT ID="SingleLineComment">//     System.out.print(outWire.value + ".");
+<A NAME="90"></A></FONT>    <FONT ID="SingleLineComment">// System.out.println(Color.black);
+<A NAME="91"></A></FONT>
+<A NAME="92"></A>    outWire.setReady();
+<A NAME="93"></A>    }
+<A NAME="94"></A>
+<A NAME="95"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Boolean">boolean</FONT> collapse() {
+<A NAME="96"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="97"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="98"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="99"></A>
+<A NAME="100"></A>        <FONT ID="If">if</FONT> (inWireL.lbl.equals(inWireR.lbl)) {
+<A NAME="101"></A>            <FONT ID="If">if</FONT> (inWireL.invd == inWireR.invd) {
+<A NAME="102"></A>            outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="103"></A>            outWire.value = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="104"></A>            }
+<A NAME="105"></A>            <FONT ID="Else">else</FONT> {
+<A NAME="106"></A>            outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="107"></A>            outWire.value = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="108"></A>            }
+<A NAME="109"></A>
+<A NAME="110"></A>            <FONT ID="Return">return</FONT> <FONT ID="True">true</FONT>;
+<A NAME="111"></A>        }
+<A NAME="112"></A>
+<A NAME="113"></A>        <FONT ID="Return">return</FONT> <FONT ID="False">false</FONT>;
+<A NAME="114"></A>    }
+<A NAME="115"></A>
+<A NAME="116"></A>    <FONT ID="SingleLineComment">// Never used for XOR gate.
+<A NAME="117"></A></FONT>    <FONT ID="Protected">protected</FONT> <FONT ID="Boolean">boolean</FONT> shortCut() {<FONT ID="Return">return</FONT> <FONT ID="False">false</FONT>;}
+<A NAME="118"></A>    <FONT ID="SingleLineComment">// Never used for XOR gate.
+<A NAME="119"></A></FONT>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> fillTruthTable() {}
+<A NAME="120"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execYao() {}
+<A NAME="121"></A>}
+<A NAME="122"></A></pre>
+</BODY>
+</HTML>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="preheader.html"-->
+<title>Might Be Evil - Mobile Secure Computation</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+		<div>
+<h1><font size="+4">
+Secure Computation<br>
+on Smartphones</font>
+</h1>
+<p>
+
+Secure two-party computation has been an interesting theoretical concept
+for decades, but until recently has been considered too expensive for
+practical applications.  With significant advances in the design and
+implementation of secure protocols, secure computation is becoming
+feasible in practice. However, with the notable exceptions of biometric
+identification and secure auctions, the research community has
+historically struggled to find realistic and useful applications for
+secure computation. In this work, we explore new opportunities
+implementing secure computing applications on rapidly evolving mobile
+computing platforms. Through a series of Android applications, we
+demonstrate the feasibility and power of secure computation protocols in
+this new domain.
+
+<h2>Applications</h2>
+
+
+<h3><a href="http://www.mightbeevil.com/contacts/">CommonContacts</a></h3>
+<a href="CommonContacts.apk"><img width=200 src="CommonContacts.png"
+align="left" alt="CommonContacts"></a>
+
+The <a href="http://www.mightbeevil.com/contacts/">CommonContacts</a> app allows two people to discover that mutual
+contacts while protecting the rest of their contact list. Since the
+state space for this application is large (10<sup>10</sup> for phone
+numbers and even greater for email addresses) we use an efficient private set
+intersection scheme that we developed that we have dubbed
+<em>Sort-Compare-Shuffle</em> (SCS).  At the end of the protocol, both
+devices display the matching contacts.  
+</p>
+<p>
+
+To install visit our <a
+href="https://market.android.com/details?id=edu.virginia.cs.secgrp.seccomp.contacts2">Android
+Market page</a>.  Or, install from our site (your device must be set up
+to allow applications from unknown sources) by downloading <a href="CommonContacts.apk"><em>CommonContacts.apk</em></a> or scanning this barcode:
+<center>
+<img
+src="http://qrcode.kaywa.com/img.php?s=6&d=%2Fhttp%3A%2F%2Fmightbeevil.org%2Fmobile%2FCommonContacts.apk"
+alt="qrcode"  align="center" />
+</center>
+
+
+<h3>FavoritePapers</h3>
+<a href="FavoritePapers.apk"><img src="BestPapers.png" width=200 alt="FavoritePapers" align="left"></a>
+
+The FavoritePapers apps allows two users to see what papers they both
+liked, without revealing the unshared selections. Since the element
+space of the intersection is small, we use a bit-vector-AND-based scheme
+to perform the comparison.  Each "liked" paper is represented as a
+<b>1</b> in the bit-vector. We AND the two bit-vectors together to
+generate the desired output. For larger element spaces (e.g., >
+2<sup>20</sup>), the AND-based scheme is impractical as the vector grows
+exponentially in the number of bits used to denote the input, but for
+small input spaces like this one it is very efficient.
+</p>
+<p>
+To install, download <a
+href="BestPapers.apk"><em>FavoritePapers.apk</em></a> or scan this barcode:
+<center>
+<img
+src="http://qrcode.kaywa.com/img.php?s=6&d=http%3A%2F%2Fwww.mightbeevil.com%2Fmobile%2FFavoritePapers.apk"
+alt="qrcode"/ align="center">
+</center>
+</p>
+<p>
+<h3>Paper</h3>
+
+This paper describes our vision for privacy-preserving applications on
+smartphones:
+<blockquote>
+Yan Huang, Peter Chapman, and David Evans.  
+<em><a
+href="http://www.cs.virginia.edu/evans/pubs/hotsec2011/">Privacy-Preserving
+Applications on Smartphones</a></em>.
+<a
+href="http://www.usenix.org/events/hotsec11/"><em>6th USENIX Workshop on
+Hot Topics in Security</em></a> (HotSec 2011), San Francisco.  9 August
+2011. [<a href="http://www.mightbeevil.com/hotsec11.pdf">PDF</a>, 6
+pages]
+</blockquote>
+</p>
+<h3>Talk</h3>
+
+Peter Chapman's talk at <a
+href="http://www.usenix.org/events/hotsec11/"><em>6th USENIX Workshop on
+Hot Topics in Security</em></a> (HotSec 2011), San Francisco.  9 August
+2011: Slides: [<a href="hotsec2011/HotSec2011-1.0.pdf">PDF</a>], Videos: <a
+href="http://www.usenix.org/events/hotsec11/stream/huang/index.html">Presentation</a>,
+<a
+href="http://usenix.org/events/hotsec11/stream/traynor/index.html">Panel
+Q &amp; A</a>
+</p>
+<center>
+<a href="http://www.mightbeevil.com/mobile/hotsec2011/IMG_5132.JPG"><img
+src="http://www.mightbeevil.com/mobile/hotsec2011/peter-talk.jpg"
+width=496 height=220 border=0></img></a>
+</center>
+</p>
+<p>
+<h3>Software</h3>
+
+The <a href="http://www.mightbeevil.com/framework/">secure computation
+framework</a> used to build these applications is described in this paper:
+<blockquote>
+Yan Huang, David Evans, Jonathan Katz, and Lior Malka.  <a
+href="http://www.cs.virginia.edu/evans/pubs/usenix2011/"><em>Faster
+Secure Two-Party Computation Using Garbled Circuits</em></a>, <a
+href="http://www.usenix.org/events/sec11/">20th USENIX Security
+Symposium</a>, San Francisco, CA.  8-12 August 2011.  [<a
+href="http://www.mightbeevil.com/usenix11.pdf">PDF</a>, 16 pages]
+</blockquote>
+
+<h3>Posters</h3>
+
+<p>
+Oakland 2011 Poster Proposal: [<a
+href="oakland_2011_poster_proposal.pdf">PDF</a>]</br>
+Oakland 2011 Poster: [<a href="poster.pdf">PDF</a>, 3MB]
+</p>
+
+<p align="center">
+<a href="http://www.mightbeevil.com/mobile/SP11-0242.jpg"><img
+src="http://www.mightbeevil.com/mobile/SP11-0242-small.jpg"
+width=600></a><br>
+Photo by Thomas Baldwin
+</p>
+
+<p align="center">
+<a href="http://www.mightbeevil.com/mobile/IMG_1341.JPG"><img
+src="http://www.mightbeevil.com/mobile/small-IMG_1341.JPG" height=270>
+</p>
+
+<p align="center">
+<table cellpadding="12">
+<tr><td>
+<a
+href="http://www.mightbeevil.com/mobile/IMG_1340-what-is-this-android-stuff-all-about.JPG"><img
+src="http://www.mightbeevil.com/mobile/small-IMG_1340-what-is-this-android-stuff-all-about.JPG"
+height=260></a>
+</td>
+<td>
+<a
+href="http://www.mightbeevil.com/mobile/small-IMG_1343-last-poster-standing.JPG">
+<img
+src="http://www.mightbeevil.com/mobile/small-IMG_1343-last-poster-standing.JPG"
+height=260>
+</td>
+</tr>
+</table>
+<p align="center">
+<a href="http://www.mightbeevil.com/mobile/IMG_1334.JPG"><img
+src="http://www.mightbeevil.com/mobile/small-IMG_1334.JPG"
+height=225></a>
+
+</p>
+
+<h2>People</h2>
+
+Peter Chapman (University of Virginia)<br>
+<a href="http://www.cs.virginia.edu/evans/">David Evans</a> (University
+of Virginia)<br>
+<a href="http://www.cs.virginia.edu/~yh8h/">Yan Huang</a> (University of Virginia)<br>
+Sang Koo (University of Virginia)
+</p><p>
+<b>Funding.</b> This work was supported in part by grants from the Air Force Office of
+Scientific Research (MURI), National Science Foundation, and DARPA.  We
+thank Google for providing Nexus One phones.
+
+<!--#include virtual="../footer.html"-->

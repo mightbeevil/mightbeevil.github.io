@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr">
+<head profile="http://gmpg.org/xfn/11">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>GUARDroid -- A Smartphone Security Research Project by CS students of UVA :: User Study</title>
+<meta name="description" content=""/>
+<meta name="generator" content="concrete5 - 5.4.1.1"/>
+<script type="text/javascript">var CCM_DISPATCHER_FILENAME='/index.php';var CCM_CID=75;var CCM_EDIT_MODE=false;var CCM_ARRANGE_MODE=false;var CCM_IMAGE_PATH="/concrete/images";var CCM_TOOLS_PATH="/index.php/tools/required";var CCM_REL="";</script>
+<link rel="shortcut icon" href="/files/4713/1127/8831/favico.png" type="image/x-icon"/>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3VJREFUeNpkU19oW1Uc/s65N7lNvE2bbPln1zbJsq4BQ5bVOYUJjlrccJU51oEvPgwVmTjMiz6MPYjI5h70qQ/TwqCCDkSwMnG4OjtoRUfItqhrSazNmrVLmyZNmv/3r+fWbiJ+cDiHe873+93vO9/hhoaGMD4+jtHRUZzyeFDMZJ49NjLySYPjrh86cMATCYUsbpcrdPLw4Ys9q6sTv8Tj8pkLF2C1WhEOh8GDoa2tbXMgl8OtTCY9wnHRfRx305xIdMo837L19elfF4vTS4uLNcFkMggwsVnXdVCjgLEw8NH6uuWVaPTT0NWrfn887nem0/au2VmPc2bGezKVeomPRk9fmprCQxBCQAlbOBwOLOXzKKVSr59IJoc1pxNaVxdUtqewQaNRmDIZ4T1ZPv/55cshg2xIMBpzgUAA99fW8M3k5GMDS0tn+1ZWdtaWl6HV66AWC6ggQFpY2CzkNptNPwjC3Fyh8Pv0jRuy1+UCr5pMArlyZeyY1fpM9/ODHcRuh0jwfzCVVBTxttcbU778IvZjqXxOD4XG+O1ul+fF2fTRHbeTovB4D1YnJvCQT/7lboK32RAZHArIt27jhT0DL5dN/BiPpkoaT3S0Kv1esWV+AN0nAhyBbqbQ3RbmOAVNroMuN0BVDk2LDqWdQytgUYisG9fIPux3Qr+ewYaYBffkNmagFaSmQN1jB52vQO3vAHenCH2HG3ykHbLYA7WdNZI08MSAplFlwM5qcdCM+90uQPOy7lUFpNCCGmZ7FQl6xIHWc3bomgh6T6WEHeGbktTEoq5u0zpRD+5CY+on0Jn8ZhGjg+5moZnIMgl1oGWFVSAQ5inqZa3GdTMJ68X8g/cT2VMBl2fgxP3y8fC13M7alml0y0B9y1DbvTQ+29j1bXZR+OO7+fhXb55+Glz/7t14LfbOXcHXM/n9rz937AsEnjJVq2Y0m1DCYYVlltBKhZBgUEvvjeQ+/jMVe+v8h5cc9s6cqqqgmqZhbySCM7EYgn7/B2+srBzZ8PnqNubFxWBw/De//w5zANeCwZl3E4n9Z2Ox6ePDw+jt7YWiKP+8hTpLnYFzLLLRhYW5hiwzVxVUS6W83Gw0jN8vlcuVo4VC9lVGNiBJ0iOZjyCxN0Gczupf3d1zyuCgcndtLZES25P8wYPaLJC0+3yAqv4noH8LMAAwZmwvGINENAAAAABJRU5ErkJggg==" type="image/x-icon"/>
+<style>img.ccm-captcha-image{display:block}*.ccm-spacer{clear:both;font-size:1px;line-height:1px}div.ccm-pagination{text-align:center;position:relative}div.ccm-pagination span.ccm-page-right{position:absolute;top:0px;right:0px}div.ccm-pagination span.ccm-page-left{position:absolute;top:0px;left:0px}.ccm-layout-table .ccm-layout-col{float:left}.ccm-layout .first .ccm-layout-col-spacing{margin-left:0px!important}.ccm-layout .last .ccm-layout-col-spacing{margin-right:0px!important}.ccm-error{font-weight:bold;color:red}.ccm-required{font-weight:bold;color:#3975ad}div#ccm-overlay{position:fixed;z-index:99;top:0px;left:0px;background-color:#000;filter:alpha(opacity=70);-moz-opacity:.7;opacity:.7;height:100%;width:100%;display:none}</style>
+<script type="text/javascript" src="http://guardroid.tianhao.info/concrete/js/jquery.js,qv=b609b1c1b05cd56761ee07e15a187d46.pagespeed.jm.fJ_6UN6xpQ.js"></script>
+<script type="text/javascript" src="http://guardroid.tianhao.info/concrete/js/ccm.base.js,qv=b609b1c1b05cd56761ee07e15a187d46.pagespeed.jm.0716Y6kwWP.js"></script>
+<style type="text/css">#blockStyle51Sidebar8{font-size:12px;background-repeat:no-repeat}#blockStyle55Sidebar11{font-size:12px;background-repeat:no-repeat}#blockStyle57Main7{font-size:15px;background-repeat:no-repeat}#blockStyle74Main22{font-size:15px;background-repeat:no-repeat}#blockStyle134Main10{font-size:12px;background-repeat:no-repeat}#blockStyle148Sidebar9{font-size:12px;background-repeat:no-repeat}</style>
+<link rel="stylesheet" href="http://guardroid.tianhao.info/packages/theme_destyle/themes/destyle/A.style.css.pagespeed.cf.GiZ9KBMa6l.css" type="text/css" media="screen"/>
+<link rel='stylesheet' id='superfish-css' href='http://guardroid.tianhao.info/packages/theme_destyle/themes/destyle/superfish/A.superfish.css,qver=1.4.8.pagespeed.cf.4RHbntkyIT.css' type='text/css' media='all'/>
+</head>
+<body class="noise grey">
+<div id="wrapper">
+<div id="main">
+<div id="header-top-wrap">
+<div class="ts-menu-top">
+<div id="header-top">
+<div id="social">
+<a href="https://twitter.com/#!/GuardroidUVA" id="social-twitter">Follow me</a>
+<a href="http://guardroid.tianhao.info/index.php/tools/blocks/page_list/blog_rss?bID=65&cID=71&arHandle=Main" id="social-rss">Subscribe RSS</a>
+</div>
+</div>
+</div>
+</div>
+<div id="header" class="clearfix">
+<div id="logo" class="clearfix">
+<h1><a href="/">Guardroid</a></h1>
+<br/><br/><br/>
+<h3>&nbsp;&nbsp;&nbsp;-- A Smartphone Security Research Project by students at UVA CS</h3>
+</div>
+</div>
+<div id="menu-wrap">
+<div class="ts-menu-main">
+<ul class="nav-header"><li class="nav-path-selected"><a class="nav-path-selected" href="/">Home</a></li><li><a href="/index.php/about/">What's GUARDroid?</a></li><li class="nav-selected nav-path-selected"><a class="nav-selected nav-path-selected" href="/index.php/usability-test/">User Study</a><ul><li><a href="/index.php/usability-test/sign-in-for-user-study/">Sign-in for User Study</a></li><li><a href="/index.php/usability-test/how-to-setup-study-environment/">Start User Study</a></li><li><a href="/index.php/usability-test/exit-survey/">Exit-Survey</a></li></ul></li><li><a href="/index.php/blog/">News and Updates</a><ul><li><a href="/index.php/blog/guardroid-project-site-is-online/">GUARDroid Project Site is Online!</a></li><li><a href="/index.php/blog/user-test-apps-and-instructions-are-almost-here/">User Test Apps and Instructions are Almost HERE!</a></li><li><a href="/index.php/blog/user-study-ready-to-go/">User Study Ready to Go!</a></li></ul></li><li><a href="/index.php/contact-us/">Contact Us</a><ul><li><a href="/index.php/contact-us/guest-book/">Guestbook</a></li></ul></li><li><a href="/index.php/search/">Search</a></li></ul>	</div>
+</div>
+<div id="content-top"></div>	<div id="content-wrap">
+<div id="content">
+<div id="content-left">
+<div>
+<h1><span style="color: #800000;"><strong>Guardroid User Test Apps is Ready</strong></span></h1>
+<h2><strong>Ready to go? </strong></h2>
+<h2><span style="color: #993300;"><a title="Sign-in for User Study" href="/index.php/usability-test/sign-in-for-user-study/">Sign up first!</a></span></h2>
+<p>&nbsp;</p>
+<p><strong>And then Click the link below for how to install and start the user study.</strong></p>
+<p><a href="http://guardroid.net/user_test/"></a><a href="http://guardroid.tianhao.info/index.php/usability-test/how-to-setup-study-environment/"></a><a href="http://guardroid.tianhao.info/index.php/usability-test/how-to-setup-study-environment/">http://guardroid.tianhao.info/index.php/usability-test/how-to-setup-study-environment/</a></p>
+</div><img border="0" class="ccm-image-block" alt="" src="http://guardroid.tianhao.info/files/cache/579x750x5aa8524e80bd8a44763615e3b2959bcc.jpg.pagespeed.ic.4k47pl1pPf.jpg" width="579" height="750"/>	<div id="blockStyle134Main10" class=" ccm-block-styles">
+<h2></h2>
+<h2><strong>Is there any risks or benefits&nbsp;</strong><strong>to <br/>participate in this research?</strong></h2>
+<p>You will get <span style="color: #993300;"><strong>$10.00</strong></span> for just installing our user study apps, and get <span style="color: #993300;"><strong>$1.00 bonus</strong><span style="color: #000000;"> per success login up to <span style="color: #993300;"><strong>$40.00</strong></span></span></span>. Every login that gives your login information to the simulated attacker will take $5.00 from your bonus.&nbsp;Moreover, through this study, you will be more aware of various mobile app attacks. If our result is positive and our research is successful, the status of app security in smartphones will be improved.</p>
+<p>There are no anticipated risks in this study. However, this user study system will take you a little more time every time you input a password</p></div>	<div id="blockStyle57Main7" class=" ccm-block-styles">
+<h2></h2>
+<h2><strong>How can you help us?</strong></h2>
+<p>If you agree to participate in our study, the study will be conducted in the following steps:</p>
+<ul>
+<li>You will be asked to install our protection system on their mobile devices.</li>
+<li>You will fill a demographic survey form for basic demographic information.</li>
+<li>You will receive brief instructions on how to use our system.</li>
+<li>You will then just use your phone as usual to login to your own services.</li>
+<li>From time to time, you will have simulated attacks. Those apps will not record your password, but it will trick you to let you think they are legitimate.</li>
+<li>We will record how many times you attempt to login and how many times you provide your sensitive information to the fake attack app and thus fails the protection. These data will be transmitted to our server periodically. We don&rsquo;t record those sensitive information such as passwords.</li>
+<li>At the end of the experiment or at any time when you want to withdraw from the experiment, your phone will be restored.</li>
+<li>After this, you will be asked to fill a survey about how you think this system and will you recommend people to use it.</li>
+</ul></div>	<div id="blockStyle74Main22" class=" ccm-block-styles">
+<h2><strong>More question?</strong></h2>
+<p>You can reach us at <a href="mailto:guardroid@tianhao.info">guardroid@tianhao.info</a></p></div></div>
+<div id="content-right">
+<div class="box-right"><ul class="nav"><li><a href="/index.php/usability-test/sign-in-for-user-study/">Sign-in for User Study</a></li><li><a href="/index.php/usability-test/how-to-setup-study-environment/">Start User Study</a></li><li><a href="/index.php/usability-test/exit-survey/">Exit-Survey</a></li></ul></div><div class="box-right">	<div id="blockStyle148Sidebar9" class=" ccm-block-styles">
+<h2><strong><span style="color: #800000;">How to Sign-up?</span><br/></strong></h2>
+<p>Just go to the <a href="http://guardroid.tianhao.info/index.php/usability-test/sign-in-for-user-study/">Sign-up page</a> to fill the registration form. Thank you!</p></div></div><div class="box-right"><h2><span style="color: #000000;">Get User Study App Right Now!</span></h2>
+<p><span style="color: #993300;"><strong>Remember: </strong></span>Install the first one (Guardroid User Study Package) <span style="color: #993300;">BEFORE </span>Guardroid Email Client.</p>
+<h2><span style="color: #993300;">Get Guardroid User Study Package on Google Play:</span></h2>
+<p><a href="http://play.google.com/store/apps/details?id=net.guardroid.apps"> <img src="http://www.android.com/images/brand/get_it_on_play_logo_large.png" alt="Get Guardroid User Study Package on Google Play"/></a></p>
+<h2><span style="color: #993300;">Get Guardroid Email Client on Google Play</span></h2>
+<p><a href="http://play.google.com/store/apps/details?id=net.guardroid.email"><img src="http://www.android.com/images/brand/get_it_on_play_logo_large.png" alt="Get it on Google Play"/></a></p>
+<p>More details and how to use, see&nbsp;<a title="Start User Study" href="/index.php/usability-test/how-to-setup-study-environment/">Start User Study</a></p></div><div class="box-right">	<div id="blockStyle51Sidebar8" class=" ccm-block-styles">
+<h2><strong>Why Usability Test?</strong></h2>
+<p>In order to protect users from these kinds of attacks, we need to make the apps trustable. We can build a technical sound trusted path to keep human user in the control loop of authorization decisions on mobile devices. However, since we are talking about fraudulent apps here, what we do in UI design to deliver this trust path is the last mile yet the most important part. As security highly depends on the usability, only secure systems that people can use well is useful.</p>
+<p>Therefore, we need to conduct this research to see if the users can properly use our system and correctly identify the fraud apps.</p></div></div><div class="box-right">	<div id="blockStyle55Sidebar11" class=" ccm-block-styles">
+<h2><strong>Will my data be protected? Is there any chance that my privacy on my smartphone will be leaked?</strong></h2>
+<p>The information that you give in the study will be handled confidentially.&nbsp; Your information will be assigned a code number. The list connecting your name to this code will be kept in a locked file. When the study is completed and the data have been analyzed, this list will be destroyed. Your name will not be used in any report. &nbsp;</p>
+<p>The information that you give in the study will be anonymous. Your name will not be collected or linked to the data. Because of the nature of the data, it may be possible to deduce your identity; however, there will be no attempt to do so and your data will be reported in a way that will not identify you.&nbsp;</p></div></div>
+</div>
+<div class="clear"></div>
+</div>
+</div>
+<div id="content-bottom"></div>
+<div id="footer">
+<a href="http://www.concrete5.org" title="concrete5 - open source content management system for PHP and MySQL">concrete5 - open source CMS</a>
+&copy; 2013 <a href="/">GUARDroid -- A Smartphone Security Research Project by CS students of UVA</a>.
+&nbsp;&nbsp;
+All rights reserved.	<a href="/index.php/login/">Sign In to Edit this Site</a>
+-
+Theme by <a href="http://themeshift.com" title="ThemeShift.com">ThemeShift.com</a> Converted by <a href="http://mnkras.com" title="mnkras.com">Mnkras</a>
+</div>
+</div>
+<script type='text/javascript' src='http://guardroid.tianhao.info/packages/theme_destyle/themes/destyle/superfish/superfish.js,qver=1.4.8.pagespeed.jm.vWQH2WHJf9.js'></script>
+<script type='text/javascript'>//<![CDATA[
+(function(a){a.fn.supersubs=function(b){var c=a.extend({},a.fn.supersubs.defaults,b);return this.each(function(){var d=a(this);var e=a.meta?a.extend({},c,d.data()):c;var f=a('<li id="menu-fontsize">&#8212;</li>').css({padding:0,position:"absolute",top:"-999em",width:"auto"}).appendTo(d).width();a("#menu-fontsize").remove();$ULs=d.find("ul");$ULs.each(function(l){var k=$ULs.eq(l);var j=k.children();var g=j.children("a");var m=j.css("white-space","nowrap").css("float");var h=k.add(j).add(g).css({"float":"none",width:"auto"}).end().end()[0].clientWidth/f;h+=e.extraWidth;if(h>e.maxWidth){h=e.maxWidth}else{if(h<e.minWidth){h=e.minWidth}}h+="em";k.css("width",h);j.css({"float":m,width:"100%","white-space":"normal"}).each(function(){var n=a(">ul",this);var i=n.css("left")!==undefined?"left":"right";n.css(i,h)})})})};a.fn.supersubs.defaults={minWidth:9,maxWidth:25,extraWidth:0}})(jQuery);
+//]]></script>
+</div>
+</body>
+</html>

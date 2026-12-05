@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.OTExtSender (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">OTExtSender.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher.Cipher</A>;
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> OTExtSender <FONT ID="Extends">extends</FONT> <A HREF="../OT/Sender.java.html">Sender</A> {
+<A NAME="10"></A>    <FONT ID="Static">static</FONT> <FONT ID="Class">class</FONT> SecurityParameter {
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> k1 = <FONT ID="IntegerLiteral">80</FONT>;    <FONT ID="SingleLineComment">// number of columns in T
+<A NAME="12"></A></FONT>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> k2 = <FONT ID="IntegerLiteral">80</FONT>;
+<A NAME="13"></A>    }
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="16"></A>    <FONT ID="Private">private</FONT> <A HREF="../OT/Receiver.java.html">Receiver</A> rcver;
+<A NAME="17"></A>    <FONT ID="Private">private</FONT> BigInteger s;
+<A NAME="18"></A>    <FONT ID="Private">private</FONT> BigInteger[] keys;
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> OTExtSender(<FONT ID="Int">int</FONT> numOfPairs, <FONT ID="Int">int</FONT> msgBitLength,
+<A NAME="21"></A>               ObjectInputStream in, ObjectOutputStream out) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>(numOfPairs, msgBitLength, in, out);
+<A NAME="23"></A>    
+<A NAME="24"></A>    initialize();
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger[][] msgPairs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="28"></A>    BigInteger[][] cphPairs = (BigInteger[][]) ois.readObject();
+<A NAME="29"></A>    <FONT ID="Int">int</FONT> bytelength;
+<A NAME="30"></A>    <FONT ID="SingleLineComment">// BigInteger[][] cphPairs = new BigInteger[SecurityParameter.k1][2];
+<A NAME="31"></A></FONT>    <FONT ID="SingleLineComment">// bytelength = (numOfPairs - 1) / 8 + 1;
+<A NAME="32"></A></FONT>    <FONT ID="SingleLineComment">// for (int i = 0; i &lt; SecurityParameter.k1; i++) {
+<A NAME="33"></A></FONT>    <FONT ID="SingleLineComment">//     cphPairs[i][0] = Utils.readBigInteger(bytelength, ois);
+<A NAME="34"></A></FONT>    <FONT ID="SingleLineComment">//     cphPairs[i][1] = Utils.readBigInteger(bytelength, ois);
+<A NAME="35"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="36"></A></FONT>
+<A NAME="37"></A>    <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> Q = <FONT ID="New">new</FONT> <A HREF="../OT/BitMatrix.java.html">BitMatrix</A>(numOfPairs, SecurityParameter.k1);
+<A NAME="38"></A>
+<A NAME="39"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; SecurityParameter.k1; i++) {
+<A NAME="40"></A>        <FONT ID="If">if</FONT> (s.testBit(i))
+<A NAME="41"></A>        Q.data[i] = Cipher.decrypt(keys[i], cphPairs[i][<FONT ID="IntegerLiteral">1</FONT>], numOfPairs);
+<A NAME="42"></A>        <FONT ID="Else">else</FONT>
+<A NAME="43"></A>        Q.data[i] = Cipher.decrypt(keys[i], cphPairs[i][<FONT ID="IntegerLiteral">0</FONT>], numOfPairs);
+<A NAME="44"></A>    }
+<A NAME="45"></A>
+<A NAME="46"></A>    <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> tQ = Q.transpose();
+<A NAME="47"></A>    
+<A NAME="48"></A>    BigInteger[][] y = <FONT ID="New">new</FONT> BigInteger[numOfPairs][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="49"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfPairs; i++) {
+<A NAME="50"></A>        y[i][<FONT ID="IntegerLiteral">0</FONT>] = Cipher.encrypt(i, tQ.data[i],        msgPairs[i][<FONT ID="IntegerLiteral">0</FONT>], msgBitLength);
+<A NAME="51"></A>        y[i][<FONT ID="IntegerLiteral">1</FONT>] = Cipher.encrypt(i, tQ.data[i].xor(s), msgPairs[i][<FONT ID="IntegerLiteral">1</FONT>], msgBitLength);
+<A NAME="52"></A>    }
+<A NAME="53"></A>
+<A NAME="54"></A>    <FONT ID="SingleLineComment">// oos.writeObject(y);
+<A NAME="55"></A></FONT>    <FONT ID="SingleLineComment">// oos.flush();
+<A NAME="56"></A></FONT>    bytelength = (msgBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="57"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfPairs; i++) {
+<A NAME="58"></A>        Utils.writeBigInteger(y[i][<FONT ID="IntegerLiteral">0</FONT>], bytelength, oos);
+<A NAME="59"></A>        Utils.writeBigInteger(y[i][<FONT ID="IntegerLiteral">1</FONT>], bytelength, oos);
+<A NAME="60"></A>    }
+<A NAME="61"></A>    oos.flush();
+<A NAME="62"></A>    }
+<A NAME="63"></A>
+<A NAME="64"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> initialize() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="65"></A>    oos.writeInt(SecurityParameter.k1);
+<A NAME="66"></A>    oos.writeInt(SecurityParameter.k2);
+<A NAME="67"></A>    oos.writeInt(msgBitLength);
+<A NAME="68"></A>    oos.flush();
+<A NAME="69"></A>
+<A NAME="70"></A>    rcver = <FONT ID="New">new</FONT> <A HREF="../OT/NPOTReceiver.java.html">NPOTReceiver</A>(SecurityParameter.k1, ois, oos);
+<A NAME="71"></A>
+<A NAME="72"></A>    s = <FONT ID="New">new</FONT> BigInteger(SecurityParameter.k1, rnd);
+<A NAME="73"></A>
+<A NAME="74"></A>    rcver.execProtocol(s);
+<A NAME="75"></A>    keys = rcver.getData();
+<A NAME="76"></A>    }
+<A NAME="77"></A>}</pre>
+</BODY>
+</HTML>

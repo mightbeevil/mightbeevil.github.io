@@ -1,0 +1,86 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Modules.WaksmanPermutationNetwork_NL_NL (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">WaksmanPermutationNetwork_NL_NL.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC.Modules;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> WaksmanPermutationNetwork_NL_NL <FONT ID="Implements">implements</FONT> <A HREF="../../YaoGC/Modules/Module.java.html">Module</A> {
+<A NAME="8"></A>
+<A NAME="9"></A>    <FONT ID="Int">int</FONT> N, L;
+<A NAME="10"></A>    Circuit oswap;
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> WaksmanPermutationNetwork_NL_NL(<FONT ID="Int">int</FONT> n, <FONT ID="Int">int</FONT> l) {
+<A NAME="13"></A>    N = n;
+<A NAME="14"></A>    L = l;
+<A NAME="15"></A>
+<A NAME="16"></A>    oswap = <FONT ID="New">new</FONT> OSWAP_2L_2L(l);
+<A NAME="17"></A>    <FONT ID="Try">try</FONT>{
+<A NAME="18"></A>        oswap.build();
+<A NAME="19"></A>    }
+<A NAME="20"></A>    <FONT ID="Catch">catch</FONT>(Exception e){
+<A NAME="21"></A>        e.printStackTrace();
+<A NAME="22"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="23"></A>    }
+<A NAME="24"></A>    }
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="Public">public</FONT> State[] execute(State[] numbers) {
+<A NAME="27"></A>    assert numbers.length == N : <FONT ID="StringLiteral">"Mismatch on length of number array"</FONT>;
+<A NAME="28"></A>
+<A NAME="29"></A>    State[] nbs = numbers;
+<A NAME="30"></A>    State[] newNbs = <FONT ID="New">new</FONT> State[nbs.length];
+<A NAME="31"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> k = N; k &gt;= <FONT ID="IntegerLiteral">2</FONT>; k /= <FONT ID="IntegerLiteral">2</FONT>) {
+<A NAME="32"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; N/k; j++) {
+<A NAME="33"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; k; i += <FONT ID="IntegerLiteral">2</FONT>) {
+<A NAME="34"></A>            State in = State.fromConcatenation(nbs[j*k + i], nbs[j*k + i+<FONT ID="IntegerLiteral">1</FONT>]);
+<A NAME="35"></A>            State out = oswap.startExecuting(in);
+<A NAME="36"></A>            newNbs[j*k + i/<FONT ID="IntegerLiteral">2</FONT>      ] = State.extractState(out, L, <FONT ID="IntegerLiteral">2</FONT>*L);
+<A NAME="37"></A>            newNbs[j*k + i/<FONT ID="IntegerLiteral">2</FONT> + k/<FONT ID="IntegerLiteral">2</FONT>] = State.extractState(out, <FONT ID="IntegerLiteral">0</FONT>,   L);
+<A NAME="38"></A>        }
+<A NAME="39"></A>        }
+<A NAME="40"></A>        nbs = newNbs;
+<A NAME="41"></A>        newNbs = <FONT ID="New">new</FONT> State[nbs.length];
+<A NAME="42"></A>    }
+<A NAME="43"></A>
+<A NAME="44"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> k = <FONT ID="IntegerLiteral">4</FONT>; k &lt;= N; k *= <FONT ID="IntegerLiteral">2</FONT>) {
+<A NAME="45"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; N/k; j++) {
+<A NAME="46"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; k; i += <FONT ID="IntegerLiteral">2</FONT>) {
+<A NAME="47"></A>            <FONT ID="If">if</FONT> (i == <FONT ID="IntegerLiteral">0</FONT>) {
+<A NAME="48"></A>            newNbs[j*k    ] = nbs[j*k];
+<A NAME="49"></A>            newNbs[j*k + <FONT ID="IntegerLiteral">1</FONT>] = nbs[j*k + k/<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="50"></A>            }
+<A NAME="51"></A>            <FONT ID="Else">else</FONT> {
+<A NAME="52"></A>            State in = State.fromConcatenation(nbs[j*k + i/<FONT ID="IntegerLiteral">2</FONT>], nbs[j*k + i/<FONT ID="IntegerLiteral">2</FONT> + k/<FONT ID="IntegerLiteral">2</FONT>]);
+<A NAME="53"></A>            State out = oswap.startExecuting(in);
+<A NAME="54"></A>            newNbs[j*k + i  ] = State.extractState(out, L, <FONT ID="IntegerLiteral">2</FONT>*L);
+<A NAME="55"></A>            newNbs[j*k + i+<FONT ID="IntegerLiteral">1</FONT>] = State.extractState(out, <FONT ID="IntegerLiteral">0</FONT>,   L);
+<A NAME="56"></A>            }
+<A NAME="57"></A>        }
+<A NAME="58"></A>        }
+<A NAME="59"></A>        nbs = newNbs;
+<A NAME="60"></A>        newNbs = <FONT ID="New">new</FONT> State[nbs.length];
+<A NAME="61"></A>    }
+<A NAME="62"></A>
+<A NAME="63"></A>    <FONT ID="Return">return</FONT> nbs;
+<A NAME="64"></A>    }
+<A NAME="65"></A>
+<A NAME="66"></A>    <FONT ID="Public">public</FONT> State execute(State s) { <FONT ID="Return">return</FONT> <FONT ID="Null">null</FONT>; }
+<A NAME="67"></A>}</pre>
+</BODY>
+</HTML>

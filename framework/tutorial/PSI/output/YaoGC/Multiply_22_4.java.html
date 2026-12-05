@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Multiply_22_4 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Multiply_22_4.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> Cipher.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> Multiply_22_4 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A>{
+<A NAME="7"></A><FONT ID="SingleLineComment">//    private final int L;
+<A NAME="8"></A></FONT>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR0 = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="9"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR1 = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="10"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND0 = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND1 = <FONT ID="IntegerLiteral">3</FONT>;
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND2 = <FONT ID="IntegerLiteral">4</FONT>;
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND3 = <FONT ID="IntegerLiteral">5</FONT>;
+<A NAME="14"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND4 = <FONT ID="IntegerLiteral">6</FONT>;
+<A NAME="15"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND5 = <FONT ID="IntegerLiteral">7</FONT>;
+<A NAME="16"></A>    
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> A0 = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="18"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> A1 = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="19"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> B0 = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> B1 = <FONT ID="IntegerLiteral">3</FONT>;
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S0 = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="23"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S1 = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="24"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S2 = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="25"></A>    <FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S3 = <FONT ID="IntegerLiteral">3</FONT>;
+<A NAME="26"></A>
+<A NAME="27"></A>    
+<A NAME="28"></A>    <FONT ID="Public">public</FONT> Multiply_22_4(){
+<A NAME="29"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">4</FONT>,<FONT ID="IntegerLiteral">4</FONT>,<FONT ID="IntegerLiteral">8</FONT>,<FONT ID="StringLiteral">"Multiply2"</FONT>);
+<A NAME="30"></A>    }
+<A NAME="31"></A>    
+<A NAME="32"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception{
+<A NAME="33"></A>
+<A NAME="34"></A>    subCircuits[XOR0] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="35"></A>    subCircuits[XOR1] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="36"></A>
+<A NAME="37"></A>    subCircuits[AND0] = AND_2_1.newInstance();
+<A NAME="38"></A>    subCircuits[AND1] = AND_2_1.newInstance();
+<A NAME="39"></A>    subCircuits[AND2] = AND_2_1.newInstance();
+<A NAME="40"></A>    subCircuits[AND3] = AND_2_1.newInstance();
+<A NAME="41"></A>    subCircuits[AND4] = AND_2_1.newInstance();
+<A NAME="42"></A>    subCircuits[AND5] = AND_2_1.newInstance();
+<A NAME="43"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="44"></A>    }
+<A NAME="45"></A>    
+<A NAME="46"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires(){
+<A NAME="47"></A>    inputWires[A0].connectTo(subCircuits[AND0].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="48"></A>    inputWires[B0].connectTo(subCircuits[AND0].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="49"></A>    inputWires[A1].connectTo(subCircuits[AND1].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="50"></A>    inputWires[B0].connectTo(subCircuits[AND1].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="51"></A>    inputWires[A0].connectTo(subCircuits[AND2].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="52"></A>    inputWires[B1].connectTo(subCircuits[AND2].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="53"></A>    inputWires[A1].connectTo(subCircuits[AND3].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="54"></A>    inputWires[B1].connectTo(subCircuits[AND3].inputWires,<FONT ID="IntegerLiteral">1</FONT>);   
+<A NAME="55"></A>    subCircuits[AND1].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[XOR0].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="56"></A>    subCircuits[AND2].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[XOR0].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="57"></A>    subCircuits[AND1].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[AND4].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="58"></A>    subCircuits[AND2].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[AND4].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="59"></A>    subCircuits[AND3].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[XOR1].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="60"></A>    subCircuits[AND4].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[XOR1].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="61"></A>    subCircuits[AND3].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[AND5].inputWires,<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="62"></A>    subCircuits[AND4].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[AND5].inputWires,<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="63"></A>    }
+<A NAME="64"></A>
+<A NAME="65"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires(){
+<A NAME="66"></A>    outputWires[S0] = subCircuits[AND0].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="67"></A>    outputWires[S1] = subCircuits[XOR0].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="68"></A>    outputWires[S2] = subCircuits[XOR1].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="69"></A>    outputWires[S3] = subCircuits[AND5].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="70"></A>    }
+<A NAME="71"></A>}</pre>
+</BODY>
+</HTML>

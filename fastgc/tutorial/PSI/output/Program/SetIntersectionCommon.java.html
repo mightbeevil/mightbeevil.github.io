@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.SetIntersectionCommon (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">SetIntersectionCommon.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="7"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="10"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="11"></A><FONT ID="Import">import</FONT> <A HREF="../YaoGC/Modules/SetIntersection_2NL_NL.java.html">YaoGC.Modules.SetIntersection_2NL_NL</A>;
+<A NAME="12"></A>
+<A NAME="13"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> SetIntersectionCommon <FONT ID="Extends">extends</FONT> <A HREF="../Program/ProgCommon.java.html">ProgCommon</A> {
+<A NAME="14"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> N, L;
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> initCircuits() {
+<A NAME="17"></A>    mod = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Modules/SetIntersection_2NL_NL.java.html">SetIntersection_2NL_NL</A>(N, L);
+<A NAME="18"></A>    }
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> State[] execCircuit(BigInteger[] Xlbs, BigInteger[] Ylbs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="21"></A>    State[] inputs = <FONT ID="New">new</FONT> State[<FONT ID="IntegerLiteral">2</FONT>*N];
+<A NAME="22"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++) {
+<A NAME="23"></A>        inputs[i  ] = State.fromLabels(Xlbs, i*L, i*L+L);
+<A NAME="24"></A>        inputs[i+N] = State.fromLabels(Ylbs, i*L, i*L+L);
+<A NAME="25"></A>    }
+<A NAME="26"></A>    
+<A NAME="27"></A>    State[] outputs = mod.execute(inputs);
+<A NAME="28"></A>
+<A NAME="29"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"circuit executing"</FONT>);
+<A NAME="30"></A>
+<A NAME="31"></A>    <FONT ID="Return">return</FONT> outputs;
+<A NAME="32"></A>    }
+<A NAME="33"></A>}</pre>
+</BODY>
+</HTML>

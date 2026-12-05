@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>EconCS</title><link href="http://www.mightbeevil.com/econcs/" rel="alternate"></link><link href="http://www.mightbeevil.com/econcs/feeds/all.atom.xml" rel="self"></link><id>http://www.mightbeevil.com/econcs/</id><updated>2014-09-01T00:00:00-04:00</updated><entry><title>EconCS</title><link href="http://www.mightbeevil.com/econcs/index.html" rel="alternate"></link><updated>2014-09-01T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.mightbeevil.com/econcs,2014-09-01:index.html</id><summary type="html">&lt;h2&gt;Economics/Cryptography/Computer Science Reading Group&lt;/h2&gt;
+&lt;p&gt;University of Virginia&lt;br /&gt;
+Fall 2014&lt;/p&gt;
+&lt;h3&gt;Joining&lt;/h3&gt;
+&lt;div class="warning"&gt;
+
+The Fall 2014 session has now concluded.  We are considering holding a
+similar reading group in Spring 2015.  If you are interested, send email
+to one of the faculty coordinators (listed below).
+
+&lt;/div&gt;
+
+&lt;h3&gt;Schedule&lt;/h3&gt;
+&lt;p&gt;Meetings are Tuesdays, noon-1pm.&lt;/p&gt;
+&lt;p&gt;&lt;table width="98%" border=2 cellpadding=2&gt;
+&lt;tr&gt;&lt;th&gt;&lt;b&gt;Date&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Location&lt;/b&gt;&lt;/th&gt;&lt;th&gt;&lt;b&gt;Presenters and Topic&lt;/b&gt;&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2 Tuesday&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Introduction&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;9 Tuesday&lt;/td&gt;&lt;td&gt;120&amp;nbsp;Monroe&lt;/td&gt;&lt;td&gt;&lt;a href="http://www.mightbeevil.com/econcs/static/docs/game_theory.pdf"&gt;Crash Course in Game Theory&lt;/a&gt; (&lt;a href="http://economics.virginia.edu/people/dn4w"&gt;Denis Nekipelov&lt;/a&gt;); &lt;a href="http://www.mightbeevil.com/econcs/static/docs/crypto.pdf"&gt;Whirlwind Introduction to Cryptography&lt;/a&gt; (&lt;a href="http://www.cs.virginia.edu/evans"&gt;David Evans&lt;/a&gt;)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;16&amp;nbsp;Tuesday&lt;/td&gt;&lt;td&gt;Rice 242&lt;/td&gt;&lt;td&gt;Yevgeniy Dodis and Tal Rabin, &lt;a href="http://www.cs.nyu.edu/~dodis/ps/game-survey.pdf"&gt;&lt;em&gt;Cryptography and Game
+Theory&lt;/em&gt;&lt;/a&gt;.  In
+&lt;a href="http://books.google.com/books?id=YCu2alSw0w8C"&gt;&lt;em&gt;Algorithmic Game Theory&lt;/em&gt;&lt;/a&gt;, eds. Nisan, Roughgarden, Tardos and Vazirani. 2007. (Leaders: Brett Lissenden, Ameer Mohammed, Nate Pattison, Marisa Reddy)
+&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;23&amp;nbsp;September&lt;/td&gt;&lt;td colspan=2 align=center bgcolor="gray"&gt;(No&amp;nbsp;Meeting)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;30&amp;nbsp;September&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Hunter Leath/Ignacio Martinez/Jack Dingilian, &lt;a href="http://www.mightbeevil.com/econcs/static/docs/SecureMultipartyComputationsonBitcoin.pdf"&gt;&lt;em&gt;Secure Multiparty Computations on Bitcoin&lt;/em&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;
+7 October&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Cailin Slattery/Nick Skelsey leading: 
+Joshua A. Kroll, Ian C. Davey, and Edward W. Felten, &lt;a href="http://www.mightbeevil.com/econcs/static/docs/weis13_bitcoin.pdf"&gt;&lt;em&gt;The Economics of Bitcoin Mining or, Bitcoin in the Presence of Adversaries&lt;/em&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;br /&gt;
+&lt;tr&gt;
+&lt;td&gt;14 October&lt;/td&gt;&lt;td colspan=2 align=center bgcolor="gray"&gt;(No&amp;nbsp;Meeting)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;21 October&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Matthew Shi/Niti Paudyal/Natnatee Dokmai leading
+Alessandro Acquisti and Hal Varian. &lt;a href="http://www.mightbeevil.com/econcs/static/docs/privacy.pdf"&gt;&lt;em&gt;Conditioning Prices on Purchase History&lt;/em&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;28 October&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Ben Terner/Jing Shi on Alvin
+Roth, &lt;a href="http://www.mightbeevil.com/econcs/static/docs/roth.pdf"&gt;&lt;em&gt;The
+Economics of Matching: Stability and
+Incentives&lt;/em&gt;&lt;/a&gt; (Mathematics of Operations
+1982).  Additional paper: Gale and Shapley, &lt;a href="http://www.mightbeevil.com/econcs/static/docs/marriage.pdf"&gt;&lt;em&gt;College Admissions and
+the Stability of Marriage&lt;/em&gt;&lt;/a&gt; (The American
+Mathematical Monthly, 1962)
+&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4 November&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Nathan Brunelle/Ruyang
+Jiang: Justin M. Rao and David H. Reiley, &lt;a href="http://www.mightbeevil.com/econcs/static/docs/SpamEconomics.pdf"&gt;&lt;em&gt;The Economics of
+Spam&lt;/em&gt;&lt;/a&gt; (Journal of Economic
+Perspectives, Summer 2012)&lt;/td&gt;&lt;/tr&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;11 November&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Will Hawkins/Yanchi Yu:
+Kevin S. Bankston and Ashkan Soltani, &lt;a href="http://www.yalelawjournal.org/forum/tiny-constables-and-the-cost-of-surveillance-making-cents-out-of-united-states-v-jones"&gt;&lt;em&gt;Tiny Constables and the Cost of Surveillance: Making Cents Out of
+United States
+v. Jones&lt;/em&gt;&lt;/a&gt;
+(Yale Law Review, 9 January 2014)&lt;/td&gt;&lt;/tr&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;18 November&lt;/td&gt;&lt;td&gt;120 Monroe&lt;/td&gt;&lt;td&gt;Samee Zahur: 
+Elie Bursztein, Borbala Benko, Daniel Margolis, Tadek Pietraszek,
+Andy Archer, Allan Aquino, Andreas Pitsillidis, and Stefan
+Savage. &lt;a href="http://www.mightbeevil.com/econcs/static/docs/hijacking.pdf"&gt;&lt;em&gt;Handcrafted Fraud and Extortion: Manual Account
+Hijacking in the Wild&lt;/em&gt;&lt;/a&gt; (IMC 2014)
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/p&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;&lt;a href="http://www.mightbeevil.com/econcs/readings.html"&gt;Suggested Readings&lt;/a&gt;&lt;/h3&gt;
+&lt;h3&gt;Coordinators&lt;/h3&gt;
+&lt;p&gt;&lt;a href="http://economics.virginia.edu/people/dn4w"&gt;Denis Nekipelov&lt;/a&gt;, Economics&lt;br /&gt;
+&lt;a href="http://economics.virginia.edu/people/am5by"&gt;Amalia Miller&lt;/a&gt;, Economics&lt;br /&gt;
+&lt;a href="http://www.cs.virginia.edu/evans"&gt;David Evans&lt;/a&gt;, Computer Science&lt;br /&gt;
+&lt;a href="http://www.cs.virginia.edu/~mohammad/"&gt;Mohammad Mahmoody&lt;/a&gt;, Computer Science  &lt;/p&gt;</summary></entry><entry><title>Notes</title><link href="http://www.mightbeevil.com/econcs/notes.html" rel="alternate"></link><updated>2014-09-01T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.mightbeevil.com/econcs,2014-09-01:notes.html</id><summary type="html">&lt;p&gt;&lt;strong&gt;9 February 2014&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="http://www.mightbeevil.com/econcs/static/docs/game_theory.pdf"&gt;Crash Course in Game Theory&lt;/a&gt; (&lt;a href="http://economics.virginia.edu/people/dn4w"&gt;Denis
+Nekipelov&lt;/a&gt;)&lt;br /&gt;
+&lt;a href="http://www.mightbeevil.com/econcs/static/docs/crypto.pdf"&gt;Whirlwind Introduction to Cryptography&lt;/a&gt; (&lt;a href="http://www.cs.virginia.edu/evans"&gt;David Evans&lt;/a&gt;)&lt;/p&gt;</summary></entry><entry><title>Readings</title><link href="http://www.mightbeevil.com/econcs/readings.html" rel="alternate"></link><updated>2014-09-01T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.mightbeevil.com/econcs,2014-09-01:readings.html</id><summary type="html">&lt;h2&gt;Game Theory and Cryptography&lt;/h2&gt;
+&lt;p&gt;Yevgeniy Dodis and Tal Rabin, &lt;a href="http://www.cs.nyu.edu/~dodis/ps/game-survey.pdf"&gt;&lt;em&gt;Cryptography and Game
+Theory&lt;/em&gt;&lt;/a&gt;.  In
+&lt;a href="http://books.google.com/books?id=YCu2alSw0w8C"&gt;&lt;em&gt;Algorithmic Game Theory&lt;/em&gt;&lt;/a&gt;, eds. Nisan, Roughgarden, Tardos and Vazirani. 2007.&lt;/p&gt;
+&lt;p&gt;Jonathan Katz. &lt;a href="https://www.cs.umd.edu/~jkatz/papers/tcc-gt.pdf"&gt;&lt;em&gt;Bridging Game Theory and Cryptography: Recent Results
+and Future Directions&lt;/em&gt;&lt;/a&gt;.  Theory
+of Cryptography Conference (TCC), 2008.&lt;/p&gt;
+&lt;p&gt;Joseph Y. Halpern, Rafael Pass, Lior Seeman. &lt;a href="http://www.cs.cornell.edu/~lseeman/Docs%5CITCS2014.pdf"&gt;&lt;em&gt;The Truth behind the Myth
+of the Folk Theorem&lt;/em&gt;&lt;/a&gt;. ITCS 2014&lt;/p&gt;
+&lt;p&gt;Yevgeniy Dodis, Shai Haleviy, Tal Rabin. &lt;a href="http://www.cs.nyu.edu/~dodis/ps/game.pdf"&gt;&lt;em&gt;A Cryptographic Solution to a
+Game Theoretic Problem&lt;/em&gt;&lt;/a&gt;.
+CRYPTO 2000.&lt;/p&gt;
+&lt;p&gt;For more papers see: &lt;a href="http://www.cs.tau.ac.il/~canetti/f09-cgt.html"&gt;Ran Canetti and Alon Rosen's course&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Data Protection, Releasing "Sensitive" Data&lt;/h2&gt;
+&lt;p&gt;Hundepool, Domingo-Ferrer, Franconi, Giessing, Nordholt, Schulte,
+Spicer, De Wolf. &lt;a href="http://books.google.com/books?hl=en&amp;amp;lr=&amp;amp;id=BGa3zKkFm9oC"&gt;&lt;em&gt;Statistical disclosure control&lt;/em&gt;&lt;/a&gt;. 2012.&lt;/p&gt;
+&lt;p&gt;W. Winkler. &lt;em&gt;Record Linkage&lt;/em&gt;. Handbook of Statistics, vol.29A, Elsevier.&lt;/p&gt;
+&lt;p&gt;C. Skinner. &lt;em&gt;Statistical disclosure control for survey data&lt;/em&gt;. Handbook
+of Statistics, vol.29A, Elsevier.&lt;/p&gt;
+&lt;h2&gt;Breaking the security of naively protected databases and cryptographic approaches to data protection&lt;/h2&gt;
+&lt;p&gt;Lars Backstrom, Cynthia Dwork, and Jon Kleinberg.  &lt;a href="http://www.cs.cornell.edu/~lars/www07-anon.pdf"&gt;&lt;em&gt;Wherefore Art Thou
+R3579X? Anonymized Social Networks, Hidden Patterns, and Structural
+Steganography&lt;/em&gt;&lt;/a&gt;.  WWW 2007.&lt;/p&gt;
+&lt;p&gt;Arvind Narayanan and Vitaly Shmatikov. &lt;a href="https://www.cs.utexas.edu/~shmat/shmat_oak08netflix.pdf"&gt;&lt;em&gt;Robust De-anonymization of Large Sparse
+Datasets&lt;/em&gt;&lt;/a&gt;. IEEE
+Symposium on Security and Privacy (Oakland), 2008.&lt;/p&gt;
+&lt;p&gt;Arvind Narayanan and Vitaly Shmatikov. &lt;a href="https://www.cs.utexas.edu/~shmat/shmat_oak09.pdf"&gt;&lt;em&gt;De-anonymizing Social
+Networks&lt;/em&gt;&lt;/a&gt;. &lt;a href="http://oakland09.cs.virginia.edu/"&gt;&lt;em&gt;IEEE
+Symposium on Security and Privacy&lt;/em&gt;&lt;/a&gt; (Oakland), 2009.&lt;/p&gt;
+&lt;p&gt;Elena Zheleva and Lise Getoor. &lt;a href="http://www.cise.ufl.edu/~mythai/courses/2012/cis6930/Notes/privacy_survey_chapter.pdf"&gt;&lt;em&gt;Privacy in Social networks: A Survey&lt;/em&gt;&lt;/a&gt;. Social Network Data Analytics, 2011&lt;/p&gt;
+&lt;p&gt;Aleksandra Korolova. &lt;a href="http://repository.cmu.edu/cgi/viewcontent.cgi?article=1066&amp;amp;context=jpc"&gt;&lt;em&gt;Privacy Violations using Microtargeted Ads: A Case Study&lt;/em&gt;&lt;/a&gt;. Journal of Privacy and Confidentiality. 2011.&lt;/p&gt;
+&lt;p&gt;Latanya Sweeney. &lt;a href="http://dataprivacylab.org/dataprivacy/projects/kanonymity/kanonymity.pdf"&gt;&lt;em&gt;k-Anonymity: A Model for Protecting Privacy&lt;/em&gt;&lt;/a&gt;.  International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems, 2002.&lt;/p&gt;
+&lt;p&gt;Ori Heffetz and Katrina Liggett. &lt;a href="http://www.aeaweb.org/full_issue.php?doi=10.1257/jep.28.2#page=77"&gt;&lt;em&gt;Privacy and Data-Based Research&lt;/em&gt;&lt;/a&gt;. Journal of Economic Perspectives, Spring 2014.&lt;/p&gt;
+&lt;h2&gt;Economics of Security Vulnerabilities&lt;/h2&gt;
+&lt;p&gt;Ashish Arora, Anand Nandkumar, Chris Forman, and Rahul Telang. &lt;a href="http://scheller.gatech.edu/directory/faculty/forman/pubs/Info_Security.pdf"&gt;&lt;em&gt;Competition and Patching of Security Vulnerabilities: An Empirical Analysis&lt;/em&gt;&lt;/a&gt;. Information Economics and Policy, 22, 164-177. 2010.&lt;/p&gt;
+&lt;p&gt;Tyler Moore and Ross Anderson. &lt;a href="ftp://ftp.deas.harvard.edu/techreports/tr-03-11.pdf"&gt;&lt;em&gt;Economics and Internet Security:
+a Survey of Recent Analytical, Empirical and Behavioral Research&lt;/em&gt;&lt;/a&gt;.  2011.&lt;/p&gt;
+&lt;p&gt;See also Ross Anderson's &lt;a href="http://www.cl.cam.ac.uk/~rja14/econsec.html"&gt;&lt;em&gt;Economics and Security Resource Page&lt;/em&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Data security and policy: tradeoffs and challenges to implementation&lt;/h2&gt;
+&lt;p&gt;Amalia Miller and Catherine Tucker. &lt;a href="http://www.unc.edu/the/archives/miller_tucker.pdf"&gt;&lt;em&gt;Privacy Protection and
+Technology Diffusion: The Case of Electronic Medical Records&lt;/em&gt;&lt;/a&gt;. Management Science,  55(7): 1077–1093. 2009.&lt;/p&gt;
+&lt;p&gt;Hal Varian. &lt;a href="http://link.springer.com/chapter/10.1007/b104899_7"&gt;&lt;em&gt;Economic Aspects of Personal Privacy&lt;/em&gt;&lt;/a&gt;. Internet Policy and Economics, 2009.&lt;/p&gt;
+&lt;p&gt;Alessandro Acquisti and Hal Varian. &lt;a href="http://www.mightbeevil.com/econcs/static/docs/privacy.pdf"&gt;&lt;em&gt;Conditioning Prices on
+Purchase History&lt;/em&gt;&lt;/a&gt;.  Marketing Science 2005.&lt;/p&gt;
+&lt;p&gt;Avi Goldfarb and Catherine Tucker. 2011. &lt;a href="http://dspace.mit.edu/openaccess-disseminate/1721.1/64920"&gt;&lt;em&gt;Privacy Regulation and Online Advertising&lt;/em&gt;&lt;/a&gt;. Management Science, 57(1), 57-71.  2011.&lt;/p&gt;
+&lt;p&gt;David Reiley and Justin Rao. &lt;a href="http://davidreiley.com/papers/SpamEconomics.pdf"&gt;&lt;em&gt;The Economics of Spam&lt;/em&gt;&lt;/a&gt;. Journal of Economic Perspectives, 26(3), 87-110. 2012.&lt;/p&gt;
+&lt;p&gt;Benjamin Edelman. &lt;a href="http://www.benedelman.org/publications/beautifulsecurity.pdf"&gt;&lt;em&gt;Securing Online Advertising: Rustlers and Sheriffs in the New Wild West&lt;/em&gt;&lt;/a&gt;.  In &lt;em&gt;Beautiful Security&lt;/em&gt;, edited by Andy Oram and John Viega, 2009.&lt;/p&gt;
+&lt;h2&gt;Crypto Currencies&lt;/h2&gt;
+&lt;p&gt;Satoshi Nakamoto.  &lt;a href="https://bitcoin.org/bitcoin.pdf"&gt;&lt;em&gt;Bitcoin: A Peer-to-Peer Electronic Cash System&lt;/em&gt;&lt;/a&gt;. 2009.&lt;/p&gt;
+&lt;p&gt;Eli Ben-Sasson, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers, Eran Tromer, Madars Virza. &lt;a href="http://zerocash-project.org/media/pdf/zerocash-oakland2014.pdf"&gt;&lt;em&gt;Zerocash: Decentralized Anonymous Payments from Bitcoin&lt;/em&gt;&lt;/a&gt;.  IEEE Symposium on Security and Privacy (Oakland) 2014. &lt;/p&gt;
+&lt;p&gt;Ian Miers, Christina Garman, Matthew Green, Aviel D. Rubin. &lt;a href="http://zerocoin.org/media/pdf/ZerocoinOakland.pdf"&gt;&lt;em&gt;Zerocoin: Anonymous Distributed E-Cash from Bitcoin&lt;/em&gt;&lt;/a&gt;. IEEE Symposium on Security and Privacy (Oakland) 2013. &lt;/p&gt;
+&lt;p&gt;Dorit Ron and Adi Shamir. &lt;a href="http://eprint.iacr.org/2012/584.pdf"&gt;&lt;em&gt;Quantitative Analysis of the Full Bitcoin Transaction Graph&lt;/em&gt;&lt;/a&gt;. 2012.&lt;/p&gt;
+&lt;p&gt;Joshua A. Kroll, Ian C. Davey, and Edward W. Felten. &lt;a href="http://www.weis2013.econinfosec.org/papers/KrollDaveyFeltenWEIS2013.pdf"&gt;&lt;em&gt;The Economics of Bitcoin Mining, or Bitcoin in the Presence of Adversaries&lt;/em&gt;&lt;/a&gt;. WEIS 2013.&lt;/p&gt;
+&lt;p&gt;Sarah Meiklejohn, Marjori Pomarole, Grant Jordan, Kirill Levchenko, Damon McCoy, Geoffrey M. Voelker, Stefan Savage.  &lt;a href="http://www.cs.gmu.edu/~mccoy/papers/imc13.pdf"&gt;&lt;em&gt;A Fistful of Bitcoins: Characterizing Payments Among Men with No Names&lt;/em&gt;&lt;/a&gt;. IMC 2013.&lt;/p&gt;
+&lt;h2&gt;Cybercrime Economics&lt;/h2&gt;
+&lt;p&gt;Nicolas Christin. &lt;a href="https://www.cylab.cmu.edu/files/pdfs/tech_reports/CMUCyLab12018.pdf"&gt;Traveling the Silk Road: A Measurement Analysis of a Large Anonymous Online Marketplace&lt;/a&gt;. July 2012.&lt;/p&gt;
+&lt;p&gt;Damon McCoy, Andreas Pitsillidis, Grant Jordan, Nicholas Weaver, Christian Kreibich, Brian Krebs, Geoffrey M. Voelker, Stefan Savage, Kirill Levchenko. &lt;a href="http://cseweb.ucsd.edu/~savage/papers/UsenixSec12.pdf"&gt;&lt;em&gt;PharmaLeaks: Understanding the Business of Online Pharmaceutical Affiliate Programs&lt;/em&gt;&lt;/a&gt;. USENIX Security 2012.&lt;/p&gt;
+&lt;p&gt;Marti Motoyama, Damon McCoy, Kirill Levchenko, Stefan Savage and Geoffrey M. Voelker.
+&lt;a href="http://cseweb.ucsd.edu/~voelker/pubs/forums-imc11.pdf"&gt;&lt;em&gt;An Analysis of Underground Forums&lt;/em&gt;&lt;/a&gt;. IMC 2011.&lt;/p&gt;
+&lt;p&gt;Chris Kanich, Nicholas Weaver, Damon McCoy, Tristan Halvorson, Christian Kreibich, Kirill Levchenko, Vern Paxson, Geoffrey M. Voelker, Stefan Savage. &lt;a href="http://cseweb.ucsd.edu/~savage/papers/UsenixSec11-SMTM.pdf"&gt;&lt;em&gt;Show Me the Money: Characterizing Spam-advertised Revenue&lt;/em&gt;&lt;/a&gt;. USENIX Security 2011.&lt;/p&gt;</summary></entry><entry><title>EconCS</title><link href="http://www.mightbeevil.com/econcs/signup.html" rel="alternate"></link><updated>2014-09-01T00:00:00-04:00</updated><author><name>David Evans</name></author><id>tag:www.mightbeevil.com/econcs,2014-09-01:signup.html</id><summary type="html">&lt;p&gt;Join the &lt;a href="https://groups.google.com/forum/#!forum/econcshoos"&gt;Mailing
+List&lt;/a&gt;, and submit
+the form below:&lt;/p&gt;
+&lt;p&gt;&lt;center&gt;
+&lt;iframe
+src="https://docs.google.com/forms/d/1REGybjL0HeA3Zf0-Vgve9yjn_BlA6Em8VwnHvDvtyzU/viewform?embedded=true"
+width="760" height="500" frameborder="0" marginheight="0"
+marginwidth="0"&gt;Loading...&lt;/iframe&gt;
+&lt;/center&gt;&lt;/p&gt;
+&lt;p&gt;Don't forget to also subscribe to the &lt;a href="https://groups.google.com/forum/#!forum/econcshoos"&gt;Mailing List&lt;/a&gt;.&lt;/p&gt;</summary></entry></feed>

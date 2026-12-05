@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Modules.ComparatorsFilter_2NL_NL (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">ComparatorsFilter_2NL_NL.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC.Modules;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> ComparatorsFilter_2NL_NL <FONT ID="Implements">implements</FONT> <A HREF="../../YaoGC/Modules/Module.java.html">Module</A> {
+<A NAME="8"></A>    <FONT ID="Int">int</FONT> N, L;
+<A NAME="9"></A>    Circuit spcmp3;
+<A NAME="10"></A>    Circuit spcmp2;
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> ComparatorsFilter_2NL_NL(<FONT ID="Int">int</FONT> n, <FONT ID="Int">int</FONT> l) {
+<A NAME="13"></A>    N = n;
+<A NAME="14"></A>    L = l;
+<A NAME="15"></A>
+<A NAME="16"></A>    spcmp3 = <FONT ID="New">new</FONT> SPCMP_3L_L(l);
+<A NAME="17"></A>    spcmp2 = <FONT ID="New">new</FONT> SPCMP_2L_L(l);
+<A NAME="18"></A>    <FONT ID="Try">try</FONT>{
+<A NAME="19"></A>        spcmp3.build();
+<A NAME="20"></A>        spcmp2.build();
+<A NAME="21"></A>    }
+<A NAME="22"></A>    <FONT ID="Catch">catch</FONT>(Exception e){
+<A NAME="23"></A>        e.printStackTrace();
+<A NAME="24"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="25"></A>    }
+<A NAME="26"></A>    }
+<A NAME="27"></A>
+<A NAME="28"></A>    <FONT ID="Public">public</FONT> State[] execute(State[] numbers) {
+<A NAME="29"></A>    assert numbers.length == <FONT ID="IntegerLiteral">2</FONT>*N : <FONT ID="StringLiteral">"Mismatch on length of number array"</FONT>;
+<A NAME="30"></A>
+<A NAME="31"></A>    State[] res = <FONT ID="New">new</FONT> State[N];
+<A NAME="32"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="IntegerLiteral">2</FONT>*N-<FONT ID="IntegerLiteral">2</FONT>; i+=<FONT ID="IntegerLiteral">2</FONT>) {
+<A NAME="33"></A>        State in = State.fromConcatenation(numbers[i+<FONT ID="IntegerLiteral">1</FONT>], numbers[i]);
+<A NAME="34"></A>        in = State.fromConcatenation(numbers[i+<FONT ID="IntegerLiteral">2</FONT>], in);
+<A NAME="35"></A>        State out = spcmp3.startExecuting(in);
+<A NAME="36"></A>        
+<A NAME="37"></A>        res[i/<FONT ID="IntegerLiteral">2</FONT>] = State.extractState(out, <FONT ID="IntegerLiteral">0</FONT>, L);
+<A NAME="38"></A>    }
+<A NAME="39"></A>    State in = State.fromConcatenation(numbers[<FONT ID="IntegerLiteral">2</FONT>*N-<FONT ID="IntegerLiteral">1</FONT>], numbers[<FONT ID="IntegerLiteral">2</FONT>*N-<FONT ID="IntegerLiteral">2</FONT>]);
+<A NAME="40"></A>    res[N-<FONT ID="IntegerLiteral">1</FONT>] = spcmp2.startExecuting(in);
+<A NAME="41"></A>
+<A NAME="42"></A>    <FONT ID="Return">return</FONT> res;
+<A NAME="43"></A>    }
+<A NAME="44"></A>
+<A NAME="45"></A>    <FONT ID="Public">public</FONT> State execute(State s) { <FONT ID="Return">return</FONT> <FONT ID="Null">null</FONT>; }
+<A NAME="46"></A>}</pre>
+</BODY>
+</HTML>

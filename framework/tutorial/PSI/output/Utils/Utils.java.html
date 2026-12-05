@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Utils.Utils (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Utils.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT><FONT ID="Package">package</FONT> <A HREF="../Utils/Utils.java.html">Utils</A>;
+<A NAME="3"></A>
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> Utils {
+<A NAME="9"></A>
+<A NAME="10"></A>    <FONT ID="Private">private</FONT> Utils(){}
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger packInts(<FONT ID="Int">int</FONT>[] numbers, <FONT ID="Int">int</FONT> unitLength, <FONT ID="Int">int</FONT> effLength) {
+<A NAME="13"></A>    BigInteger result = BigInteger.ZERO;
+<A NAME="14"></A>    BigInteger mask = BigInteger.ONE.shiftLeft(effLength).subtract(BigInteger.ONE);
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numbers.length; i++) {
+<A NAME="17"></A>        result = result.shiftLeft(unitLength);
+<A NAME="18"></A>        result = result.or(BigInteger.valueOf(numbers[i]).and(mask));
+<A NAME="19"></A>    }
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="22"></A>    }
+<A NAME="23"></A>
+<A NAME="24"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT>[] unpackInts(BigInteger packedNum, <FONT ID="Int">int</FONT> count, <FONT ID="Int">int</FONT> unitLength, <FONT ID="Int">int</FONT> effLength) {
+<A NAME="25"></A>    <FONT ID="Int">int</FONT>[] result = <FONT ID="New">new</FONT> <FONT ID="Int">int</FONT>[count];
+<A NAME="26"></A>    BigInteger mask = BigInteger.ONE.shiftLeft(effLength-<FONT ID="IntegerLiteral">1</FONT>).subtract(BigInteger.ONE);
+<A NAME="27"></A>
+<A NAME="28"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; count; i++) {
+<A NAME="29"></A>        BigInteger tmp = packedNum.and(mask);
+<A NAME="30"></A>        result[count-<FONT ID="IntegerLiteral">1</FONT>-i] = tmp.intValue();
+<A NAME="31"></A>        packedNum = packedNum.shiftRight(unitLength);
+<A NAME="32"></A>    }
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="35"></A>    }
+<A NAME="36"></A>
+<A NAME="37"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger packNumbers(BigInteger[] numbers, <FONT ID="Int">int</FONT> unitLength, <FONT ID="Int">int</FONT> effLength) {
+<A NAME="38"></A>    BigInteger result = BigInteger.ZERO;
+<A NAME="39"></A>    BigInteger mask = BigInteger.ONE.shiftLeft(effLength).subtract(BigInteger.ONE);
+<A NAME="40"></A>
+<A NAME="41"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numbers.length; i++) {
+<A NAME="42"></A>        result = result.shiftLeft(unitLength);
+<A NAME="43"></A>        result = result.or(numbers[i].and(mask));
+<A NAME="44"></A>    }
+<A NAME="45"></A>
+<A NAME="46"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger[] unpackNumbers(BigInteger packedNum, <FONT ID="Int">int</FONT> count, <FONT ID="Int">int</FONT> unitLength, <FONT ID="Int">int</FONT> effLength) {
+<A NAME="50"></A>    BigInteger[] result = <FONT ID="New">new</FONT> BigInteger[count];
+<A NAME="51"></A>    BigInteger mask = BigInteger.ONE.shiftLeft(effLength-<FONT ID="IntegerLiteral">1</FONT>).subtract(BigInteger.ONE);
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; count; i++) {
+<A NAME="54"></A>        result[count-<FONT ID="IntegerLiteral">1</FONT>-i] = packedNum.and(mask);
+<A NAME="55"></A>        packedNum = packedNum.shiftRight(unitLength);
+<A NAME="56"></A>    }
+<A NAME="57"></A>
+<A NAME="58"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="59"></A>    }
+<A NAME="60"></A>
+<A NAME="61"></A>    <FONT ID="MultiLineComment">/* 
+<A NAME="62"></A>     * Write the least significant n bytes of the BigInteger m to os. (Serialization)
+<A NAME="63"></A>     */</FONT>
+<A NAME="64"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> writeBigInteger(BigInteger m, <FONT ID="Int">int</FONT> n, OutputStream os) {
+<A NAME="65"></A>    <FONT ID="Byte">byte</FONT>[] temp = <FONT ID="New">new</FONT> <FONT ID="Byte">byte</FONT>[n];
+<A NAME="66"></A>    BigInteger mask = BigInteger.valueOf(<FONT ID="IntegerLiteral">0xFF</FONT>);
+<A NAME="67"></A>
+<A NAME="68"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; n; j++) {
+<A NAME="69"></A>        temp[j] = (<FONT ID="Byte">byte</FONT>) m.and(mask).intValue();
+<A NAME="70"></A>        m = m.shiftRight(<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="71"></A>    }
+<A NAME="72"></A>
+<A NAME="73"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="74"></A>        os.write(temp);
+<A NAME="75"></A>    }
+<A NAME="76"></A>    <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="77"></A>        e.printStackTrace();
+<A NAME="78"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="79"></A>    }
+<A NAME="80"></A>    }
+<A NAME="81"></A>
+<A NAME="82"></A>    <FONT ID="MultiLineComment">/* 
+<A NAME="83"></A>     * Read a BigInteger of n bytes from "is", which is written with writeBigInteger. (Deserialization)
+<A NAME="84"></A>     */</FONT>
+<A NAME="85"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger readBigInteger(<FONT ID="Int">int</FONT> n, InputStream is) {
+<A NAME="86"></A>    DataInputStream dis = <FONT ID="New">new</FONT> DataInputStream(is);
+<A NAME="87"></A>    BigInteger ret = BigInteger.ZERO;
+<A NAME="88"></A>
+<A NAME="89"></A>    <FONT ID="Byte">byte</FONT>[] temp = <FONT ID="New">new</FONT> <FONT ID="Byte">byte</FONT>[n];
+<A NAME="90"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="91"></A>        dis.readFully(temp, <FONT ID="IntegerLiteral">0</FONT>, n);
+<A NAME="92"></A>    }
+<A NAME="93"></A>    <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="94"></A>        e.printStackTrace();
+<A NAME="95"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="96"></A>    }
+<A NAME="97"></A>
+<A NAME="98"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = n-<FONT ID="IntegerLiteral">1</FONT>; j &gt;= <FONT ID="IntegerLiteral">0</FONT>; j--) {
+<A NAME="99"></A>        ret = ret.or(BigInteger.valueOf(<FONT ID="IntegerLiteral">0xFF</FONT> &amp; temp[j]));
+<A NAME="100"></A>        ret = ret.shiftLeft(<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="101"></A>    }
+<A NAME="102"></A>    ret = ret.shiftRight(<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="103"></A>
+<A NAME="104"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="105"></A>    }
+<A NAME="106"></A>
+<A NAME="107"></A>
+<A NAME="108"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> writeBigInteger(BigInteger m, ObjectOutputStream oos) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="109"></A>    <FONT ID="Byte">byte</FONT>[] bytes = m.toByteArray();
+<A NAME="110"></A>    oos.writeInt(bytes.length);
+<A NAME="111"></A>    oos.write(bytes);
+<A NAME="112"></A>    }
+<A NAME="113"></A>
+<A NAME="114"></A>    <FONT ID="MultiLineComment">/* 
+<A NAME="115"></A>     * Read a BigInteger of n bytes from "is", which is written with writeBigInteger. (Deserialization)
+<A NAME="116"></A>     */</FONT>
+<A NAME="117"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger readBigInteger(ObjectInputStream ois) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="118"></A>    DataInputStream dis = <FONT ID="New">new</FONT> DataInputStream(ois);
+<A NAME="119"></A>    <FONT ID="Int">int</FONT> length = ois.readInt();
+<A NAME="120"></A>    <FONT ID="Byte">byte</FONT>[] bytes = <FONT ID="New">new</FONT> <FONT ID="Byte">byte</FONT>[length];
+<A NAME="121"></A>    dis.readFully(bytes, <FONT ID="IntegerLiteral">0</FONT>, length);
+<A NAME="122"></A>
+<A NAME="123"></A>    <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> BigInteger(bytes);
+<A NAME="124"></A>    }
+<A NAME="125"></A>
+<A NAME="126"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> writeBigIntegerArray(BigInteger[] arr, <FONT ID="Int">int</FONT> n, ObjectOutputStream oos) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="127"></A>    <FONT ID="Int">int</FONT> length = arr.length;
+<A NAME="128"></A>    oos.writeInt(length);
+<A NAME="129"></A>
+<A NAME="130"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; length; i++) 
+<A NAME="131"></A>        Utils.writeBigInteger(arr[i], n, oos);
+<A NAME="132"></A>
+<A NAME="133"></A>    oos.flush();
+<A NAME="134"></A>    }
+<A NAME="135"></A>
+<A NAME="136"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger[] readBigIntegerArray(<FONT ID="Int">int</FONT> n, ObjectInputStream ois) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="137"></A>    <FONT ID="Int">int</FONT> length = ois.readInt();
+<A NAME="138"></A>    BigInteger[] ret = <FONT ID="New">new</FONT> BigInteger[length];
+<A NAME="139"></A>
+<A NAME="140"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; length; i++)
+<A NAME="141"></A>        ret[i] = Utils.readBigInteger(n, ois);
+<A NAME="142"></A>
+<A NAME="143"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="144"></A>    }
+<A NAME="145"></A>}
+<A NAME="146"></A></pre>
+</BODY>
+</HTML>

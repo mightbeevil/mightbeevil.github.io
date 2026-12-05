@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.E_AND_2_1 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">E_AND_2_1.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> Cipher.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Class">class</FONT> E_AND_2_1 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/AND_2_1.java.html">AND_2_1</A> {
+<A NAME="9"></A>    <FONT ID="Public">public</FONT> E_AND_2_1() {
+<A NAME="10"></A>    <FONT ID="Super">super</FONT>(<FONT ID="StringLiteral">"E_AND_2_1"</FONT>);
+<A NAME="11"></A>    }
+<A NAME="12"></A>
+<A NAME="13"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execYao() {
+<A NAME="14"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="15"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="16"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="17"></A>
+<A NAME="18"></A>    receiveGTT();
+<A NAME="19"></A>    
+<A NAME="20"></A>    <FONT ID="Int">int</FONT> i0 = Wire.getLSB(inWireL.lbl);
+<A NAME="21"></A>    i0 = inWireL.invd ? (<FONT ID="IntegerLiteral">1</FONT> - i0) : i0;
+<A NAME="22"></A>    <FONT ID="Int">int</FONT> i1 = Wire.getLSB(inWireR.lbl);
+<A NAME="23"></A>    i1 = inWireR.invd ? (<FONT ID="IntegerLiteral">1</FONT> - i1) : i1;
+<A NAME="24"></A>    
+<A NAME="25"></A>    BigInteger out = Cipher.decrypt(inWireL.lbl, inWireR.lbl, 
+<A NAME="26"></A>                    outWire.serialNum, gtt[i0][i1]);
+<A NAME="27"></A>    
+<A NAME="28"></A>    outWire.setLabel(out);
+<A NAME="29"></A>    }
+<A NAME="30"></A>}
+<A NAME="31"></A></pre>
+</BODY>
+</HTML>

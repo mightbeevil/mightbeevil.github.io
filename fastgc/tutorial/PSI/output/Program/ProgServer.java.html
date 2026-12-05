@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.ProgServer (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">ProgServer.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.net.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> org.apache.commons.io.output.CountingOutputStream;
+<A NAME="6"></A><FONT ID="Import">import</FONT> org.apache.commons.io.input.CountingInputStream;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="9"></A><FONT ID="Import">import</FONT> OT.*;
+<A NAME="10"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="11"></A>
+<A NAME="12"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> ProgServer <FONT ID="Extends">extends</FONT> <A HREF="../Program/Program.java.html">Program</A> {
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Final">final</FONT> <FONT ID="Private">private</FONT>  <FONT ID="Int">int</FONT>         serverPort   = <FONT ID="IntegerLiteral">23456</FONT>;             <FONT ID="SingleLineComment">// server port number
+<A NAME="15"></A></FONT>    <FONT ID="Private">private</FONT> ServerSocket       sock         = <FONT ID="Null">null</FONT>;              <FONT ID="SingleLineComment">// original server socket
+<A NAME="16"></A></FONT>    <FONT ID="Private">private</FONT> Socket             clientSocket = <FONT ID="Null">null</FONT>;              <FONT ID="SingleLineComment">// socket created by accept
+<A NAME="17"></A></FONT>
+<A NAME="18"></A>    <FONT ID="Protected">protected</FONT> Sender snder;
+<A NAME="19"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> otNumOfPairs;
+<A NAME="20"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> otMsgBitLength = Wire.labelBitLength;
+<A NAME="21"></A>    
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> run() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="23"></A>    create_socket_and_listen();
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Super">super</FONT>.run();
+<A NAME="26"></A>
+<A NAME="27"></A>    cleanup();
+<A NAME="28"></A>    }
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> init() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="31"></A>    Program.iterCount = ProgCommon.ois.readInt();
+<A NAME="32"></A>    System.out.println(Program.iterCount);
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Super">super</FONT>.init();
+<A NAME="35"></A>    }
+<A NAME="36"></A>
+<A NAME="37"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> create_socket_and_listen() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="38"></A>    sock = <FONT ID="New">new</FONT> ServerSocket(serverPort);            <FONT ID="SingleLineComment">// create socket and bind to port
+<A NAME="39"></A></FONT>    System.out.println(<FONT ID="StringLiteral">"waiting for client to connect"</FONT>);
+<A NAME="40"></A>    clientSocket = sock.accept();                   <FONT ID="SingleLineComment">// wait for client to connect
+<A NAME="41"></A></FONT>    System.out.println(<FONT ID="StringLiteral">"client has connected"</FONT>);
+<A NAME="42"></A>
+<A NAME="43"></A>    CountingOutputStream cos = <FONT ID="New">new</FONT> CountingOutputStream(clientSocket.getOutputStream());
+<A NAME="44"></A>    CountingInputStream  cis = <FONT ID="New">new</FONT> CountingInputStream(clientSocket.getInputStream());
+<A NAME="45"></A>    
+<A NAME="46"></A>    ProgCommon.oos = <FONT ID="New">new</FONT> ObjectOutputStream(cos);
+<A NAME="47"></A>    ProgCommon.ois = <FONT ID="New">new</FONT> ObjectInputStream(cis);
+<A NAME="48"></A>
+<A NAME="49"></A>    StopWatch.cos = cos;
+<A NAME="50"></A>    StopWatch.cis = cis;
+<A NAME="51"></A>    }
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> cleanup() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="54"></A>    ProgCommon.oos.close();                          <FONT ID="SingleLineComment">// close everything
+<A NAME="55"></A></FONT>    ProgCommon.ois.close();
+<A NAME="56"></A>    clientSocket.close();
+<A NAME="57"></A>    sock.close();
+<A NAME="58"></A>    }
+<A NAME="59"></A>
+<A NAME="60"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> initializeOT() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="61"></A>    otNumOfPairs = ProgCommon.ois.readInt();
+<A NAME="62"></A>
+<A NAME="63"></A>    snder = <FONT ID="New">new</FONT> OTExtSender(otNumOfPairs, otMsgBitLength, ProgCommon.ois, ProgCommon.oos);
+<A NAME="64"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"OT preparation"</FONT>);
+<A NAME="65"></A>    }
+<A NAME="66"></A>
+<A NAME="67"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="68"></A>    ProgCommon.oos.writeInt(Wire.labelBitLength);
+<A NAME="69"></A>    ProgCommon.oos.flush();
+<A NAME="70"></A>    Wire.R = <FONT ID="New">new</FONT> java.math.BigInteger(Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>, Wire.rnd);
+<A NAME="71"></A>    Circuit.isForGarbling = <FONT ID="True">true</FONT>;
+<A NAME="72"></A>    Circuit.setIOStream(ProgCommon.ois, ProgCommon.oos);
+<A NAME="73"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"circuit preparation"</FONT>);
+<A NAME="74"></A>    }
+<A NAME="75"></A>}</pre>
+</BODY>
+</HTML>

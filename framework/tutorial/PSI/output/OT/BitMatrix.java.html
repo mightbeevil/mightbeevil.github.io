@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.BitMatrix (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">BitMatrix.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Class">class</FONT> BitMatrix {
+<A NAME="7"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> nRows;
+<A NAME="8"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> nCols;
+<A NAME="9"></A>    BigInteger[] data;   <FONT ID="SingleLineComment">// column vectors of the matrix
+<A NAME="10"></A></FONT>
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> BitMatrix(<FONT ID="Int">int</FONT> rows, <FONT ID="Int">int</FONT> cols) {
+<A NAME="12"></A>    nRows = rows;
+<A NAME="13"></A>    nCols = cols;
+<A NAME="14"></A>    data = <FONT ID="New">new</FONT> BigInteger[nCols];
+<A NAME="15"></A>    }
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> initialize(Random rnd) {
+<A NAME="18"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; nCols; i++)
+<A NAME="19"></A>        data[i] = <FONT ID="New">new</FONT> BigInteger(nRows, rnd);
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> transpose() {
+<A NAME="23"></A>    <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> t = <FONT ID="New">new</FONT> <A HREF="../OT/BitMatrix.java.html">BitMatrix</A>(nCols, nRows);
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; nRows; i++)
+<A NAME="26"></A>        t.data[i] = BigInteger.ZERO;
+<A NAME="27"></A>
+<A NAME="28"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; nCols; j++)
+<A NAME="29"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; nRows; i++)
+<A NAME="30"></A>        <FONT ID="If">if</FONT> (data[j].testBit(i))
+<A NAME="31"></A>            t.data[i] = t.data[i].setBit(j);
+<A NAME="32"></A>
+<A NAME="33"></A>    <FONT ID="Return">return</FONT> t;
+<A NAME="34"></A>    }
+<A NAME="35"></A>}</pre>
+</BODY>
+</HTML>

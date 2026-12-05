@@ -1,0 +1,81 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.MultiTMClient (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">MultiTMClient.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="8"></A><FONT ID="Import">import</FONT> OT.*;
+<A NAME="9"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="10"></A>
+<A NAME="11"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> MultiTMClient <FONT ID="Extends">extends</FONT> <A HREF="../Program/ProgClient.java.html">ProgClient</A>{
+<A NAME="12"></A>    <FONT ID="Static">static</FONT> BigInteger Y; 
+<A NAME="13"></A>    
+<A NAME="14"></A>    <FONT ID="Private">private</FONT> BigInteger[] Xlbs, Ylbs;
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> State outputState;
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> MultiTMClient() {}
+<A NAME="18"></A>
+<A NAME="19"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> init() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="20"></A>    Y = (BigInteger) MultiTMCommon.ois.readObject();
+<A NAME="21"></A>    
+<A NAME="22"></A>    otNumOfPairs = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="23"></A>
+<A NAME="24"></A>    <FONT ID="Super">super</FONT>.init();
+<A NAME="25"></A>    MultiTMCommon.initCircuits();
+<A NAME="26"></A>    }
+<A NAME="27"></A>
+<A NAME="28"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execTransfer() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="29"></A>    <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="30"></A>
+<A NAME="31"></A>    Xlbs = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="32"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="IntegerLiteral">2</FONT>; i++) {
+<A NAME="33"></A>        Xlbs[i] = Utils.readBigInteger(bytelength, 
+<A NAME="34"></A>                           MultiTMCommon.ois);
+<A NAME="35"></A>        }
+<A NAME="36"></A>   
+<A NAME="37"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"receiving labels for peer's inputs"</FONT>);
+<A NAME="38"></A>
+<A NAME="39"></A>    BigInteger temp = BigInteger.ZERO;
+<A NAME="40"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="IntegerLiteral">2</FONT>; i++)
+<A NAME="41"></A>        <FONT ID="If">if</FONT> (Y.testBit(i))
+<A NAME="42"></A>            temp = temp.setBit(i);
+<A NAME="43"></A>
+<A NAME="44"></A>    rcver.execProtocol(temp);
+<A NAME="45"></A>    Ylbs = rcver.getData();
+<A NAME="46"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"receiving labels for self's inputs"</FONT>);
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execCircuit() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="50"></A>    outputState = MultiTMCommon.execCircuit(Xlbs, Ylbs);
+<A NAME="51"></A>    }
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> interpretResult() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="54"></A>        MultiTMCommon.oos.writeObject(outputState.toLabels());
+<A NAME="55"></A>    MultiTMCommon.oos.flush();
+<A NAME="56"></A>
+<A NAME="57"></A>    }
+<A NAME="58"></A>
+<A NAME="59"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> verify_result() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="60"></A>
+<A NAME="61"></A>    }
+<A NAME="62"></A>}</pre>
+</BODY>
+</HTML>

@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Utility (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Utility.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> Utility {
+<A NAME="9"></A>
+<A NAME="10"></A>    <FONT ID="MultiLineComment">/*
+<A NAME="11"></A>     * Extract the length number of least significant bits of BigInteger x.
+<A NAME="12"></A>     */</FONT>
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT>[] bigIntegerToBitArray(BigInteger x, <FONT ID="Int">int</FONT> length) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="14"></A>    <FONT ID="Int">int</FONT>[] result = <FONT ID="New">new</FONT> <FONT ID="Int">int</FONT>[length];
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; result.length; i++) {
+<A NAME="17"></A>        result[i] = x.testBit(i) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="18"></A>    }
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="21"></A>    }
+<A NAME="22"></A>
+<A NAME="23"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger bitArrayToUnsignedBigInteger(<FONT ID="Int">int</FONT>[] bits) {
+<A NAME="24"></A>    BigInteger result = BigInteger.ZERO;
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; bits.length; i++) 
+<A NAME="27"></A>        <FONT ID="If">if</FONT> (bits[i] == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="28"></A>        result = result.setBit(i);
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="31"></A>    }
+<A NAME="32"></A>
+<A NAME="33"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger bitArrayToSignedBigInteger(<FONT ID="Int">int</FONT>[] bits) {
+<A NAME="34"></A>    BigInteger result = BigInteger.ZERO;
+<A NAME="35"></A>
+<A NAME="36"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; bits.length; i++) 
+<A NAME="37"></A>        <FONT ID="If">if</FONT> (bits[i] == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="38"></A>        result = result.setBit(i);
+<A NAME="39"></A>
+<A NAME="40"></A>    <FONT ID="Int">int</FONT> signbit = bits[bits.length-<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="41"></A>    <FONT ID="If">if</FONT> (signbit == <FONT ID="IntegerLiteral">1</FONT>) {
+<A NAME="42"></A>        result = result.not().add(BigInteger.ONE.shiftLeft(bits.length)).not();
+<A NAME="43"></A>    }
+<A NAME="44"></A>
+<A NAME="45"></A>    <FONT ID="Return">return</FONT> result;
+<A NAME="46"></A>    }
+<A NAME="47"></A>}</pre>
+</BODY>
+</HTML>

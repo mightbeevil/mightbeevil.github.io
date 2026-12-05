@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.SimpleCircuit_2_1 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">SimpleCircuit_2_1.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> Cipher.Cipher;
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> SimpleCircuit_2_1 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/Circuit.java.html">Circuit</A> {
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Protected">protected</FONT> BigInteger[][] gtt;
+<A NAME="12"></A>
+<A NAME="13"></A>    <FONT ID="SingleLineComment">// public static int counter = 0;
+<A NAME="14"></A></FONT>
+<A NAME="15"></A>    <FONT ID="Public">public</FONT> SimpleCircuit_2_1(String name) {
+<A NAME="16"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">2</FONT>, <FONT ID="IntegerLiteral">1</FONT>, name);
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="SingleLineComment">// if (this instanceof AND_2_1 || this instanceof OR_2_1)
+<A NAME="19"></A></FONT>    <FONT ID="SingleLineComment">//     counter++;
+<A NAME="20"></A></FONT>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> build() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="23"></A>    createInputWires();
+<A NAME="24"></A>    createOutputWires();
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createInputWires() {
+<A NAME="28"></A>    <FONT ID="Super">super</FONT>.createInputWires();
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; inDegree; i++) 
+<A NAME="31"></A>        inputWires[i].addObserver(<FONT ID="This">this</FONT>, <FONT ID="New">new</FONT> <A HREF="../YaoGC/TransitiveObservable.java.html">TransitiveObservable.Socket</A>(inputWires, i));
+<A NAME="32"></A>    }
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createOutputWires() {
+<A NAME="35"></A>    outputWires[<FONT ID="IntegerLiteral">0</FONT>] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>();
+<A NAME="36"></A>    }
+<A NAME="37"></A>
+<A NAME="38"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execute() {
+<A NAME="39"></A>    <FONT ID="SingleLineComment">// if (this instanceof AND_2_1 || this instanceof OR_2_1)
+<A NAME="40"></A></FONT>    <FONT ID="SingleLineComment">//     counter++;
+<A NAME="41"></A></FONT>
+<A NAME="42"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="43"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="44"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="45"></A>
+<A NAME="46"></A>    <FONT ID="If">if</FONT> (inWireL.value != Wire.UNKNOWN_SIG &amp;&amp; inWireR.value != Wire.UNKNOWN_SIG) {
+<A NAME="47"></A>        compute();
+<A NAME="48"></A>    }
+<A NAME="49"></A>    <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (inWireL.value != Wire.UNKNOWN_SIG) {
+<A NAME="50"></A>        <FONT ID="If">if</FONT> (shortCut())
+<A NAME="51"></A>        outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="52"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="53"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="54"></A>        outWire.invd = inWireR.invd;
+<A NAME="55"></A>        outWire.setLabel(inWireR.lbl);
+<A NAME="56"></A>        }
+<A NAME="57"></A>    }
+<A NAME="58"></A>    <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (inWireR.value != Wire.UNKNOWN_SIG) {
+<A NAME="59"></A>        <FONT ID="If">if</FONT> (shortCut()) 
+<A NAME="60"></A>        outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="61"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="62"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="63"></A>        outWire.invd = inWireL.invd;
+<A NAME="64"></A>        outWire.setLabel(inWireL.lbl);
+<A NAME="65"></A>        }
+<A NAME="66"></A>    }
+<A NAME="67"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="68"></A>        outWire.value = Wire.UNKNOWN_SIG;
+<A NAME="69"></A>        outWire.invd = <FONT ID="False">false</FONT>;
+<A NAME="70"></A>
+<A NAME="71"></A>        <FONT ID="If">if</FONT> (collapse()) {
+<A NAME="72"></A>
+<A NAME="73"></A>        }
+<A NAME="74"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="75"></A>        execYao();
+<A NAME="76"></A>        }
+<A NAME="77"></A>    }
+<A NAME="78"></A>    
+<A NAME="79"></A>    <FONT ID="SingleLineComment">// debugPrint();
+<A NAME="80"></A></FONT>
+<A NAME="81"></A>    outWire.setReady();
+<A NAME="82"></A>    }
+<A NAME="83"></A>
+<A NAME="84"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Void">void</FONT> execYao();
+<A NAME="85"></A>
+<A NAME="86"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Boolean">boolean</FONT> shortCut();
+<A NAME="87"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Boolean">boolean</FONT> collapse();
+<A NAME="88"></A>
+<A NAME="89"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> sendGTT() {
+<A NAME="90"></A>        <FONT ID="Try">try</FONT> {
+<A NAME="91"></A>        <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="92"></A>        Utils.writeBigInteger(gtt[<FONT ID="IntegerLiteral">0</FONT>][<FONT ID="IntegerLiteral">1</FONT>], bytelength, oos);
+<A NAME="93"></A>        Utils.writeBigInteger(gtt[<FONT ID="IntegerLiteral">1</FONT>][<FONT ID="IntegerLiteral">0</FONT>], bytelength, oos);
+<A NAME="94"></A>        Utils.writeBigInteger(gtt[<FONT ID="IntegerLiteral">1</FONT>][<FONT ID="IntegerLiteral">1</FONT>], bytelength, oos);
+<A NAME="95"></A>                
+<A NAME="96"></A>            oos.flush();
+<A NAME="97"></A>        }
+<A NAME="98"></A>        <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="99"></A>            e.printStackTrace();
+<A NAME="100"></A>            System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="101"></A>        }
+<A NAME="102"></A>    }
+<A NAME="103"></A>    
+<A NAME="104"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> receiveGTT() {
+<A NAME="105"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="106"></A>        gtt = <FONT ID="New">new</FONT> BigInteger[<FONT ID="IntegerLiteral">2</FONT>][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="107"></A>
+<A NAME="108"></A>        <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="109"></A>        gtt[<FONT ID="IntegerLiteral">0</FONT>][<FONT ID="IntegerLiteral">0</FONT>] = BigInteger.ZERO;
+<A NAME="110"></A>        gtt[<FONT ID="IntegerLiteral">0</FONT>][<FONT ID="IntegerLiteral">1</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="111"></A>        gtt[<FONT ID="IntegerLiteral">1</FONT>][<FONT ID="IntegerLiteral">0</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="112"></A>        gtt[<FONT ID="IntegerLiteral">1</FONT>][<FONT ID="IntegerLiteral">1</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="113"></A>    }
+<A NAME="114"></A>    <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="115"></A>        e.printStackTrace();
+<A NAME="116"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="117"></A>    }
+<A NAME="118"></A>    }
+<A NAME="119"></A>
+<A NAME="120"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> encryptTruthTable() {
+<A NAME="121"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="122"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="123"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="124"></A>
+<A NAME="125"></A>        BigInteger[] labelL = {inWireL.lbl, Wire.conjugate(inWireL.lbl)};
+<A NAME="126"></A>        <FONT ID="If">if</FONT> (inWireL.invd == <FONT ID="True">true</FONT>) {
+<A NAME="127"></A>            BigInteger tmp = labelL[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="128"></A>            labelL[<FONT ID="IntegerLiteral">0</FONT>] = labelL[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="129"></A>            labelL[<FONT ID="IntegerLiteral">1</FONT>] = tmp;
+<A NAME="130"></A>        }
+<A NAME="131"></A>
+<A NAME="132"></A>        BigInteger[] labelR = {inWireR.lbl, Wire.conjugate(inWireR.lbl)};
+<A NAME="133"></A>        <FONT ID="If">if</FONT> (inWireR.invd == <FONT ID="True">true</FONT>) {
+<A NAME="134"></A>            BigInteger tmp = labelR[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="135"></A>            labelR[<FONT ID="IntegerLiteral">0</FONT>] = labelR[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="136"></A>            labelR[<FONT ID="IntegerLiteral">1</FONT>] = tmp;
+<A NAME="137"></A>        }
+<A NAME="138"></A>
+<A NAME="139"></A>        <FONT ID="Int">int</FONT> k = outWire.serialNum;
+<A NAME="140"></A>
+<A NAME="141"></A>    <FONT ID="Int">int</FONT> cL = inWireL.lbl.testBit(<FONT ID="IntegerLiteral">0</FONT>) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="142"></A>    <FONT ID="Int">int</FONT> cR = inWireR.lbl.testBit(<FONT ID="IntegerLiteral">0</FONT>) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="143"></A>
+<A NAME="144"></A>    <FONT ID="If">if</FONT> (cL != <FONT ID="IntegerLiteral">0</FONT> || cR != <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="145"></A>        gtt[<FONT ID="IntegerLiteral">0</FONT> ^ cL][<FONT ID="IntegerLiteral">0</FONT> ^ cR] = Cipher.encrypt(labelL[<FONT ID="IntegerLiteral">0</FONT>], labelR[<FONT ID="IntegerLiteral">0</FONT>], k, gtt[<FONT ID="IntegerLiteral">0</FONT> ^ cL][<FONT ID="IntegerLiteral">0</FONT> ^ cR]);
+<A NAME="146"></A>    <FONT ID="If">if</FONT> (cL != <FONT ID="IntegerLiteral">0</FONT> || cR != <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="147"></A>        gtt[<FONT ID="IntegerLiteral">0</FONT> ^ cL][<FONT ID="IntegerLiteral">1</FONT> ^ cR] = Cipher.encrypt(labelL[<FONT ID="IntegerLiteral">0</FONT>], labelR[<FONT ID="IntegerLiteral">1</FONT>], k, gtt[<FONT ID="IntegerLiteral">0</FONT> ^ cL][<FONT ID="IntegerLiteral">1</FONT> ^ cR]);
+<A NAME="148"></A>    <FONT ID="If">if</FONT> (cL != <FONT ID="IntegerLiteral">1</FONT> || cR != <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="149"></A>        gtt[<FONT ID="IntegerLiteral">1</FONT> ^ cL][<FONT ID="IntegerLiteral">0</FONT> ^ cR] = Cipher.encrypt(labelL[<FONT ID="IntegerLiteral">1</FONT>], labelR[<FONT ID="IntegerLiteral">0</FONT>], k, gtt[<FONT ID="IntegerLiteral">1</FONT> ^ cL][<FONT ID="IntegerLiteral">0</FONT> ^ cR]);
+<A NAME="150"></A>    <FONT ID="If">if</FONT> (cL != <FONT ID="IntegerLiteral">1</FONT> || cR != <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="151"></A>        gtt[<FONT ID="IntegerLiteral">1</FONT> ^ cL][<FONT ID="IntegerLiteral">1</FONT> ^ cR] = Cipher.encrypt(labelL[<FONT ID="IntegerLiteral">1</FONT>], labelR[<FONT ID="IntegerLiteral">1</FONT>], k, gtt[<FONT ID="IntegerLiteral">1</FONT> ^ cL][<FONT ID="IntegerLiteral">1</FONT> ^ cR]);
+<A NAME="152"></A>    }
+<A NAME="153"></A>
+<A NAME="154"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> debugPrint() {
+<A NAME="155"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireL = inputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="156"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> inWireR = inputWires[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="157"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> outWire = outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="158"></A>
+<A NAME="159"></A>    <FONT ID="If">if</FONT> (<FONT ID="This">this</FONT> <FONT ID="InstanceOf">instanceof</FONT> <A HREF="../YaoGC/G_AND_2_1.java.html">G_AND_2_1</A> || <FONT ID="This">this</FONT> <FONT ID="InstanceOf">instanceof</FONT> <A HREF="../YaoGC/G_OR_2_1.java.html">G_OR_2_1</A>) {
+<A NAME="160"></A>        String gtype;
+<A NAME="161"></A>        <FONT ID="If">if</FONT> (<FONT ID="This">this</FONT> <FONT ID="InstanceOf">instanceof</FONT> <A HREF="../YaoGC/AND_2_1.java.html">AND_2_1</A>) {
+<A NAME="162"></A>        System.out.print(Color.blue);
+<A NAME="163"></A>        gtype = <FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"AND"</FONT>); 
+<A NAME="164"></A>        }
+<A NAME="165"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="166"></A>        System.out.print(Color.green);
+<A NAME="167"></A>        gtype = <FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"OR"</FONT>);
+<A NAME="168"></A>        }
+<A NAME="169"></A>        System.out.print(gtype + <FONT ID="StringLiteral">": "</FONT>);
+<A NAME="170"></A>        <FONT ID="If">if</FONT> (inWireL.value == Wire.UNKNOWN_SIG) 
+<A NAME="171"></A>        System.out.print(<FONT ID="StringLiteral">"("</FONT> + 
+<A NAME="172"></A>                 ((!inWireL.invd) ? 
+<A NAME="173"></A>                  (inWireL.lbl + <FONT ID="StringLiteral">", "</FONT> + inWireL.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>))) :
+<A NAME="174"></A>                  (inWireL.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) + <FONT ID="StringLiteral">", "</FONT> + inWireL.lbl))              
+<A NAME="175"></A>                 + <FONT ID="StringLiteral">") "</FONT> + gtype + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="176"></A>        <FONT ID="Else">else</FONT>
+<A NAME="177"></A>        System.out.print(inWireL.value + <FONT ID="StringLiteral">" "</FONT> + gtype + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="178"></A>
+<A NAME="179"></A>        <FONT ID="If">if</FONT> (inWireR.value == Wire.UNKNOWN_SIG)
+<A NAME="180"></A>        System.out.print(<FONT ID="StringLiteral">"("</FONT> + 
+<A NAME="181"></A>                 ((!inWireR.invd) ? 
+<A NAME="182"></A>                  (inWireR.lbl + <FONT ID="StringLiteral">", "</FONT> + inWireR.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>))) :
+<A NAME="183"></A>                  (inWireR.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) + <FONT ID="StringLiteral">", "</FONT> + inWireR.lbl))
+<A NAME="184"></A>                 + <FONT ID="StringLiteral">") = "</FONT>);
+<A NAME="185"></A>        <FONT ID="Else">else</FONT>
+<A NAME="186"></A>        System.out.print(inWireR.value + <FONT ID="StringLiteral">" = "</FONT>);
+<A NAME="187"></A>
+<A NAME="188"></A>        <FONT ID="If">if</FONT> (outWire.value == Wire.UNKNOWN_SIG)
+<A NAME="189"></A>        System.out.print(<FONT ID="StringLiteral">"("</FONT> + 
+<A NAME="190"></A>                 ((!outWire.invd) ? 
+<A NAME="191"></A>                  (outWire.lbl + <FONT ID="StringLiteral">", "</FONT> + outWire.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>))) :
+<A NAME="192"></A>                  (outWire.lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) + <FONT ID="StringLiteral">", "</FONT> + outWire.lbl))
+<A NAME="193"></A>                 + <FONT ID="StringLiteral">")."</FONT>);
+<A NAME="194"></A>        <FONT ID="Else">else</FONT>
+<A NAME="195"></A>        System.out.print(outWire.value + <FONT ID="StringLiteral">"."</FONT>);
+<A NAME="196"></A>        System.out.println(Color.black);
+<A NAME="197"></A>    }
+<A NAME="198"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="199"></A>        String gtype;
+<A NAME="200"></A>        <FONT ID="If">if</FONT> (<FONT ID="This">this</FONT> <FONT ID="InstanceOf">instanceof</FONT> <A HREF="../YaoGC/AND_2_1.java.html">AND_2_1</A>) {
+<A NAME="201"></A>        System.out.print(Color.blue);
+<A NAME="202"></A>        gtype = <FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"AND"</FONT>); 
+<A NAME="203"></A>        }
+<A NAME="204"></A>        <FONT ID="Else">else</FONT> {
+<A NAME="205"></A>        System.out.print(Color.green);
+<A NAME="206"></A>        gtype = <FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"OR"</FONT>);
+<A NAME="207"></A>        }
+<A NAME="208"></A>        System.out.print(gtype + <FONT ID="StringLiteral">": "</FONT>);
+<A NAME="209"></A>        <FONT ID="If">if</FONT> (inWireL.value == Wire.UNKNOWN_SIG) 
+<A NAME="210"></A>        System.out.print(inWireL.lbl + <FONT ID="StringLiteral">" "</FONT> + gtype + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="211"></A>        <FONT ID="Else">else</FONT>
+<A NAME="212"></A>        System.out.print(inWireL.value + <FONT ID="StringLiteral">" "</FONT> + gtype + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="213"></A>
+<A NAME="214"></A>        <FONT ID="If">if</FONT> (inWireR.value == Wire.UNKNOWN_SIG)
+<A NAME="215"></A>        System.out.print(inWireR.lbl + <FONT ID="StringLiteral">" = "</FONT>);
+<A NAME="216"></A>        <FONT ID="Else">else</FONT>
+<A NAME="217"></A>        System.out.print(inWireR.value + <FONT ID="StringLiteral">" = "</FONT>);
+<A NAME="218"></A>
+<A NAME="219"></A>        <FONT ID="If">if</FONT> (outWire.value == Wire.UNKNOWN_SIG)
+<A NAME="220"></A>        System.out.print(outWire.lbl + <FONT ID="StringLiteral">". "</FONT>);
+<A NAME="221"></A>        <FONT ID="Else">else</FONT>
+<A NAME="222"></A>        System.out.print(outWire.value + <FONT ID="StringLiteral">". "</FONT>);
+<A NAME="223"></A>        System.out.println(Color.black);
+<A NAME="224"></A>    }
+<A NAME="225"></A>    }
+<A NAME="226"></A>}
+<A NAME="227"></A></pre>
+</BODY>
+</HTML>

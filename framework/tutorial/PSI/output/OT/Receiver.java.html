@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.Receiver (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Receiver.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> Receiver {
+<A NAME="7"></A>    <FONT ID="Protected">protected</FONT> BigInteger choices;
+<A NAME="8"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> numOfChoices;
+<A NAME="9"></A>    <FONT ID="Protected">protected</FONT> ObjectInputStream ois;
+<A NAME="10"></A>    <FONT ID="Protected">protected</FONT> ObjectOutputStream oos;
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Protected">protected</FONT> BigInteger[] data = <FONT ID="Null">null</FONT>;
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Public">public</FONT> Receiver(<FONT ID="Int">int</FONT> numOfChoices, ObjectInputStream in, ObjectOutputStream out) {
+<A NAME="15"></A>    <FONT ID="This">this</FONT>.numOfChoices = numOfChoices;
+<A NAME="16"></A>    ois = in;
+<A NAME="17"></A>    oos = out;
+<A NAME="18"></A>    }
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger choices) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="21"></A>    <FONT ID="This">this</FONT>.choices = choices;
+<A NAME="22"></A>    }
+<A NAME="23"></A>
+<A NAME="24"></A>    <FONT ID="Public">public</FONT> BigInteger[] getData() {
+<A NAME="25"></A>    <FONT ID="Return">return</FONT> data;
+<A NAME="26"></A>    }
+<A NAME="27"></A>}
+<A NAME="28"></A></pre>
+</BODY>
+</HTML>

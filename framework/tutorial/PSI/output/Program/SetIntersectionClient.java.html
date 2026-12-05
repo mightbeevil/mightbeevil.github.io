@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.SetIntersectionClient (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">SetIntersectionClient.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> OT.*;
+<A NAME="8"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="9"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="10"></A>
+<A NAME="11"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> SetIntersectionClient <FONT ID="Extends">extends</FONT> <A HREF="../Program/ProgClient.java.html">ProgClient</A> {
+<A NAME="12"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> N, L;
+<A NAME="13"></A>    <FONT ID="Static">static</FONT> BigInteger[] Y; 
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> BigInteger[] Xlbs, Ylbs;
+<A NAME="16"></A>    <FONT ID="Private">private</FONT> State[] outputStates;
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="Public">public</FONT> SetIntersectionClient() {
+<A NAME="19"></A>
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> init() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="23"></A>    N = SetIntersectionCommon.ois.readInt();
+<A NAME="24"></A>    L = SetIntersectionCommon.ois.readInt();
+<A NAME="25"></A>    Y = (BigInteger[]) SetIntersectionCommon.ois.readObject();
+<A NAME="26"></A>    
+<A NAME="27"></A>    SetIntersectionCommon.N = N;
+<A NAME="28"></A>    SetIntersectionCommon.L = L;
+<A NAME="29"></A>
+<A NAME="30"></A>    otNumOfPairs = N*L;
+<A NAME="31"></A>
+<A NAME="32"></A>    <FONT ID="Super">super</FONT>.init();
+<A NAME="33"></A>    SetIntersectionCommon.initCircuits();
+<A NAME="34"></A>    }
+<A NAME="35"></A>
+<A NAME="36"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execTransfer() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="37"></A>    <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="38"></A>
+<A NAME="39"></A>    Xlbs = <FONT ID="New">new</FONT> BigInteger[N*L];
+<A NAME="40"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++) {
+<A NAME="41"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; L; j++) {
+<A NAME="42"></A>        Xlbs[i*L+j] = Utils.readBigInteger(bytelength, 
+<A NAME="43"></A>                           SetIntersectionCommon.ois);
+<A NAME="44"></A>        }
+<A NAME="45"></A>        }
+<A NAME="46"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"receiving labels for peer's inputs"</FONT>);
+<A NAME="47"></A>
+<A NAME="48"></A>    BigInteger temp = BigInteger.ZERO;
+<A NAME="49"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++)
+<A NAME="50"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; L; j++)
+<A NAME="51"></A>        <FONT ID="If">if</FONT> (Y[i].testBit(j))
+<A NAME="52"></A>            temp = temp.setBit(i*L+j);
+<A NAME="53"></A>
+<A NAME="54"></A>    rcver.execProtocol(temp);
+<A NAME="55"></A>    Ylbs = rcver.getData();
+<A NAME="56"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"receiving labels for self's inputs"</FONT>);
+<A NAME="57"></A>    }
+<A NAME="58"></A>
+<A NAME="59"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execCircuit() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="60"></A>    outputStates = SetIntersectionCommon.execCircuit(Xlbs, Ylbs);
+<A NAME="61"></A>    }
+<A NAME="62"></A>
+<A NAME="63"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> interpretResult() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="64"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outputStates.length; i++)
+<A NAME="65"></A>        SetIntersectionCommon.oos.writeObject(outputStates[i].toLabels());
+<A NAME="66"></A>    SetIntersectionCommon.oos.flush();
+<A NAME="67"></A>    }
+<A NAME="68"></A>
+<A NAME="69"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> verify_result() <FONT ID="Throws">throws</FONT> Exception { }
+<A NAME="70"></A>}</pre>
+</BODY>
+</HTML>

@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Modules.multiply (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">multiply.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> YaoGC.Modules;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.BigInteger;
+<A NAME="4"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> multiply <FONT ID="Implements">implements</FONT> <A HREF="../../YaoGC/Modules/Module.java.html">Module</A> {
+<A NAME="7"></A>    <FONT ID="Int">int</FONT> N, L;
+<A NAME="8"></A>    <A HREF="../../YaoGC/Modules/Module.java.html">Module</A>[] md = <FONT ID="New">new</FONT> <A HREF="../../YaoGC/Modules/Module.java.html">Module</A>[<FONT ID="IntegerLiteral">3</FONT>];
+<A NAME="9"></A>    <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> SRT = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="10"></A>    <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> FLT = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="11"></A>    <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> SWP = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="12"></A>
+<A NAME="13"></A>    <FONT ID="Public">public</FONT> SetIntersection_2NL_NL(<FONT ID="Int">int</FONT> n, <FONT ID="Int">int</FONT> l) {
+<A NAME="14"></A>    N = n;
+<A NAME="15"></A>    L = l;
+<A NAME="16"></A>
+<A NAME="17"></A>    md[SRT] = <FONT ID="New">new</FONT> <A HREF="../../YaoGC/Modules/BitonicSorter_NL_NL.java.html">BitonicSorter_NL_NL</A>(<FONT ID="IntegerLiteral">2</FONT>*n, l);
+<A NAME="18"></A>    md[FLT] = <FONT ID="New">new</FONT> <A HREF="../../YaoGC/Modules/ComparatorsFilter_2NL_NL.java.html">ComparatorsFilter_2NL_NL</A>(n, l);
+<A NAME="19"></A>    md[SWP] = <FONT ID="New">new</FONT> <A HREF="../../YaoGC/Modules/WaksmanPermutationNetwork_NL_NL.java.html">WaksmanPermutationNetwork_NL_NL</A>(n, l);
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> State[] execute(State[] numbers) {
+<A NAME="23"></A>    assert numbers.length == <FONT ID="IntegerLiteral">2</FONT>*N : <FONT ID="StringLiteral">"Mismatch on length of number array: "</FONT> + numbers.length + <FONT ID="StringLiteral">" != "</FONT> + <FONT ID="IntegerLiteral">2</FONT>*N;
+<A NAME="24"></A>
+<A NAME="25"></A>    State[] states;
+<A NAME="26"></A>    states = md[SRT].execute(numbers);
+<A NAME="27"></A>
+<A NAME="28"></A>    <FONT ID="SingleLineComment">// Utils.StopWatch.taskTimeStamp("SORTING");
+<A NAME="29"></A></FONT>    
+<A NAME="30"></A>    State[] tmp;
+<A NAME="31"></A>    tmp = md[FLT].execute(states);
+<A NAME="32"></A>
+<A NAME="33"></A>    <FONT ID="SingleLineComment">// Utils.StopWatch.taskTimeStamp("COMPARISON");
+<A NAME="34"></A></FONT>
+<A NAME="35"></A>    states = md[SWP].execute(tmp);
+<A NAME="36"></A>
+<A NAME="37"></A>    <FONT ID="Return">return</FONT> states;
+<A NAME="38"></A>    }
+<A NAME="39"></A>
+<A NAME="40"></A>    <FONT ID="Public">public</FONT> State execute(State s) { <FONT ID="Return">return</FONT> <FONT ID="Null">null</FONT>; }
+<A NAME="41"></A>}
+<A NAME="42"></A>
+<A NAME="43"></A>
+<A NAME="44"></A></pre>
+</BODY>
+</HTML>

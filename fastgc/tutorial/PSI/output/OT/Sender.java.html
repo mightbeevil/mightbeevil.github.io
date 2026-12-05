@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.Sender (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Sender.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="5"></A>
+<A NAME="6"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> Sender {
+<A NAME="7"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> numOfPairs;
+<A NAME="8"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> msgBitLength;
+<A NAME="9"></A>    <FONT ID="Protected">protected</FONT> BigInteger[][] msgPairs;
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Protected">protected</FONT> ObjectInputStream ois;
+<A NAME="12"></A>    <FONT ID="Protected">protected</FONT> ObjectOutputStream oos;
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Public">public</FONT> Sender(<FONT ID="Int">int</FONT> numOfPairs, <FONT ID="Int">int</FONT> msgBitLength, 
+<A NAME="15"></A>          ObjectInputStream in, ObjectOutputStream out) {
+<A NAME="16"></A>    <FONT ID="This">this</FONT>.numOfPairs = numOfPairs;
+<A NAME="17"></A>    <FONT ID="This">this</FONT>.msgBitLength = msgBitLength;
+<A NAME="18"></A>    ois = in;
+<A NAME="19"></A>    oos = out;
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger[][] msgPairs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="23"></A>    <FONT ID="If">if</FONT> (msgPairs.length != numOfPairs)
+<A NAME="24"></A>        <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Message pair length error: "</FONT> + 
+<A NAME="25"></A>                msgPairs.length + <FONT ID="StringLiteral">" != "</FONT> + numOfPairs);
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="This">this</FONT>.msgPairs = msgPairs;
+<A NAME="28"></A>    }
+<A NAME="29"></A>}</pre>
+</BODY>
+</HTML>

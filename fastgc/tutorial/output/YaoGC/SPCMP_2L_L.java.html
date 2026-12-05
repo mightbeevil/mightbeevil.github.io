@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.SPCMP_2L_L (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">SPCMP_2L_L.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> SPCMP_2L_L <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A> {
+<A NAME="6"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> L;
+<A NAME="7"></A>    <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> XOR = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="8"></A>    <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT>  OR = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="9"></A>    <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> MUX = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> SPCMP_2L_L(<FONT ID="Int">int</FONT> l) {
+<A NAME="12"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">2</FONT>*l, l, <FONT ID="IntegerLiteral">3</FONT>, <FONT ID="StringLiteral">"SPCMP"</FONT>);
+<A NAME="13"></A>
+<A NAME="14"></A>    L = l;
+<A NAME="15"></A>    }
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="18"></A>    subCircuits[XOR] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2L_L.java.html">XOR_2L_L</A>(L);
+<A NAME="19"></A>    subCircuits[ OR] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/OR_L_1.java.html">OR_L_1</A>(L);
+<A NAME="20"></A>    subCircuits[MUX] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/MUX_2Lplus1_L.java.html">MUX_2Lplus1_L</A>(L);
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="23"></A>    }
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires() {
+<A NAME="26"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++) {
+<A NAME="27"></A>        inputWires[i].connectTo(subCircuits[XOR].inputWires, i);
+<A NAME="28"></A>        inputWires[i+L].connectTo(subCircuits[XOR].inputWires, i+L);
+<A NAME="29"></A>
+<A NAME="30"></A>        inputWires[i].connectTo(subCircuits[MUX].inputWires, MUX_2Lplus1_L.X(i));
+<A NAME="31"></A>
+<A NAME="32"></A>        subCircuits[XOR].outputWires[i].connectTo(subCircuits[OR].inputWires, i);
+<A NAME="33"></A>    }
+<A NAME="34"></A>
+<A NAME="35"></A>    subCircuits[OR].outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(subCircuits[MUX].inputWires, <FONT ID="IntegerLiteral">2</FONT>*L);
+<A NAME="36"></A>    }
+<A NAME="37"></A>
+<A NAME="38"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires() {
+<A NAME="39"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++)
+<A NAME="40"></A>        outputWires[i] = subCircuits[MUX].outputWires[i];
+<A NAME="41"></A>    }
+<A NAME="42"></A>
+<A NAME="43"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> fixInternalWires() {
+<A NAME="44"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++) {
+<A NAME="45"></A>        <A HREF="../YaoGC/Wire.java.html">Wire</A> internalWire = subCircuits[MUX].inputWires[MUX_2Lplus1_L.Y(i)];
+<A NAME="46"></A>        internalWire.fixWire(<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="47"></A>    }
+<A NAME="48"></A>    }
+<A NAME="49"></A>}</pre>
+</BODY>
+</HTML>

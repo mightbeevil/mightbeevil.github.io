@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.CompositeCircuit (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">CompositeCircuit.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Public">public</FONT> <FONT ID="Abstract">abstract</FONT> <FONT ID="Class">class</FONT> CompositeCircuit <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/Circuit.java.html">Circuit</A> {
+<A NAME="6"></A>    <FONT ID="Protected">protected</FONT> <A HREF="../YaoGC/Circuit.java.html">Circuit</A>[] subCircuits;
+<A NAME="7"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> nSubCircuits;
+<A NAME="8"></A>
+<A NAME="9"></A>    <FONT ID="Public">public</FONT> CompositeCircuit(<FONT ID="Int">int</FONT> inDegree, <FONT ID="Int">int</FONT> outDegree, <FONT ID="Int">int</FONT> nSubCircuits, String name) {
+<A NAME="10"></A>    <FONT ID="Super">super</FONT>(inDegree, outDegree, name);
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="This">this</FONT>.nSubCircuits = nSubCircuits;
+<A NAME="13"></A>
+<A NAME="14"></A>    subCircuits = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Circuit.java.html">Circuit</A>[nSubCircuits];
+<A NAME="15"></A>    }
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> build() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="18"></A>    createInputWires();
+<A NAME="19"></A>    createSubCircuits();
+<A NAME="20"></A>    connectWires();
+<A NAME="21"></A>    defineOutputWires();
+<A NAME="22"></A>    fixInternalWires();
+<A NAME="23"></A>    }
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="26"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; nSubCircuits; i++)
+<A NAME="27"></A>        subCircuits[i].build();
+<A NAME="28"></A>    }
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="Abstract">abstract</FONT> <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires() <FONT ID="Throws">throws</FONT> Exception;
+<A NAME="31"></A>    <FONT ID="Abstract">abstract</FONT> <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires();
+<A NAME="32"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> fixInternalWires() {}
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> compute() {}
+<A NAME="35"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execute() {
+<A NAME="36"></A>    System.out.println(<FONT ID="StringLiteral">"execute "</FONT> + name);
+<A NAME="37"></A>    }
+<A NAME="38"></A>}
+<A NAME="39"></A></pre>
+</BODY>
+</HTML>

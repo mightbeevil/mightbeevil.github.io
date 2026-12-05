@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.XOR_2L_L (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">XOR_2L_L.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> XOR_2L_L <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A> {
+<A NAME="6"></A>
+<A NAME="7"></A>    <FONT ID="Public">public</FONT> XOR_2L_L(<FONT ID="Int">int</FONT> l) {
+<A NAME="8"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">2</FONT>*l, l, l, <FONT ID="StringLiteral">"XOR_"</FONT>+(<FONT ID="IntegerLiteral">2</FONT>*l)+<FONT ID="StringLiteral">"_"</FONT>+l);
+<A NAME="9"></A>    }
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="12"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outDegree; i++) 
+<A NAME="13"></A>        subCircuits[i] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="16"></A>    }
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires() {
+<A NAME="19"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outDegree; i++) {
+<A NAME="20"></A>        inputWires[X(i)].connectTo(subCircuits[i].inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="21"></A>        inputWires[Y(i)].connectTo(subCircuits[i].inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="22"></A>    }
+<A NAME="23"></A>    }
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires() {
+<A NAME="26"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outDegree; i++)
+<A NAME="27"></A>        outputWires[i] = subCircuits[i].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="28"></A>    }
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> X(<FONT ID="Int">int</FONT> i) {
+<A NAME="31"></A>    <FONT ID="Return">return</FONT> i + outDegree;
+<A NAME="32"></A>    }
+<A NAME="33"></A>
+<A NAME="34"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> Y(<FONT ID="Int">int</FONT> i) {
+<A NAME="35"></A>    <FONT ID="Return">return</FONT> i;
+<A NAME="36"></A>    }
+<A NAME="37"></A>}</pre>
+</BODY>
+</HTML>

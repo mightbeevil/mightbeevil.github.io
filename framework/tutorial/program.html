@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="/preheader.html"-->
+<title>Might Be Evil - Secure Computation Framework - Tutorial -
+Server and Client Programs</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+<div>
+<h1><font size="+4">
+Creating Server and Client
+</font>
+</h1>
+  <h2> Introduction </h2>
+  We need to create three classes in the Program package: one client program, one server
+  program, and one common program that both client and server can use
+  to communicate with each other. The common program also initialize
+  and build the binary circuits or modules that would be used in the
+  computation. We will use a two-bit multiplication circuit in our
+  example. You can write your own program by changing specific parts
+  of the sample code. This part of tutorial assumes that you have
+  already designed and implemented the binary circuit. The circuit
+  used here is <a href="./sample/Multiply_22_4.java.html">Multiply_22_4</a>.
+    <h2>Common Program</h2>
+  <br>
+<center><a href="http://www.mightbeevil.org/framework/tutorial/PSI/output/Program/MultiTMCommon.java.html">View</a>/<a
+  href="http://www.mightbeevil.org/framework/tutorial/PSI/src/Program/MultiTMCommon.java">Download</a> Sample Code<br></center>
+  <br>
+ First create a class MultiTMCommon in package Program. This class should extend ProgCommon and include these two methods:<br><br>
+  <h3>static void initCircuits()</h3>
+  This method should initialize and build any circuits or module that would be used the in the execution process, as in the example code.</p>
+<h3>public static State execCircuit(BigInteger[] Xlbs, BigInteger[] Ylbs)</h3>
+<p>
+This method should take inputs from the client and server side, and use the wire labels to compute the results using the circuits or modules.
+</p><p>
+If circuits are used, use <i>startExecuting</i> method of the Circuit class to execute the circuit. The inputs should be passed in as one State, and output should be a single State. <br>
+<i>execute</i>method and the inputs and outputs of this method will depend on how the module is defined.</p>
+<p>  
+Static methods of <tt>State</tt> class can be used to construct states
+from different kinds of inputs.  Some useful methods can be found <a href="state.html">here</a>.
+</p>
+  
+  <h2>Server Program</h2>
+  <br>
+<center>
+  <a
+  href="http://www.mightbeevil.org/framework/tutorial/PSI/output/Program/MultiTMServer.java.html">View</a>/<a
+  href="http://www.mightbeevil.org/framework/tutorial/PSI/src/Program/MultiTMServer.java">Download</a>
+  Sample Code
+ <br></center>
+  <br>
+<p>Write a server program in package Program. This class should inherit ProgServer class.<br>
+  You can use the sample code and change some parts of the code to fit your needs.<br>
+  The parts need to be changed include:<br>
+
+<h3>Data fields</h3>
+
+The input and output data structures can be changed. For example, if the
+input is a set of elements you could use an array of
+<tt>BigInteger</tt>s instead of a single <tt>BigInteger</tt> for
+inputs. 
+Also, you can add some data fields if 
+needed, such as an integer field for length of input when the length
+varies depending on user inputs.
+
+<h3>Constructor</h3>
+
+The constructor can be changed in different ways, such as adding input
+parameters to the constructor.
+
+<h3>private void generateLabelPairs()</h3>
+<p>In this method, several numbers should be changed. The number 2 should be changed to <em>M</em> or <em>N</em> depending on its place. <em>M</em> is the length of input from the server side, and <em>N</em> is the length of input from the client side. In the 2-bit multiplier, <em>M</em> and <em>N</em> are both 2.</p>
+<pre> 
+   Xlps = new BigInteger[M][2];
+   Ylps = new BigInteger[N][2];
+   for (int i=0;i&lt;M;i++){
+      Xlps[i] = Wire.newLabelPair();
+   }
+   for (int i=0;i&lt;N;i++){
+      Ylps[i] = Wire.newLabelPair();
+   }
+</pre>
+
+<h3>protected void execTransfer()</h3>
+<p>In this method, the number of iterations in the <tt>for</tt> loop
+should be changed from 2 to <em>M</em>, which is the length of input from server
+side.</p>
+<pre>
+   for (int i = 0; i &lt;M; i++) {
+     int idx = X.testBit(i) ? 1 : 0;
+     Utils.writeBigInteger(Xlps[i][idx], bytelength, 
+                           MultiTMCommon.oos);
+   }
+</pre>
+
+<h3>protected void execCircuit()</h3>
+<p>
+The size of <tt>Xlbs</tt> and <tt>Ylbs</tt> should also be the number of input wires from each side.</p>
+<p> <br>
+<pre>
+  BigInteger[] Xlbs = new BigInteger[M];
+  BigInteger[] Ylbs = new BigInteger[N];
+</pre>
+
+<h3>protected void interpretResult()</h3>
+  This method might also need to be changed for different outputs.
+<h3>protected void verify_result()</h3>
+  This method is used to test whether the results are correct. It does not have to be defined but is probably necessary for checking results and debugging. It can print out the results.</p>
+
+<h2>Client Program</h2>
+<br>
+<center>
+  <a href="http://www.mightbeevil.org/framework/tutorial/PSI/output/Program/MultiTMClient.java.html">View</a>/<a
+href="http://www.mightbeevil.org/framework/tutorial/PSI/src/Program/MultiTMClient.java">Download</a>
+Sample Code</center><br>
+<p>Next, create a <tt>MultiTMClient</tt> class in package <tt>Program</tt>. This class
+should inherit from the <tt>ProgClient</tt> class.
+</p>
+<p>
+You can use the sample code, and only need to modify class names and
+several numbers in these methods:</p>
+
+<h3>protected void init()</h3>
+
+<p>
+In this method, modify <tt>otNumOfPairs</tt> to the length of input
+from the client side.</p>
+
+<h3>protected void execTransfer()</h3>
+<p>
+The size of <tt>Xlbs</tt> should be the length of input from the server
+side. Also, the number of iterations in the <tt>for</tt> loops should be
+changed accordingly. The first <tt>for</tt> loop should iterate <em>M</em> times,
+where <em>M</em> is the length of input from the server side. The second
+<tt>for</tt> loop should iterate <em>N</em> times, where <em>N</em> is the length of input
+from the client side.</p> 
+<p>&nbsp;</p>
+<p><br>
+<br>
+<a href="index.html">Back to the Tutorial Overview</a>
+</p>
+
+<!--#include virtual="/footer.html"-->

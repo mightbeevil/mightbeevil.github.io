@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="../preheader.html"-->
+<title>Might Be Evil</title>
+</head>
+	<body>
+<div id="narrow">
+		<div>
+<h1>Private Editing<br>in the Cloud</h2>
+		</div>
+		<div>
+<h2>Documents in the Cloud</h2>
+
+Document editing and managing tools are going online, as evidenced from
+Google Docs, Microsoft OfficeLive, and Mozilla Bespin, etc.  These
+services bring tremendous benefits on document reliability and
+usability.  However, these benefits come somehow at the cost of
+security, since users have to fully trust the cloud service provider
+with their data.
+<p>
+
+There are lots of reasons you might not want to trust the service
+provider with your confidential data.  Even if you trust them to "not be
+evil", their server could have bugs that make it unintentionally reveal
+your data (e.g.,
+<a
+href="http://www.techcrunch.com/2009/03/07/huge-google-privacy-blunder-shares-your-docs-without-permission/"><em>Google
+Privacy Blunder Shares Your Docs Without Permission</em></a>,
+TechCrunch, March 2009).  A cloud provider could also be subjected to a
+<a
+href="http://news.cnet.com/FAQ-What-does-the-Google-subpoena-mean/2100-1029_3-6029042.html?tag=nefd.lede">subpoena</a>
+that requires it to turn over a large amount of information.
+
+
+<h2>Private Documents</h2>
+<p>
+We developed an Firefox extension to enable private editing using Google
+Documents. 
+</p><p>
+This is a proof-of-concept tool enabling a user to use the cloud editing
+service <a href=http://docs.google.com>Google Documents</a> securely
+(ensuring both data confidentiality and integrity) without totally
+trusting the service provider. 
+</p><p>
+
+Document contents submitted by the user are incrementally encrypted. 
+
+<h2>Paper</h2>
+<p>
+Yan Huang and David Evans.  <em>Private Editing Using Untrusted Cloud
+Services</em>.  <a
+href="http://www.ece.iit.edu/~ubisec/workshop.htm"><em>Second
+International Workshop on Security and Privacy in Cloud
+Computing</em></a>.  Minneapolis, Minnesota.  24 June 2011. (<a
+href="http://www.cs.virginia.edu/evans/pubs/securedocs2011/securedocs-packaged.pdf">PDF</a>, 10 pages)
+</p>
+<p>
+See also: <a
+href="http://rdist.root.org/2011/05/09/encrypted-google-docs-done-well/"><em>Encrypted
+Google Docs done well</em></a>, Nate Lawson's commentary on this paper,
+Root Labs, 9 May 2011.
+</p>
+
+<h2>Talks</h2>
+
+</p>
+Yan Huang's talk from <a
+href="http://www.ece.iit.edu/~ubisec/workshop.htm"><em>Second
+International Workshop on Security and Privacy in Cloud
+Computing</em></a>: [<a
+href="Private_Editing_using_Untrusted_Cloud_Services.pptx">PPTX</a>,
+<a href="Private_Editing_using_Untrusted_Cloud_Services.pdf">PDF</a>]
+</p> 
+
+<h2>Directions</h2>
+
+<h3>Installing the Extension</h3>
+
+<blockquote>
+<b>Note:</b> the current extension is not compatible with Firefox 4.0.
+The code is available here under an open source (MIT) license, but it
+will not work with current Firefox releases.
+</blockquote>
+
+
+<ol>
+
+<li> <b>Download</b> the extension: <b><a href="./securedocs.xpi">securedocs.xpi</a></b></li>
+
+<li> Install the addon on Firefox Browser. You can do this by dragging
+the file onto your Firefox Browser.  The extension has been tested on
+Firefox 3.5 and Firefox 3.6.  As part of the install process, you will need to restart Firefox.
+</li>
+
+<li> On your browser menu, select "Tools -&gt; Secure Google Docs". Now
+ a check mark appear at this menu item. (Select the item again will disable this add-on.) </li> 
+
+<li> Go to <a href="http://docs.google.com"><em>http://docs.google.com</em></a>, sign in to your google account if necessary. </li> 
+
+<li>	Navigate to Google Docs by clicking the "Documents" link. </li>
+</ol>
+
+<h3>Creating a new Private Document</h3>
+
+<ol>
+<li>Click the "Create new" button and select "Document".</li>
+<li>A Settings dialog will appear and allow you to set the credentials and encryption schemes to use.</li>
+<li>Click "OK" to confirm your settings; Or click "Cancel" to choose not to use any encryption for this editing session.</li>
+</ol>
+
+<h3>Making Existing Documents Private</h3>
+
+<ol>
+<li>Open an existing unencrypted document. </li>
+<li> A Settings dialog should show up. Set the password as you wish, (default is "abc"), and select an appropriate encryption mode. Then click the "Plain Load" button. </li>
+<li> The document loads as normal. Make your edits as usual, but for all subsequent "save"s, Google only sees encrypted messages. </li>
+<li> Close the document after you finish your edits. </li>
+</ol>
+
+<h3>Opening Encrypted Documents</h3>
+
+<ol>
+<li> When you want to reopen the document, just make sure you have "Secure Google Docs" add-on enabled and then click to open the
+				      document. </li>
+<li> A similar Settings dialog appears.  Enter your password and click the button "Decrypt then Load". Now you get to see your encrypted documents and continue your edits. (If you clicked "Plain Load", or, if you happen to open that document with "Secure Google Docs" add-on disabled, you will see what Google server gets to know. If the password is wrong, the page shouldn't be able to load sucessfully.) </li>
+</ol>
+
+<h2>Credits</h2>
+<p>	
+This extension was developed by <a
+href="http://www.cs.virginia.edu/~yh8h/">Yan Huang</a> in the <a
+href="http://www.jeffersonswheel.org">Security Research Group</a> at the
+<a href="http://www.cs.virginia.edu/">University of Virginia</a>.
+</p>
+<p>
+
+Special thanks to <a
+href="http://crypto.stanford.edu/sjcl/">jsCrypto</a>, a fast JavaScript
+implementation of AES block cipher we use, developed by Emily Stark,
+Mike Hamburg, and Dan Boneh.
+
+<!--#include virtual="../footer.html"-->
+
+
+

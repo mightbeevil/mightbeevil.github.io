@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.ADD_3_2 (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">ADD_3_2.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="MultiLineComment">/*
+<A NAME="6"></A> * Fig. 2 of [KSS09]
+<A NAME="7"></A> */</FONT>
+<A NAME="8"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> ADD_3_2 <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A> {
+<A NAME="9"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR0 = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="10"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR1 = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="11"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR2 = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="12"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> XOR3 = <FONT ID="IntegerLiteral">3</FONT>;
+<A NAME="13"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> AND0 = <FONT ID="IntegerLiteral">4</FONT>;
+<A NAME="14"></A>    
+<A NAME="15"></A>    <FONT ID="Public">public</FONT>  <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> X    = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="16"></A>    <FONT ID="Public">public</FONT>  <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> Y    = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="17"></A>    <FONT ID="Public">public</FONT>  <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> CIN  = <FONT ID="IntegerLiteral">2</FONT>;
+<A NAME="18"></A>    <FONT ID="Public">public</FONT>  <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> S    = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="19"></A>    <FONT ID="Public">public</FONT>  <FONT ID="Final">final</FONT> <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> COUT = <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Public">public</FONT> ADD_3_2() {
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">3</FONT>, <FONT ID="IntegerLiteral">2</FONT>, <FONT ID="IntegerLiteral">5</FONT>, <FONT ID="StringLiteral">"ADD_3_2"</FONT>);
+<A NAME="23"></A>    }
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="26"></A>    subCircuits[XOR0] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="27"></A>    subCircuits[XOR1] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="28"></A>    subCircuits[XOR2] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="29"></A>    subCircuits[XOR3] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/XOR_2_1.java.html">XOR_2_1</A>();
+<A NAME="30"></A>    subCircuits[AND0] = AND_2_1.newInstance();
+<A NAME="31"></A>
+<A NAME="32"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="33"></A>    }
+<A NAME="34"></A>
+<A NAME="35"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires() {
+<A NAME="36"></A>    <A HREF="../YaoGC/Circuit.java.html">Circuit</A> xor0 = subCircuits[XOR0];
+<A NAME="37"></A>    <A HREF="../YaoGC/Circuit.java.html">Circuit</A> xor1 = subCircuits[XOR1];
+<A NAME="38"></A>    <A HREF="../YaoGC/Circuit.java.html">Circuit</A> xor2 = subCircuits[XOR2];
+<A NAME="39"></A>    <A HREF="../YaoGC/Circuit.java.html">Circuit</A> xor3 = subCircuits[XOR3];
+<A NAME="40"></A>    <A HREF="../YaoGC/Circuit.java.html">Circuit</A> and0 = subCircuits[AND0];
+<A NAME="41"></A>
+<A NAME="42"></A>    inputWires[CIN].connectTo(xor0.inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="43"></A>    and0.outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(xor0.inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="44"></A>    
+<A NAME="45"></A>    inputWires[X].connectTo(xor1.inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="46"></A>    inputWires[CIN].connectTo(xor1.inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="47"></A>
+<A NAME="48"></A>    inputWires[Y].connectTo(xor2.inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="49"></A>    inputWires[CIN].connectTo(xor2.inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="50"></A>
+<A NAME="51"></A>    inputWires[X].connectTo(xor3.inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="52"></A>    xor2.outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(xor3.inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="53"></A>
+<A NAME="54"></A>    xor1.outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(and0.inputWires, <FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="55"></A>    xor2.outputWires[<FONT ID="IntegerLiteral">0</FONT>].connectTo(and0.inputWires, <FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="56"></A>    }
+<A NAME="57"></A>
+<A NAME="58"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires() {
+<A NAME="59"></A>    outputWires[S] = subCircuits[XOR3].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="60"></A>    outputWires[COUT] = subCircuits[XOR0].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="61"></A>    }
+<A NAME="62"></A>
+<A NAME="63"></A>    <FONT ID="SingleLineComment">// public int[] testCircuit(int[] inputs, String s) throws Exception {
+<A NAME="64"></A></FONT>    <FONT ID="SingleLineComment">//  int[] outputs = super.testCircuit(inputs, s);
+<A NAME="65"></A></FONT>
+<A NAME="66"></A>    <FONT ID="SingleLineComment">//  return outputs;
+<A NAME="67"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="68"></A></FONT>
+<A NAME="69"></A>    <FONT ID="SingleLineComment">// public boolean verification(int[] inputs, int[] outputs) {
+<A NAME="70"></A></FONT>
+<A NAME="71"></A>    <FONT ID="SingleLineComment">//  System.out.print(Color.blue + name + "("+ inputs[0] + ", " + inputs[1] + ", " + 
+<A NAME="72"></A></FONT>    <FONT ID="SingleLineComment">//           inputs[2] + ") = " + Color.cyan + 
+<A NAME="73"></A></FONT>    <FONT ID="SingleLineComment">//           outputs[0] + "\t" + Color.black);
+<A NAME="74"></A></FONT>
+<A NAME="75"></A>    <FONT ID="SingleLineComment">//  boolean isCorrect = false;
+<A NAME="76"></A></FONT>    <FONT ID="SingleLineComment">//  if (outputs[0] == (inputs[0] + inputs[1] + inputs[2]) % 2)
+<A NAME="77"></A></FONT>    <FONT ID="SingleLineComment">//      isCorrect = true;
+<A NAME="78"></A></FONT>    <FONT ID="SingleLineComment">//  System.out.println((isCorrect? (Color.green+"Correct") : (Color.red+"Wrong")) + 
+<A NAME="79"></A></FONT>    <FONT ID="SingleLineComment">//           Color.black);
+<A NAME="80"></A></FONT>    <FONT ID="SingleLineComment">//  return isCorrect;
+<A NAME="81"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="82"></A></FONT>}
+<A NAME="83"></A></pre>
+</BODY>
+</HTML>

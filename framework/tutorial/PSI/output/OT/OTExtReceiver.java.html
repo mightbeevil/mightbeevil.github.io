@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>OT.OTExtReceiver (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">OTExtReceiver.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> OT;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher.Cipher</A>;
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> OTExtReceiver <FONT ID="Extends">extends</FONT> <A HREF="../OT/Receiver.java.html">Receiver</A> {
+<A NAME="10"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> k1;
+<A NAME="13"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> k2;
+<A NAME="14"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> msgBitLength;
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="Private">private</FONT> <A HREF="../OT/Sender.java.html">Sender</A> snder;
+<A NAME="17"></A>    <FONT ID="Private">private</FONT> <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> T;
+<A NAME="18"></A>    <FONT ID="Private">private</FONT> BigInteger[][] keyPairs;
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Public">public</FONT> OTExtReceiver(<FONT ID="Int">int</FONT> numOfChoices, 
+<A NAME="21"></A>             ObjectInputStream in, ObjectOutputStream out) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="22"></A>    <FONT ID="Super">super</FONT>(numOfChoices, in, out);
+<A NAME="23"></A>
+<A NAME="24"></A>    initialize();
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> execProtocol(BigInteger choices) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="28"></A>    <FONT ID="Super">super</FONT>.execProtocol(choices);
+<A NAME="29"></A>
+<A NAME="30"></A>    BigInteger[][] msgPairs = <FONT ID="New">new</FONT> BigInteger[k1][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="31"></A>    BigInteger[][] cphPairs = <FONT ID="New">new</FONT> BigInteger[k1][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="32"></A>
+<A NAME="33"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; k1; i++) {
+<A NAME="34"></A>        msgPairs[i][<FONT ID="IntegerLiteral">0</FONT>] = T.data[i];
+<A NAME="35"></A>        msgPairs[i][<FONT ID="IntegerLiteral">1</FONT>] = T.data[i].xor(choices);
+<A NAME="36"></A>
+<A NAME="37"></A>        cphPairs[i][<FONT ID="IntegerLiteral">0</FONT>] = Cipher.encrypt(keyPairs[i][<FONT ID="IntegerLiteral">0</FONT>], msgPairs[i][<FONT ID="IntegerLiteral">0</FONT>], numOfChoices);
+<A NAME="38"></A>        cphPairs[i][<FONT ID="IntegerLiteral">1</FONT>] = Cipher.encrypt(keyPairs[i][<FONT ID="IntegerLiteral">1</FONT>], msgPairs[i][<FONT ID="IntegerLiteral">1</FONT>], numOfChoices);
+<A NAME="39"></A>    }
+<A NAME="40"></A>
+<A NAME="41"></A>    oos.writeObject(cphPairs);
+<A NAME="42"></A>    oos.flush();
+<A NAME="43"></A>    <FONT ID="Int">int</FONT> bytelength;
+<A NAME="44"></A>    <FONT ID="SingleLineComment">// bytelength = (numOfChoices - 1) / 8 + 1;
+<A NAME="45"></A></FONT>    <FONT ID="SingleLineComment">// for (int i = 0; i &lt; k1; i++) {
+<A NAME="46"></A></FONT>    <FONT ID="SingleLineComment">//     Utils.writeBigInteger(cphPairs[i][0], bytelength, oos);
+<A NAME="47"></A></FONT>    <FONT ID="SingleLineComment">//     Utils.writeBigInteger(cphPairs[i][1], bytelength, oos);
+<A NAME="48"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="49"></A></FONT>    <FONT ID="SingleLineComment">// oos.flush();
+<A NAME="50"></A></FONT>
+<A NAME="51"></A>    <A HREF="../OT/BitMatrix.java.html">BitMatrix</A> tT = T.transpose();
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="SingleLineComment">// BigInteger[][] y = (BigInteger[][]) ois.readObject();
+<A NAME="54"></A></FONT>    BigInteger[][] y = <FONT ID="New">new</FONT> BigInteger[numOfChoices][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="55"></A>    bytelength = (msgBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="56"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfChoices; i++) {
+<A NAME="57"></A>        y[i][<FONT ID="IntegerLiteral">0</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="58"></A>        y[i][<FONT ID="IntegerLiteral">1</FONT>] = Utils.readBigInteger(bytelength, ois);
+<A NAME="59"></A>    }
+<A NAME="60"></A>
+<A NAME="61"></A>    data = <FONT ID="New">new</FONT> BigInteger[numOfChoices];
+<A NAME="62"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; numOfChoices; i++) {
+<A NAME="63"></A>        <FONT ID="Int">int</FONT> sigma = choices.testBit(i) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="64"></A>        data[i] = Cipher.decrypt(i, tT.data[i], y[i][sigma], msgBitLength);
+<A NAME="65"></A>    }
+<A NAME="66"></A>    }
+<A NAME="67"></A>
+<A NAME="68"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> initialize() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="69"></A>    k1 = ois.readInt();
+<A NAME="70"></A>    k2 = ois.readInt();
+<A NAME="71"></A>    msgBitLength = ois.readInt();
+<A NAME="72"></A>
+<A NAME="73"></A>    snder = <FONT ID="New">new</FONT> <A HREF="../OT/NPOTSender.java.html">NPOTSender</A>(k1, k2, ois, oos);
+<A NAME="74"></A>
+<A NAME="75"></A>    T = <FONT ID="New">new</FONT> <A HREF="../OT/BitMatrix.java.html">BitMatrix</A>(numOfChoices, k1);
+<A NAME="76"></A>    T.initialize(rnd);
+<A NAME="77"></A>
+<A NAME="78"></A>    keyPairs = <FONT ID="New">new</FONT> BigInteger[k1][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="79"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; k1; i++) {
+<A NAME="80"></A>        keyPairs[i][<FONT ID="IntegerLiteral">0</FONT>] = <FONT ID="New">new</FONT> BigInteger(k2, rnd);
+<A NAME="81"></A>        keyPairs[i][<FONT ID="IntegerLiteral">1</FONT>] = <FONT ID="New">new</FONT> BigInteger(k2, rnd);
+<A NAME="82"></A>    }
+<A NAME="83"></A>
+<A NAME="84"></A>    snder.execProtocol(keyPairs);
+<A NAME="85"></A>    }
+<A NAME="86"></A>}</pre>
+</BODY>
+</HTML>

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.MultiTMCommon (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">MultiTMCommon.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="8"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="9"></A>
+<A NAME="10"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> MultiTMCommon <FONT ID="Extends">extends</FONT> <A HREF="../Program/ProgCommon.java.html">ProgCommon</A> {
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> initCircuits() {
+<A NAME="13"></A>    ccs = <FONT ID="New">new</FONT> Circuit[<FONT ID="IntegerLiteral">1</FONT>];
+<A NAME="14"></A>    ccs[<FONT ID="IntegerLiteral">0</FONT>] = <FONT ID="New">new</FONT> Multiply_22_4();
+<A NAME="15"></A>    <FONT ID="Try">try</FONT>{
+<A NAME="16"></A>        ccs[<FONT ID="IntegerLiteral">0</FONT>].build();
+<A NAME="17"></A>    }
+<A NAME="18"></A>    <FONT ID="Catch">catch</FONT>(Exception e){
+<A NAME="19"></A>        e.printStackTrace();
+<A NAME="20"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="21"></A>    }
+<A NAME="22"></A>    }
+<A NAME="23"></A>
+<A NAME="24"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> State execCircuit(BigInteger[] Xlbs, BigInteger[] Ylbs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="25"></A>    State in = State.fromConcatenation(State.fromLabels(Xlbs),State.fromLabels(Ylbs));
+<A NAME="26"></A>    State output = ccs[<FONT ID="IntegerLiteral">0</FONT>].startExecuting(in);
+<A NAME="27"></A>
+<A NAME="28"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"circuit executing"</FONT>);
+<A NAME="29"></A>    <FONT ID="Return">return</FONT> output;
+<A NAME="30"></A>    }
+<A NAME="31"></A>}</pre>
+</BODY>
+</HTML>

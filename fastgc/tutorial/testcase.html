@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="/preheader.html"-->
+<title>Might Be Evil - Secure Computation Framework - Tutorial - Test Your Program</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+<div>
+<h1><font size="+4">
+Making Test Cases
+</font>
+</h1>
+  
+<p>
+After you have developed your circuits and programs, you can write a
+  simple test case to test whether your circuit and program work
+  correctly. You need two test programs to achieve this, one for
+  server side, and the other one for the client side. You can adapt
+  the provided sample code to fit your needs.
+</p>
+<p>This part of tutorial
+  uses the same circuit in <a href="program.html">Creating Server
+  and Client Programs</a>, and we assume you have the three programs
+  defined following instructions from that part.
+ </p>
+ 
+<h2>Test Server</h2>
+  <br>
+  <center><a
+  href="sample/TestMultiTMServer.java.html">View</a>/<a
+  href="http://www.mightbeevil.org/framework/tutorial/PSI/src/Test/TestMultiTMServer.java">Download</a>
+  Sample Code</center>
+  <br>
+  This class should contain any methods that the server side needs, such as pre-processing the inputs, and generate random test cases, etc.</p>
+<p>Here are the list of methods that you might want to implement:</p>
+<h3>private static void process_cmdline_args(String[] args)</h3>
+  This method can be modified to change the type of command line arguments that this class accepts.</p>
+<h3>static void generateData()</h3>
+  This method can be modified to generate test data for your circuit.</p>
+<h3>static void readDataFile()</h3>
+  This method can be modified to specify how the program reads input
+  file.</p>
+<h3>static void main(String[] args)</h3>
+<p>The main method can be modified according to specific needs. </p>
+<br>
+<h2>Test Client</h2>
+  <center><a href="sample/TestMultiTMClient.java.html">View</a>/<a href="http://www.mightbeevil.org/framework/tutorial/PSI/src/Test/TestMultiTMClient.java">Download</a> Sample Code</center><br>
+  This class can also be modified to add new command parameters,
+  similar to test server. </p>
+<br>
+  <h2>Test and Check Results</h2>
+<p>
+After the two test programs are defined, you can modify the runsetint
+file in the root folder by changing <Tt>Test.TestMultiTMServer</tt> to the
+name of the test program for your server-side program, and changing
+the <tt>Test.TestMultiTMClient</tt> to the name of the test program for your
+client-side program. 
+</p><p>
+You can add command line parameters for you program after the name of
+your test programs here, such as:
+<pre>
+java -ea -cp dist/MultiTM.jar:extlibs/jargs.jar:extlibs/commons-io-1.4.jar
+     Test.TestSUMServer -n 3 -L 3 
+     1>results/siserverout
+     2>results/siservererr &
+</pre>
+Here, <tt>-n 3</tt> specifies the number of inputs from each side, and <tt>-L 3</tt>
+specifies the length of input for each input.
+</p>
+<p>
+Use this command to run your program in the command line:
+<pre>
+   ant runsetint
+</pre>
+
+
+<br>
+Then, you can check the result of your code by checking four files
+under the result folder:
+<ul>
+<li> <tt>siclientout</tt> - output for the client program.
+<li> <Tt>siclienterr</tt> - error stream for the client program.
+<li> <Tt>siserverout</tt> - output for the server program.
+<li> <tt>siservererr</tt> - error stream for the server program.
+</ul>
+
+<br>
+<br>
+<a href="Tutorial_main.html">Back to the Tutorial Overview</a>
+<br><br>
+
+<!--#include virtual="/footer.html"-->

@@ -1,0 +1,30 @@
+
+package Program;
+
+import java.math.*;
+import java.util.*;
+import java.io.*;
+
+import Utils.*;
+import YaoGC.*;
+import YaoGC.Modules.SetIntersection_2NL_NL;
+
+public class SetIntersectionCommon extends ProgCommon {
+    static int N,L;
+    static void initCircuits() {
+	ccs = new Multiply_22_4();
+    }
+
+    public static State[] execCircuit(BigInteger[] Xlbs, BigInteger[] Ylbs) throws Exception {
+	State[] inputs = new State[2];
+	input[1] = State.fromLabels(Xlbs,0,1);
+	input[0] = State.fromLabels(Xlbs,1,2);
+	input[3] = State.fromLabels(Ylbs,0,1);
+	input[2] = State.fromLabels(Ylbs,1,2);
+	State[] outputs = ccs.execute(inputs);
+
+	StopWatch.taskTimeStamp("circuit executing");
+
+	return outputs;
+    }
+}

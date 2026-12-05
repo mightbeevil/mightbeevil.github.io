@@ -1,0 +1,20 @@
+package YaoGC;
+
+public class Multiply_N extends CompositeCircuit{
+    private final int L;
+    public Multiply_N(int n){
+	super(2*n,2*n,,"MultiplyN");
+	L = n;
+    }
+    protected void createSubCircuits() throws Exception{
+	
+	for (int i = 0; i < ;i++){
+	    subCircuits[i] = new 
+	
+	}
+
+
+}
+
+
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="/preheader.html"-->
+<title>Might Be Evil - Secure Computation Framework - Tutorial - Server and Client Programs</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+<div>
+<h1><font size="+4">
+Static Methods of State for Manipulating States
+</font>
+</h1>
+<h3>flattenStateArray(State[] as)</h3>
+&nbsp;&nbsp;A method that flattens an array of states and return a single state.
+<h3>extractState(State s, int start, int end)</h3>
+&nbsp;&nbsp;A method that returns a segment from the input state s, which begins from start to end.
+  
+<h3>fromWires(Wires[] ws)</h3>
+&nbsp;&nbsp;A method that creates a state based on the input array of wires.
+  
+<h3>fromLabels(BigInteger[] lbs)</h3>
+&nbsp;&nbsp;A method that returns a state based on the input array of labels.
+
+<h3>fromLabels(BigInteger[] lbs,int begin, int end)</h3>
+&nbsp;&nbsp;A method that returns a state that is based on a segment of the BigInteger array lbs, which starts from begin to end.
+
+<h3>fromConcatenation(State s1, State s2)</h3>
+&nbsp;&nbsp;A method that returns a state which appends s2 to s1.<br>
+  
+<br>
+ 
+<a href="index.html">Back to the Tutorial Overview</a>
+<br>
+
+<!--#include virtual="/footer.html"-->

@@ -1,0 +1,108 @@
+<h2>Build a Test Case:</h2>
+  <p>Suppose we want to test a simple multiplication circuits, name it <i>MultiTM</i>.<br><br>
+
+    <b>Common Program</b><br>
+<a href="./PSI/output/Program/MultiTMCommon.java.html">View Sample Code</a><br>
+ <a href="./PSI/src/Program/MultiTMCommon.java">Download Sample Code</a><br>
+ First create a class MultiTMCommon in package Program. This class should extend ProgCommon and include these two methods:<br><br>
+  static void initCircuits()<br>
+  This method should initialize and build any circuits or module that would be used the in the execution process, as in the example code.</p>
+<p>public static State execCircuit(BigInteger[] Xlbs, BigInteger[] Ylbs)<br>
+&nbsp;&nbsp; This method should take inputs from the client and server side, and use the wire labels to compute the results using the circuits or modules.<br><br>
+
+&nbsp;&nbsp;If circuits are used, use <i>startExecuting</i> method of the Circuit class to execute the circuit. The inputs should be passed in as one State, and output should be a single State. <br>
+<i>execute</i>method and the inputs and outputs of this method will depend on how the module is defined.</p>
+  
+  ** Some static methods of State class can be used to construct states from different kinds of inputs, here are some useful methods:<br>
+  flattenStateArray(State[] as)<br>
+&nbsp;&nbsp;A method that flattens an array of states and return a single state. <br><br>  
+  extractState(State s, int start, int end)<br>
+&nbsp;&nbsp;A method that returns a segment from the input state s, which begins from start to end.
+  
+  <br><br>
+  fromWires(Wires[] ws)<br>
+&nbsp;&nbsp;A method that creates a state based on the input array of wires.
+  
+  <br><br>
+  fromLabels(BigInteger[] lbs)<br>
+&nbsp;&nbsp;A method that returns a state based on the input array of labels.
+
+<br><br>
+
+fromLabels(BigInteger[] lbs,int begin, int end)<br>
+&nbsp;&nbsp;A method that returns a state that is based on a segment of the BigInteger array lbs, which starts from begin to end.
+
+<br><br>
+
+fromConcatenation(State s1, State s2)<br>
+&nbsp;&nbsp;A method that returns a state which appends s2 to s1.
+<br><br>
+  
+  <b>Server Program</b><br>
+  <a href="./PSI/output/Program/MultiTMServer.java.html">View Sample Code</a><br>
+ <a href="./PSI/src/Program/MultiTMServer.java">Download Sample Code</a><br>
+<p>Write a server program in package Program. This class should inherit ProgServer class.<br>
+  You can use the sample code and change some parts of the code to fit your needs.<br>
+  The parts need to be changed include:<br><br>
+  1. Data fields:</p>
+<p>&nbsp;&nbsp;The input and output's data structure can be changed. For example, you can use an array of BigInteger instead of BigInteger for inputs, if the input is a set of elements. Also, you can add some data fields if needed, such as an integer field for length of input when the length varies depending on user inputs.<br><br>
+  2. Constructor:<br>
+&nbsp;&nbsp;The constructor can be changed in different ways, such as adding input parameters to the constructor.<br><br>
+  3. private void generateLabelPairs()</p>
+<p>In this method, several numbers should be changed. The number 2 should be changed to M or N depending on its place. M is the length of input from the server side, and N is the length of input from the client side. In the 2-bit multiplier, M and N are both 2.</p>
+<p> Xlps = new BigInteger[M][2];<br />
+Ylps = new BigInteger[N][2];<br />
+for (int i=0;i&lt;M;i++){<br />
+Xlps[i] = Wire.newLabelPair();<br />
+}<br />
+for (int i=0;i&lt;N;i++){<br />
+Ylps[i] = Wire.newLabelPair();<br />
+}<br><br>
+4. protected void execTransfer() </p>
+<p>In this method, the number of iterations in the <em>for</em> loop should be changed from 2 to M, which is the length of input from server side.</p>
+<p> for (int i = 0; i &lt;M; i++) {</p>
+<p>int idx = X.testBit(i) ? 1 : 0;<br />
+  Utils.writeBigInteger(Xlps[i][idx], bytelength, <br />
+  MultiTMCommon.oos);<br />
+  }<br><br>
+5. protected void execCircuit()</p>
+<p> The size of Xlbs and Ylbs should also be the number of input wires from each side.</p>
+<p> <br>
+  BigInteger[] Xlbs = new BigInteger[M];</p>
+<p>BigInteger[] Ylbs = new BigInteger[N];<br><br>
+  6. protected void interpretResult() <br>
+  This method might also need to be changed for different outputs. <br><br>
+  7. protected void verify_result()<br>
+  This method is used to test whether the results are correct. It does not have to be defined but is probably necessary for checking results and debugging. It can print out the results.</p>
+<p>&nbsp;</p>
+<p><br>
+<b>Client Program</b><br>
+  <a href="./PSI/output/Program/MultiTMClient.java.html">View Sample Code</a><br>
+ <a href="./PSI/src/Program/MultiTMClient.java">Download Sample Code</a></p>
+<p>Next, create a MultiTMClient class in package Program. This class should inherit ProgClient class.<br>
+  You can use the sample code, and only need to modify class names and several numbers in these methods:</p>
+<p>1. protected void init()</p>
+<p>In this method, modifies <em>otNumOfPairs</em> to the length of input from the client side.</p>
+<p>2. protected void execTransfer()<br> 
+  The size of <em>Xlbs</em> should be the length of input from the server side. Also, the number of iterations in the <em>for</em> loops should be changed accordingly. The first <em>for</em> loop should iterate M times, where M is the length of input from the server side. The second <em>for</em> loop should iterate N times, where N is the length of input from the client side.</p>
+<p>&nbsp;</p>
+<p><br>
+  Lastly, create two classes in package Test for both the server and client. Still, you can adapt the sample code for your needs.<br><br>
+  
+  <b>Test Server</b><br>
+  <a href="./PSI/output/Test/TestMultiTMServer.java.html">View Sample Code</a><br>
+  <a href="./PSI/src/Test/TestMultiTMServer.java">Download Sample Code</a><br>
+  This class should contain any methods that the server side needs, such as pre-processing the inputs, and generate random test cases, etc.</p>
+<p>Here are the list of methods that you might want to implement:</p>
+<p>private static void process_cmdline_args(String[] args)<br>
+  This method can be modified to change the type of command line arguments that this class accepts.</p>
+<p>static void generateData()<br>
+  This method can be modified to generate test data for your circuit.</p>
+<p>static void readDataFile()<br>
+  This method can be modified to specify how the program reads input file.</p>
+<p>The main method can be modified according to specific needs. </p>
+
+<p><b>Test Client</b><br>
+  <a href="./PSI/output/Program/TestMultiTMClient.java.html">View Sample Code</a><br>
+ <a href="./PSI/src/Program/TestMultiTMClient.java">Download Sample Code</a><br>
+  This class can also be modified to add new command parameters, similar to test server. </p>

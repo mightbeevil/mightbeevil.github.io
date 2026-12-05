@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.MUX_2Lplus1_L (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">MUX_2Lplus1_L.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="MultiLineComment">/*
+<A NAME="6"></A> * Fig. 9 of [KSS09]
+<A NAME="7"></A> * if C == 0, choose X; otherwise choose Y.
+<A NAME="8"></A> */</FONT>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> MUX_2Lplus1_L <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A> {
+<A NAME="10"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> L;
+<A NAME="11"></A>
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> MUX_2Lplus1_L(<FONT ID="Int">int</FONT> l) {
+<A NAME="13"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">2</FONT>*l+<FONT ID="IntegerLiteral">1</FONT>, l, l, <FONT ID="StringLiteral">"MUX_"</FONT> + (<FONT ID="IntegerLiteral">2</FONT>*l+<FONT ID="IntegerLiteral">1</FONT>) + <FONT ID="StringLiteral">"_"</FONT> + (<FONT ID="IntegerLiteral">2</FONT>*l));
+<A NAME="14"></A>    L = l;
+<A NAME="15"></A>    C = <FONT ID="IntegerLiteral">2</FONT>*L;
+<A NAME="16"></A>    }
+<A NAME="17"></A>   
+<A NAME="18"></A>    <FONT ID="Public">public</FONT> <FONT ID="Int">int</FONT> getL() {
+<A NAME="19"></A>    <FONT ID="Return">return</FONT> L;
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="23"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++) {
+<A NAME="24"></A>        subCircuits[i] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/MUX_3_1.java.html">MUX_3_1</A>();
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="28"></A>    }
+<A NAME="29"></A>
+<A NAME="30"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires() {
+<A NAME="31"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++) {
+<A NAME="32"></A>        inputWires[X(i)].connectTo(subCircuits[i].inputWires, MUX_3_1.X);
+<A NAME="33"></A>        inputWires[Y(i)].connectTo(subCircuits[i].inputWires, MUX_3_1.Y);
+<A NAME="34"></A>        inputWires[C   ].connectTo(subCircuits[i].inputWires, MUX_3_1.C);
+<A NAME="35"></A>    }
+<A NAME="36"></A>    }
+<A NAME="37"></A>
+<A NAME="38"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires() {
+<A NAME="39"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; L; i++)
+<A NAME="40"></A>        outputWires[i] = subCircuits[i].outputWires[<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="41"></A>    }
+<A NAME="42"></A>
+<A NAME="43"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> X(<FONT ID="Int">int</FONT> i) {
+<A NAME="44"></A>    <FONT ID="Return">return</FONT> <FONT ID="IntegerLiteral">2</FONT>*i+<FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="45"></A>    }
+<A NAME="46"></A>
+<A NAME="47"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> Y(<FONT ID="Int">int</FONT> i) {
+<A NAME="48"></A>    <FONT ID="Return">return</FONT> <FONT ID="IntegerLiteral">2</FONT>*i;
+<A NAME="49"></A>    }
+<A NAME="50"></A>
+<A NAME="51"></A>    <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> C;
+<A NAME="52"></A>}
+<A NAME="53"></A></pre>
+</BODY>
+</HTML>

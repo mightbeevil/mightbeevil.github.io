@@ -1,0 +1,182 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Program.SetIntersectionServer (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">SetIntersectionServer.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> <A HREF="../Program/Program.java.html">Program</A>;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Import">import</FONT> YaoGC.*;
+<A NAME="9"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="10"></A>
+<A NAME="11"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> SetIntersectionServer <FONT ID="Extends">extends</FONT> <A HREF="../Program/ProgServer.java.html">ProgServer</A> {
+<A NAME="12"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> N, L;
+<A NAME="13"></A>    <FONT ID="Static">static</FONT> BigInteger[] X, Y; 
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> BigInteger[][] Xlps, Ylps;
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Private">private</FONT> State[] outputStates;
+<A NAME="18"></A>
+<A NAME="19"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Public">public</FONT> SetIntersectionServer(<FONT ID="Int">int</FONT> n, <FONT ID="Int">int</FONT> l, BigInteger[] x, BigInteger[] y) {
+<A NAME="22"></A>    N = n; L = l; 
+<A NAME="23"></A>    X = x; Y = y;
+<A NAME="24"></A>    }
+<A NAME="25"></A>
+<A NAME="26"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> init() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="27"></A>    SetIntersectionCommon.oos.writeInt(N);
+<A NAME="28"></A>    SetIntersectionCommon.oos.writeInt(L);
+<A NAME="29"></A>    SetIntersectionCommon.oos.writeObject(Y);
+<A NAME="30"></A>    SetIntersectionCommon.oos.flush();
+<A NAME="31"></A>
+<A NAME="32"></A>    SetIntersectionCommon.N = N;
+<A NAME="33"></A>    SetIntersectionCommon.L = L;
+<A NAME="34"></A>
+<A NAME="35"></A>    <FONT ID="Super">super</FONT>.init();
+<A NAME="36"></A>    SetIntersectionCommon.initCircuits();
+<A NAME="37"></A>
+<A NAME="38"></A>    generateLabelPairs();
+<A NAME="39"></A>    }
+<A NAME="40"></A>
+<A NAME="41"></A>    <FONT ID="Private">private</FONT> <FONT ID="Void">void</FONT> generateLabelPairs() {
+<A NAME="42"></A>    Xlps = <FONT ID="New">new</FONT> BigInteger[N*L][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="43"></A>    Ylps = <FONT ID="New">new</FONT> BigInteger[N*L][<FONT ID="IntegerLiteral">2</FONT>];
+<A NAME="44"></A>
+<A NAME="45"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N*L; i++) {
+<A NAME="46"></A>        Xlps[i] = Wire.newLabelPair();
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N*L; i++) {
+<A NAME="50"></A>        Ylps[i] = Wire.newLabelPair();
+<A NAME="51"></A>    }
+<A NAME="52"></A>    }
+<A NAME="53"></A>
+<A NAME="54"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execTransfer() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="55"></A>        <FONT ID="Int">int</FONT> bytelength = (Wire.labelBitLength-<FONT ID="IntegerLiteral">1</FONT>)/<FONT ID="IntegerLiteral">8</FONT> + <FONT ID="IntegerLiteral">1</FONT>;
+<A NAME="56"></A>
+<A NAME="57"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++) {
+<A NAME="58"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; L; j++) {
+<A NAME="59"></A>        <FONT ID="Int">int</FONT> idx = X[i].testBit(j) ? <FONT ID="IntegerLiteral">1</FONT> : <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="60"></A>        Utils.writeBigInteger(Xlps[i*L+j][idx], bytelength, 
+<A NAME="61"></A>                      SetIntersectionCommon.oos);
+<A NAME="62"></A>        }
+<A NAME="63"></A>        }
+<A NAME="64"></A>    SetIntersectionCommon.oos.flush();
+<A NAME="65"></A>        StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"sending labels for selfs inputs"</FONT>);
+<A NAME="66"></A>
+<A NAME="67"></A>        snder.execProtocol(Ylps);
+<A NAME="68"></A>        StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"sending labels for peers inputs"</FONT>);
+<A NAME="69"></A>    }
+<A NAME="70"></A>
+<A NAME="71"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execCircuit() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="72"></A>        BigInteger[] Xlbs = <FONT ID="New">new</FONT> BigInteger[N*L];
+<A NAME="73"></A>        BigInteger[] Ylbs = <FONT ID="New">new</FONT> BigInteger[N*L];
+<A NAME="74"></A>
+<A NAME="75"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; Xlbs.length; i++)
+<A NAME="76"></A>            Xlbs[i] = Xlps[i][<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="77"></A>
+<A NAME="78"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; Ylbs.length; i++)
+<A NAME="79"></A>            Ylbs[i] = Ylps[i][<FONT ID="IntegerLiteral">0</FONT>];
+<A NAME="80"></A>
+<A NAME="81"></A>        outputStates = SetIntersectionCommon.execCircuit(Xlbs, Ylbs);
+<A NAME="82"></A>    }
+<A NAME="83"></A>
+<A NAME="84"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> interpretResult() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="85"></A>    ppouts = <FONT ID="New">new</FONT> ArrayList&lt;BigInteger&gt;();
+<A NAME="86"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> k = <FONT ID="IntegerLiteral">0</FONT>; k &lt; outputStates.length; k++) {
+<A NAME="87"></A>        BigInteger[] outLabels = (BigInteger[]) SetIntersectionCommon.ois.readObject();
+<A NAME="88"></A>
+<A NAME="89"></A>        BigInteger output = BigInteger.ZERO;
+<A NAME="90"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outLabels.length; i++) {
+<A NAME="91"></A>        <FONT ID="If">if</FONT> (outputStates[k].wires[i].value != Wire.UNKNOWN_SIG) {
+<A NAME="92"></A>            <FONT ID="If">if</FONT> (outputStates[k].wires[i].value == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="93"></A>            output = output.setBit(i);
+<A NAME="94"></A>            <FONT ID="Continue">continue</FONT>;
+<A NAME="95"></A>        }
+<A NAME="96"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (outLabels[i].equals(outputStates[k].wires[i].invd ? 
+<A NAME="97"></A>                         outputStates[k].wires[i].lbl :
+<A NAME="98"></A>                         outputStates[k].wires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)))) {
+<A NAME="99"></A>            output = output.setBit(i);
+<A NAME="100"></A>        }
+<A NAME="101"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (!outLabels[i].equals(outputStates[k].wires[i].invd ? 
+<A NAME="102"></A>                          outputStates[k].wires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) :
+<A NAME="103"></A>                          outputStates[k].wires[i].lbl)) 
+<A NAME="104"></A>            <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Bad label encountered: i = "</FONT> + i + <FONT ID="StringLiteral">"\t"</FONT> +
+<A NAME="105"></A>                    Color.red + outLabels[i] + <FONT ID="StringLiteral">" != ("</FONT> + 
+<A NAME="106"></A>                    outputStates[k].wires[i].lbl + <FONT ID="StringLiteral">", "</FONT> +
+<A NAME="107"></A>                    outputStates[k].wires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) + <FONT ID="StringLiteral">")"</FONT> + Color.black);
+<A NAME="108"></A>        }
+<A NAME="109"></A>        ppouts.add(output);
+<A NAME="110"></A>    }
+<A NAME="111"></A>
+<A NAME="112"></A>    StopWatch.taskTimeStamp(<FONT ID="StringLiteral">"output labels received and interpreted"</FONT>);
+<A NAME="113"></A>    }
+<A NAME="114"></A>
+<A NAME="115"></A>    <FONT ID="Private">private</FONT> ArrayList&lt;BigInteger&gt; ppouts;
+<A NAME="116"></A>
+<A NAME="117"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> verify_result() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="118"></A>    ArrayList&lt;BigInteger&gt; outs = <FONT ID="New">new</FONT> ArrayList&lt;BigInteger&gt;();
+<A NAME="119"></A>
+<A NAME="120"></A>    <FONT ID="Int">int</FONT> k = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="121"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++)
+<A NAME="122"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> j = <FONT ID="IntegerLiteral">0</FONT>; j &lt; N; j++) {
+<A NAME="123"></A>        <FONT ID="If">if</FONT> (X[i].equals(Y[j])) {
+<A NAME="124"></A>            outs.add(X[i]);
+<A NAME="125"></A>            k++;
+<A NAME="126"></A>            <FONT ID="Break">break</FONT>;
+<A NAME="127"></A>        }
+<A NAME="128"></A>        }
+<A NAME="129"></A>
+<A NAME="130"></A>    Collections.sort(outs);
+<A NAME="131"></A>    System.out.println(<FONT ID="StringLiteral">"output (verify): "</FONT>);
+<A NAME="132"></A>
+<A NAME="133"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outs.size(); i++)
+<A NAME="134"></A>        System.out.print(outs.get(i) + <FONT ID="StringLiteral">", "</FONT>);
+<A NAME="135"></A>    System.out.println();
+<A NAME="136"></A>
+<A NAME="137"></A>    Collections.sort(ppouts);
+<A NAME="138"></A>    System.out.println(<FONT ID="StringLiteral">"output (pp):\t "</FONT>);
+<A NAME="139"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; ppouts.size(); i++)
+<A NAME="140"></A>        <FONT ID="If">if</FONT> (ppouts.get(i).equals(BigInteger.ZERO)) {
+<A NAME="141"></A>        ppouts.remove(i);
+<A NAME="142"></A>        i--;
+<A NAME="143"></A>        }
+<A NAME="144"></A>        <FONT ID="Else">else</FONT> 
+<A NAME="145"></A>        System.out.print(ppouts.get(i) + <FONT ID="StringLiteral">", "</FONT>);
+<A NAME="146"></A>    System.out.println();
+<A NAME="147"></A>
+<A NAME="148"></A>    <FONT ID="Boolean">boolean</FONT> b = <FONT ID="False">false</FONT>;
+<A NAME="149"></A>    <FONT ID="If">if</FONT> (outs.size() != ppouts.size()) {
+<A NAME="150"></A>        b = <FONT ID="False">false</FONT>;
+<A NAME="151"></A>    }
+<A NAME="152"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="153"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; outs.size(); i++)
+<A NAME="154"></A>        <FONT ID="If">if</FONT> (!outs.get(i).equals(ppouts.get(i))) {
+<A NAME="155"></A>            b = <FONT ID="False">false</FONT>;
+<A NAME="156"></A>            <FONT ID="Break">break</FONT>;
+<A NAME="157"></A>        }
+<A NAME="158"></A>        b = <FONT ID="True">true</FONT>;
+<A NAME="159"></A>    }
+<A NAME="160"></A>    System.out.println(<FONT ID="StringLiteral">"Correctness Verification: "</FONT> + b);
+<A NAME="161"></A>    System.out.println(<FONT ID="StringLiteral">"\n"</FONT>);
+<A NAME="162"></A>    }
+<A NAME="163"></A>}</pre>
+</BODY>
+</HTML>

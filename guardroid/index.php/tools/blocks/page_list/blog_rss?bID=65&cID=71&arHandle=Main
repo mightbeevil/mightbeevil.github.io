@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+		<rss version="2.0">
+		  <channel>
+			<title>GUARDroid News</title>
+			<link>http://guardroid.tianhao.info/index.php/tools/blocks/page_list/rss?bID=65&amp;cID=71&amp;arHandle=Main</link>
+			<description>What's new for GUARDroid Project? Check this out!</description> 
+			<item>
+			  <title>User Study Ready to Go!</title>
+			  <link>
+				http://guardroid.tianhao.info/index.php/blog/user-study-ready-to-go/		  
+			  </link>
+			  <description><![CDATA[
+				<p>User Study Apps are ready.</p>
+<p>Website is updated.</p>
+<p>&nbsp;</p>
+<p>User Study will officially be launched soon.</p>			  ]]></description>
+			  			  <pubDate>Sun, 15 Apr 2012 12:46:00 PDT</pubDate>
+			</item>
+					<item>
+			  <title>User Test Apps and Instructions are Almost HERE!</title>
+			  <link>
+				http://guardroid.tianhao.info/index.php/blog/user-test-apps-and-instructions-are-almost-here/		  
+			  </link>
+			  <description><![CDATA[
+				User test apps are ready. See guardroid.net/index.php/usability-test/user_test/ for details.			  ]]></description>
+			  			  <pubDate>Mon, 21 Nov 2011 21:23:00 PST</pubDate>
+			</item>
+					<item>
+			  <title>GUARDroid Project Site is Online!</title>
+			  <link>
+				http://guardroid.tianhao.info/index.php/blog/guardroid-project-site-is-online/		  
+			  </link>
+			  <description><![CDATA[
+				<p>GUARDroid Project is online today!</p>
+<p>Check-out our project homepage: <a href="guardroid.tianhao.info">guardroid.tianhao.info</a></p>			  ]]></description>
+			  			  <pubDate>Thu, 21 Jul 2011 11:39:00 PDT</pubDate>
+			</item>
+		     		 </channel>
+		</rss>
+		

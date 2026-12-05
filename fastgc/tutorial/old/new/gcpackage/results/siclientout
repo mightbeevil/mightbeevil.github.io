@@ -1,0 +1,12 @@
+Time (ms) Starting program: 1309514059534 (0.0, 0.0)
+2
+Elapsed time (ms) on circuit preparation: 191 (0.0, 0.0)
+Time (ms) right before NPOT public key generation: 1309514059807 (0.0, 0.0)
+Elapsed time (ms) on NPOT public key generation: 58 (0.0, 0.0)
+Elapsed time (ms) on OT preparation: 1057 (0.0, 0.0)
+Elapsed time (ms) on receiving labels for peer's inputs: 46 (0.0, 0.0)
+Elapsed time (ms) on receiving labels for self's inputs: 108 (0.0, 0.0)
+Elapsed time (ms) on circuit executing: 3 (0.0, 0.0)
+Elapsed time (ms) on receiving labels for peer's inputs: 79 (0.0, 0.0)
+Elapsed time (ms) on receiving labels for self's inputs: 101 (0.0, 0.0)
+Elapsed time (ms) on circuit executing: 0 (0.0, 0.0)

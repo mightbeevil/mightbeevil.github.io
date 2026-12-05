@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Test.TestSetIntersectionServer (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">TestSetIntersectionServer.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2011 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> Test;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="7"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Import">import</FONT> jargs.gnu.CmdLineParser;
+<A NAME="10"></A>
+<A NAME="11"></A><FONT ID="Import">import</FONT> <A HREF="../YaoGC/Wire.java.html">YaoGC.Wire</A>;
+<A NAME="12"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="13"></A><FONT ID="Import">import</FONT> Program.*;
+<A NAME="14"></A>
+<A NAME="15"></A><FONT ID="Class">class</FONT> TestSetIntersectionServer {
+<A NAME="16"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> N, L, nComm;
+<A NAME="17"></A>    <FONT ID="Static">static</FONT> BigInteger[] x, y;
+<A NAME="18"></A>    <FONT ID="Static">static</FONT> Boolean u;
+<A NAME="19"></A>    <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="20"></A>
+<A NAME="21"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printUsage() {
+<A NAME="22"></A>    System.out.println(<FONT ID="StringLiteral">"Usage: java TestSetIntersectionServer [{-L, --bit-length} L] [{-n} n] [{-j, --joint-size} j] [{-w, --wire-bitlength} w] [{-u, --use-data-file}]"</FONT>);
+<A NAME="23"></A>    }
+<A NAME="24"></A>
+<A NAME="25"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> process_cmdline_args(String[] args) {
+<A NAME="26"></A>    CmdLineParser parser = <FONT ID="New">new</FONT> CmdLineParser();
+<A NAME="27"></A>    CmdLineParser.Option optionL = parser.addIntegerOption(<FONT ID="CharacerLiteral">'L'</FONT>, <FONT ID="StringLiteral">"bit-length"</FONT>);
+<A NAME="28"></A>    CmdLineParser.Option optionN = parser.addIntegerOption(<FONT ID="CharacerLiteral">'n'</FONT>, <FONT ID="StringLiteral">"set-size"</FONT>);
+<A NAME="29"></A>    CmdLineParser.Option optionNComm = parser.addIntegerOption(<FONT ID="CharacerLiteral">'j'</FONT>, <FONT ID="StringLiteral">"jont-size"</FONT>);
+<A NAME="30"></A>    CmdLineParser.Option optionWireBL = parser.addIntegerOption(<FONT ID="CharacerLiteral">'w'</FONT>, <FONT ID="StringLiteral">"wire-bitlength"</FONT>);
+<A NAME="31"></A>    CmdLineParser.Option optionData = parser.addBooleanOption(<FONT ID="CharacerLiteral">'u'</FONT>, <FONT ID="StringLiteral">"use-data-file"</FONT>);
+<A NAME="32"></A>
+<A NAME="33"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="34"></A>        parser.parse(args);
+<A NAME="35"></A>    }
+<A NAME="36"></A>    <FONT ID="Catch">catch</FONT> (CmdLineParser.OptionException e) {
+<A NAME="37"></A>        System.err.println(e.getMessage());
+<A NAME="38"></A>        printUsage();
+<A NAME="39"></A>        System.exit(<FONT ID="IntegerLiteral">2</FONT>);
+<A NAME="40"></A>    }
+<A NAME="41"></A>
+<A NAME="42"></A>    N = ((Integer) parser.getOptionValue(optionN, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">4</FONT>))).intValue();
+<A NAME="43"></A>    L = ((Integer) parser.getOptionValue(optionL, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">5</FONT>))).intValue();
+<A NAME="44"></A>    nComm = ((Integer) parser.getOptionValue(optionNComm, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">2</FONT>))).intValue();
+<A NAME="45"></A>    Wire.labelBitLength = ((Integer) parser.getOptionValue(optionWireBL, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">80</FONT>))).intValue();
+<A NAME="46"></A>    u = (Boolean) parser.getOptionValue(optionData, <FONT ID="New">new</FONT> Boolean(<FONT ID="False">false</FONT>));
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="Static">static</FONT> <FONT ID="Boolean">boolean</FONT> isDuplicated(BigInteger[] x, <FONT ID="Int">int</FONT> k) {
+<A NAME="50"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; k; i++)
+<A NAME="51"></A>        <FONT ID="If">if</FONT> (x[i].equals(x[k]))
+<A NAME="52"></A>        <FONT ID="Return">return</FONT> <FONT ID="True">true</FONT>;
+<A NAME="53"></A>
+<A NAME="54"></A>    <FONT ID="Return">return</FONT> <FONT ID="False">false</FONT>;
+<A NAME="55"></A>    }
+<A NAME="56"></A>
+<A NAME="57"></A>    <FONT ID="Static">static</FONT> <FONT ID="Boolean">boolean</FONT> isDuplicated(BigInteger[] x, <FONT ID="Int">int</FONT> end, BigInteger v) {
+<A NAME="58"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; end; i++)
+<A NAME="59"></A>        <FONT ID="If">if</FONT> (x[i] == v)
+<A NAME="60"></A>        <FONT ID="Return">return</FONT> <FONT ID="True">true</FONT>;
+<A NAME="61"></A>
+<A NAME="62"></A>    <FONT ID="Return">return</FONT> <FONT ID="False">false</FONT>;
+<A NAME="63"></A>    }
+<A NAME="64"></A>
+<A NAME="65"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> generateData() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="66"></A>        x = <FONT ID="New">new</FONT> BigInteger[N];
+<A NAME="67"></A>    y = <FONT ID="New">new</FONT> BigInteger[N];
+<A NAME="68"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++) {
+<A NAME="69"></A>        x[i] = <FONT ID="New">new</FONT> BigInteger(L, rnd);
+<A NAME="70"></A>        y[i] = <FONT ID="New">new</FONT> BigInteger(L, rnd);
+<A NAME="71"></A>        <FONT ID="While">while</FONT> (isDuplicated(x, i)) {
+<A NAME="72"></A>        x[i] = <FONT ID="New">new</FONT> BigInteger(L, rnd);
+<A NAME="73"></A>        }
+<A NAME="74"></A>        <FONT ID="While">while</FONT> (isDuplicated(y, i)) {
+<A NAME="75"></A>        y[i] = <FONT ID="New">new</FONT> BigInteger(L, rnd);
+<A NAME="76"></A>        }
+<A NAME="77"></A>        }
+<A NAME="78"></A>
+<A NAME="79"></A>    System.out.println(<FONT ID="StringLiteral">"Intersection: "</FONT>);
+<A NAME="80"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; nComm; i++) {
+<A NAME="81"></A>        BigInteger val;
+<A NAME="82"></A>        <FONT ID="Do">do</FONT> {
+<A NAME="83"></A>        val = <FONT ID="New">new</FONT> BigInteger(L, rnd);
+<A NAME="84"></A>        } <FONT ID="While">while</FONT> (isDuplicated(x, N, val) || isDuplicated(y, N, val));
+<A NAME="85"></A>
+<A NAME="86"></A>        x[i] = val;
+<A NAME="87"></A>        y[i] = val;
+<A NAME="88"></A>        System.out.print(val + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="89"></A>    }
+<A NAME="90"></A>
+<A NAME="91"></A>    <FONT ID="SingleLineComment">// //shuffling
+<A NAME="92"></A></FONT>    <FONT ID="SingleLineComment">// for (int i = 2; i &lt; N; i++) {
+<A NAME="93"></A></FONT>    <FONT ID="SingleLineComment">//     int k = rnd.nextInt(i-1);
+<A NAME="94"></A></FONT>    <FONT ID="SingleLineComment">//     BigInteger tmp = x[k]; x[k] = x[i]; x[i] = tmp;
+<A NAME="95"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="96"></A></FONT>    System.out.println();
+<A NAME="97"></A>    }
+<A NAME="98"></A>
+<A NAME="99"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> readDataFile() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="100"></A>    FileInputStream ifs = <FONT ID="New">new</FONT> FileInputStream(<FONT ID="StringLiteral">"data"</FONT>);
+<A NAME="101"></A>    Scanner s = <FONT ID="New">new</FONT> Scanner(ifs);
+<A NAME="102"></A>    N = s.nextInt();
+<A NAME="103"></A>    System.out.println(N);
+<A NAME="104"></A>        x = <FONT ID="New">new</FONT> BigInteger[N];
+<A NAME="105"></A>    y = <FONT ID="New">new</FONT> BigInteger[N];
+<A NAME="106"></A>
+<A NAME="107"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N; i++) {
+<A NAME="108"></A>        x[i] = s.nextBigInteger();
+<A NAME="109"></A>        y[i] = s.nextBigInteger();
+<A NAME="110"></A>
+<A NAME="111"></A>        System.out.print(x[i] + <FONT ID="StringLiteral">", "</FONT>);
+<A NAME="112"></A>        System.out.println(y[i]);
+<A NAME="113"></A>    }
+<A NAME="114"></A>    }
+<A NAME="115"></A>
+<A NAME="116"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> localSorting() {
+<A NAME="117"></A>        Arrays.sort(x);
+<A NAME="118"></A>        Arrays.sort(y);
+<A NAME="119"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; N/<FONT ID="IntegerLiteral">2</FONT>; i++) {
+<A NAME="120"></A>        y[i] = y[i].xor(y[N-<FONT ID="IntegerLiteral">1</FONT>-i]); 
+<A NAME="121"></A>        y[N-<FONT ID="IntegerLiteral">1</FONT>-i] = y[i].xor(y[N-<FONT ID="IntegerLiteral">1</FONT>-i]);
+<A NAME="122"></A>        y[i] = y[i].xor(y[N-<FONT ID="IntegerLiteral">1</FONT>-i]);
+<A NAME="123"></A>    }
+<A NAME="124"></A>
+<A NAME="125"></A>    <FONT ID="SingleLineComment">// System.out.println(Arrays.toString(x));
+<A NAME="126"></A></FONT>    <FONT ID="SingleLineComment">// System.out.println(Arrays.toString(y));
+<A NAME="127"></A></FONT>    }
+<A NAME="128"></A>
+<A NAME="129"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> main(String[] args) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="130"></A>    StopWatch.pointTimeStamp(<FONT ID="StringLiteral">"Starting program"</FONT>);
+<A NAME="131"></A>    process_cmdline_args(args);
+<A NAME="132"></A>
+<A NAME="133"></A>    <FONT ID="If">if</FONT> (u == <FONT ID="False">false</FONT>)
+<A NAME="134"></A>        generateData();
+<A NAME="135"></A>    <FONT ID="Else">else</FONT> {
+<A NAME="136"></A>        readDataFile();
+<A NAME="137"></A>    }
+<A NAME="138"></A>
+<A NAME="139"></A>    localSorting();
+<A NAME="140"></A>
+<A NAME="141"></A>    SetIntersectionServer siserver = <FONT ID="New">new</FONT> SetIntersectionServer(N, L, x, y);
+<A NAME="142"></A>    siserver.run();
+<A NAME="143"></A>    }
+<A NAME="144"></A>}</pre>
+</BODY>
+</HTML>

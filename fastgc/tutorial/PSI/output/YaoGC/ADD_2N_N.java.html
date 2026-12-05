@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.ADD_2N_N (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">ADD_2N_N.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="2"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> ADD_2N_N <FONT ID="Extends">extends</FONT> <A HREF="../YaoGC/CompositeCircuit.java.html">CompositeCircuit</A>{
+<A NAME="3"></A>    <FONT ID="Private">private</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> L;
+<A NAME="4"></A>    <FONT ID="Public">public</FONT> ADD_2N_N(<FONT ID="Int">int</FONT> n){
+<A NAME="5"></A>    <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">2</FONT>*n,n,n,<FONT ID="StringLiteral">"ADDN"</FONT>);
+<A NAME="6"></A>    L=n;
+<A NAME="7"></A>    }
+<A NAME="8"></A>
+<A NAME="9"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createSubCircuits() <FONT ID="Throws">throws</FONT> Exception{
+<A NAME="10"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>;i&lt;L;i++){
+<A NAME="11"></A>        subCircuits[i] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/ADD_3_2.java.html">ADD_3_2</A>();
+<A NAME="12"></A>    }
+<A NAME="13"></A>    <FONT ID="Super">super</FONT>.createSubCircuits();
+<A NAME="14"></A>    }
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> connectWires(){
+<A NAME="17"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i=<FONT ID="IntegerLiteral">0</FONT>;i&lt;L;i++){
+<A NAME="18"></A>        inputWires[i].connectTo(subCircuits[i].inputWires,ADD_3_2.X);
+<A NAME="19"></A>        inputWires[i+L].connectTo(subCircuits[i].inputWires,ADD_3_2.Y);
+<A NAME="20"></A>        subCircuits[i].outputWires[ADD_3_2.COUT].connectTo(subCircuits[i+<FONT ID="IntegerLiteral">1</FONT>].inputWires,ADD_3_2.CIN);
+<A NAME="21"></A>    }
+<A NAME="22"></A>    }
+<A NAME="23"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> defineOutputWires(){
+<A NAME="24"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i=<FONT ID="IntegerLiteral">0</FONT>;i&lt;L;i++){
+<A NAME="25"></A>        outputWires[i] = subCircuits[i].outputWires[ADD_3_2.S];
+<A NAME="26"></A>    }
+<A NAME="27"></A>
+<A NAME="28"></A>    }
+<A NAME="29"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> fixInternalWires(){
+<A NAME="30"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A> internalWire = subCircuits[<FONT ID="IntegerLiteral">0</FONT>].inputWires[ADD_3_2.CIN];
+<A NAME="31"></A>    internalWire.fixWire(<FONT ID="IntegerLiteral">0</FONT>);
+<A NAME="32"></A>    }
+<A NAME="33"></A>
+<A NAME="34"></A>}</pre>
+</BODY>
+</HTML>

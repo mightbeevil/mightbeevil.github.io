@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="/preheader.html"-->
+<title>Might Be Evil - Secure Computation Framework - Tutorial -
+Composite Circuit</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+<div>
+<h1><font size="+4">
+Creating a Composite Circuit
+</font>
+</h1>
+<p>
+This tutorial explains how to create a composite circuit using basic
+logic gates.  We will show how to implement a simple one-bit adder
+circuit based on the circuit in Figure 2 of <a
+href="http://eprint.iacr.org/2009/411.pdf"><Em>Improved Garbled Circuit
+Building Blocks and Applications to Auctions and Computing
+Minima</em></a> by Vladimir Kolesnikov, Ahmad-Reza Sadeghi, and Thomas
+Schneider.
+</p>
+This diagram shows the circuit design:
+<center>
+<img src="images/fulladder.png"/><br>
+<a href="PSI/output/YaoGC/ADD_3_2.java.html">Sample Code</a><br>
+</center>
+</p>
+<p>
+First, create a subclass of the <a
+href="http://www.mightbeevil.org/framework/tutorial/Tutorial_CompositeCircuit.html"><span
+class="code">CompositeCircuits</span></a>
+class in package <span class="code">YaoGC</span>:
+<div class="codeexample">
+<FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> ADD_3_2
+<FONT ID="Extends">extends</FONT> <A
+HREF="output/YaoGC/CompositeCircuit.java.html">CompositeCircuit</A> { }
+</div>
+</p>
+We follow a naming convention where the circuit name is its function,
+followed by the number of input wires and the number of output wires
+(both of which are often variables).
+</p>
+<p>
+
+To implement the full adder, we combine basic gates by overriding the
+constructors and methods in <span class="code"><A
+HREF="output/YaoGC/CompositeCircuit.java.html">CompositeCircuit</A></span>.
+</p>
+
+<h3>Constructor</h3>
+
+The constructor of this class calls its superclass constructor:
+<div class="codeexample">
+<FONT ID="Public">public</FONT> ADD_3_2() {
+   <FONT ID="Super">super</FONT>(<FONT ID="IntegerLiteral">3</FONT>, <FONT ID="IntegerLiteral">2</FONT>, <FONT ID="IntegerLiteral">5</FONT>, <FONT ID="StringLiteral">"ADD_3_2"</FONT>);
+}
+</div>
+These parameters are passed to the superclass constructor: <span class="code">3</span> is the number of input wires, <span
+class="code">X</span>, <span class="code">Y</span> and <span
+class="code">CIN</span>, <span class="code">2</span> is the number of
+output wires, <span class="code">S</span> and <span
+class="code">COUT</span>, <span class="code">5</span> is the number of
+logic gates this composite circuit will use, and <span
+class="code">"ADD_3_2"</span> is the name of this circuit.
+
+<h3>createSubCircuits</h3>
+<p>
+The <Tt>createSubCircuits()</tt> method should call the constructors for
+all the logic gates that would be used in the circuit. 
+</p>
+<p>
+For example, to initialize an XOR gate, we use 
+<pre>
+   subCircuits[i] = new XOR_2_1();
+</pre>
+This initializes an XOR gate at the <em>i</em><sup>th</sup> position in
+the subCircuits array. After all subcircuits have been initialized, the
+method calls its superclass method <tt>super.createSubCircuits()</tt>.
+</p>
+
+<h3>connectWires</h3>
+The connectWires() method should connect all the wires in the circuit
+between input wires and logic gates. For example, to connect the input
+wires X and CIN to an XOR gate:<br> 
+<pre>
+   inputWires[X].connectTo(subCircuits[XOR0].inputWires, 0);
+   inputWires[CIN].connectTo(subCircuits[XOR0].inputWires, 1);
+</pre>
+Here, <tt>X</tt> and <tt>CIN</tt> are two integers that represent the
+positions of input wires <em>X</em> and <em>CIN</em>. 
+Similarly, <tt>XOR0</tt> is also a defined constant. 
+</p>
+<p>
+To connect the wire to the first input line of the gate, use 0 as the
+second parameter of the <Tt>connectTo</tt> method, 1 for the second input line of
+the gate, and so on.
+</p>
+<h3>defineOutputWires</h3>
+<p>
+This method defines the output wires. For example, if the
+ <tt>outputWires[0]</tt> should be the first output wire of the circuit
+ <Tt>subCircuits[0]</tt>, then assign,
+<pre>
+   outputWires[0] = subCircuits[0].outputWires[0]
+</pre>
+</p>
+
+<h3>fixInternalWires</h3>
+This method is useful when a fixed constant wire is needed in the circuit, such as in a simple NOT gate that can be built by XORing the original input with a wire of 1.<br>
+<img src="images/NOT.png"/><br>
+
+<a href="PSI/output/YaoGC/NOT_1_1.JAVA.HTML">Sample Code for NOT
+Circuit</a><br>
+<p>
+To connect a constant value to a gate, we can simply call fixWire method of the target wire:<br>
+<pre>
+   subCircuits[0].inputWires[1].fixWire(1);
+</pre>
+This way, the second input wire of the circuit <Tt>subCircuits[0]</tt>
+will be a constant 1.
+</p>
+<p>
+<a href="index.html">Back to the Tutorial Overview</a>
+</p>
+
+<!--#include virtual="/footer.html"-->

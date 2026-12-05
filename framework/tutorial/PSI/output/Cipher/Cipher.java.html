@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Cipher.Cipher (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Cipher.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher</A>;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.security.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.math.BigInteger;
+<A NAME="7"></A><FONT ID="Import">import</FONT> <A HREF="../YaoGC/Wire.java.html">YaoGC.Wire</A>;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Public">public</FONT> <FONT ID="Final">final</FONT> <FONT ID="Class">class</FONT> Cipher {
+<A NAME="10"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> <FONT ID="Int">int</FONT> unitLength = <FONT ID="IntegerLiteral">160</FONT>;   <FONT ID="SingleLineComment">// SHA-1 has 160-bit output.
+<A NAME="11"></A></FONT>
+<A NAME="12"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Final">final</FONT> BigInteger mask = BigInteger.ONE.
+<A NAME="13"></A>    shiftLeft(Wire.labelBitLength).subtract(BigInteger.ONE);
+<A NAME="14"></A>
+<A NAME="15"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> MessageDigest sha1 = <FONT ID="Null">null</FONT>;
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Static">static</FONT> {
+<A NAME="18"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="19"></A>        sha1 = MessageDigest.getInstance(<FONT ID="StringLiteral">"SHA-1"</FONT>);
+<A NAME="20"></A>    }
+<A NAME="21"></A>    <FONT ID="Catch">catch</FONT> (Exception e) {
+<A NAME="22"></A>        e.printStackTrace();
+<A NAME="23"></A>        System.exit(<FONT ID="IntegerLiteral">1</FONT>);
+<A NAME="24"></A>    }
+<A NAME="25"></A>    }
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger encrypt(BigInteger lp0, BigInteger lp1, 
+<A NAME="28"></A>                     <FONT ID="Int">int</FONT> k, BigInteger m) {
+<A NAME="29"></A>    BigInteger ret = getPadding(lp0, lp1, k);
+<A NAME="30"></A>    ret = ret.xor(m);
+<A NAME="31"></A>
+<A NAME="32"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="33"></A>    }
+<A NAME="34"></A>
+<A NAME="35"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger decrypt(BigInteger lp0, BigInteger lp1, 
+<A NAME="36"></A>                     <FONT ID="Int">int</FONT> k, BigInteger c) {
+<A NAME="37"></A>    BigInteger ret = getPadding(lp0, lp1, k);
+<A NAME="38"></A>    ret = ret.xor(c);
+<A NAME="39"></A>
+<A NAME="40"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="41"></A>    }
+<A NAME="42"></A>
+<A NAME="43"></A>    <FONT ID="SingleLineComment">// this padding generation function is dedicated for encrypting garbled tables.
+<A NAME="44"></A></FONT>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> BigInteger getPadding(BigInteger lp0, BigInteger lp1, <FONT ID="Int">int</FONT> k) {
+<A NAME="45"></A>    sha1.update(lp0.toByteArray());
+<A NAME="46"></A>    sha1.update(lp1.toByteArray());
+<A NAME="47"></A>    sha1.update(BigInteger.valueOf(k).toByteArray());
+<A NAME="48"></A>    <FONT ID="Return">return</FONT> (<FONT ID="New">new</FONT> BigInteger(sha1.digest())).and(mask);
+<A NAME="49"></A>    }
+<A NAME="50"></A>
+<A NAME="51"></A>
+<A NAME="52"></A>    <FONT ID="SingleLineComment">// the following three functions are dedicated for implementing negation gate
+<A NAME="53"></A></FONT>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger encrypt(BigInteger lp, <FONT ID="Int">int</FONT> k, BigInteger m) {
+<A NAME="54"></A>    BigInteger ret = getPadding(lp, k);
+<A NAME="55"></A>    ret = ret.xor(m);
+<A NAME="56"></A>
+<A NAME="57"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="58"></A>    }
+<A NAME="59"></A>
+<A NAME="60"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger decrypt(BigInteger lp, <FONT ID="Int">int</FONT> k, BigInteger c) {
+<A NAME="61"></A>    BigInteger ret = getPadding(lp, k);
+<A NAME="62"></A>    ret = ret.xor(c);
+<A NAME="63"></A>
+<A NAME="64"></A>    <FONT ID="Return">return</FONT> ret;
+<A NAME="65"></A>    }
+<A NAME="66"></A>
+<A NAME="67"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> BigInteger getPadding(BigInteger lp, <FONT ID="Int">int</FONT> k) {
+<A NAME="68"></A>    sha1.update(lp.toByteArray());
+<A NAME="69"></A>    sha1.update(BigInteger.valueOf(k).toByteArray());
+<A NAME="70"></A>    <FONT ID="Return">return</FONT> (<FONT ID="New">new</FONT> BigInteger(sha1.digest())).and(mask);
+<A NAME="71"></A>    }
+<A NAME="72"></A>
+<A NAME="73"></A>
+<A NAME="74"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger encrypt(BigInteger key, BigInteger msg, <FONT ID="Int">int</FONT> msgLength) {
+<A NAME="75"></A>    <FONT ID="Return">return</FONT> msg.xor(getPaddingOfLength(key, msgLength));
+<A NAME="76"></A>    }
+<A NAME="77"></A>
+<A NAME="78"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger decrypt(BigInteger key, BigInteger cph, <FONT ID="Int">int</FONT> cphLength) {
+<A NAME="79"></A>    <FONT ID="Return">return</FONT> cph.xor(getPaddingOfLength(key, cphLength));
+<A NAME="80"></A>    }
+<A NAME="81"></A>
+<A NAME="82"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> BigInteger getPaddingOfLength(BigInteger key, <FONT ID="Int">int</FONT> padLength) {
+<A NAME="83"></A>    sha1.update(key.toByteArray());
+<A NAME="84"></A>    BigInteger pad = BigInteger.ZERO;
+<A NAME="85"></A>    <FONT ID="Byte">byte</FONT>[] tmp = <FONT ID="New">new</FONT> <FONT ID="Byte">byte</FONT>[unitLength / <FONT ID="IntegerLiteral">8</FONT>];
+<A NAME="86"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; padLength / unitLength; i++) {
+<A NAME="87"></A>        System.arraycopy(sha1.digest(), <FONT ID="IntegerLiteral">0</FONT>, tmp, <FONT ID="IntegerLiteral">0</FONT>, unitLength/<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="88"></A>        pad = pad.shiftLeft(unitLength).xor(<FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">1</FONT>, tmp));
+<A NAME="89"></A>        sha1.update(tmp);
+<A NAME="90"></A>    }
+<A NAME="91"></A>    System.arraycopy(sha1.digest(), <FONT ID="IntegerLiteral">0</FONT>, tmp, <FONT ID="IntegerLiteral">0</FONT>, unitLength/<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="92"></A>    pad = pad.shiftLeft(padLength % unitLength).
+<A NAME="93"></A>        xor((<FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">1</FONT>, tmp)).
+<A NAME="94"></A>        shiftRight(unitLength - (padLength % unitLength)));
+<A NAME="95"></A>    <FONT ID="Return">return</FONT> pad;
+<A NAME="96"></A>    }
+<A NAME="97"></A>
+<A NAME="98"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger encrypt(<FONT ID="Int">int</FONT> j, BigInteger key, BigInteger msg, <FONT ID="Int">int</FONT> msgLength) {
+<A NAME="99"></A>    <FONT ID="Return">return</FONT> msg.xor(getPaddingOfLength(j, key, msgLength));
+<A NAME="100"></A>    }
+<A NAME="101"></A>
+<A NAME="102"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger decrypt(<FONT ID="Int">int</FONT> j, BigInteger key, BigInteger cph, <FONT ID="Int">int</FONT> cphLength) {
+<A NAME="103"></A>    <FONT ID="Return">return</FONT> cph.xor(getPaddingOfLength(j, key, cphLength));
+<A NAME="104"></A>    }
+<A NAME="105"></A>
+<A NAME="106"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> BigInteger getPaddingOfLength(<FONT ID="Int">int</FONT> j, BigInteger key, <FONT ID="Int">int</FONT> padLength) {
+<A NAME="107"></A>    sha1.update(BigInteger.valueOf(j).toByteArray());
+<A NAME="108"></A>    sha1.update(key.toByteArray());
+<A NAME="109"></A>    BigInteger pad = BigInteger.ZERO;
+<A NAME="110"></A>    <FONT ID="Byte">byte</FONT>[] tmp = <FONT ID="New">new</FONT> <FONT ID="Byte">byte</FONT>[unitLength / <FONT ID="IntegerLiteral">8</FONT>];
+<A NAME="111"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; padLength / unitLength; i++) {
+<A NAME="112"></A>        System.arraycopy(sha1.digest(), <FONT ID="IntegerLiteral">0</FONT>, tmp, <FONT ID="IntegerLiteral">0</FONT>, unitLength/<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="113"></A>        pad = pad.shiftLeft(unitLength).xor(<FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">1</FONT>, tmp));
+<A NAME="114"></A>        sha1.update(tmp);
+<A NAME="115"></A>    }
+<A NAME="116"></A>    System.arraycopy(sha1.digest(), <FONT ID="IntegerLiteral">0</FONT>, tmp, <FONT ID="IntegerLiteral">0</FONT>, unitLength/<FONT ID="IntegerLiteral">8</FONT>);
+<A NAME="117"></A>    pad = pad.shiftLeft(padLength % unitLength).
+<A NAME="118"></A>        xor((<FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">1</FONT>, tmp)).shiftRight(unitLength - (padLength % unitLength)));
+<A NAME="119"></A>    <FONT ID="Return">return</FONT> pad;
+<A NAME="120"></A>    }
+<A NAME="121"></A>
+<A NAME="122"></A>
+<A NAME="123"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> BigInteger mark = <FONT ID="New">new</FONT> BigInteger((<FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"GOOD"</FONT>)).getBytes());
+<A NAME="124"></A>
+<A NAME="125"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> BigInteger encrypt(BigInteger key1, BigInteger key2, BigInteger msg, <FONT ID="Int">int</FONT> msgLength) {
+<A NAME="126"></A>    msg = msg.shiftLeft(mark.bitLength()).or(mark);
+<A NAME="127"></A>    <FONT ID="Return">return</FONT> msg.xor(getPaddingOfLength(key1.shiftLeft(key2.bitLength()+<FONT ID="IntegerLiteral">1</FONT>).or(key2), msgLength + mark.bitLength()));
+<A NAME="128"></A>    }
+<A NAME="129"></A>
+<A NAME="130"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> DecryptOutput decrypt(BigInteger key1, BigInteger key2, BigInteger cph, <FONT ID="Int">int</FONT> msgLength) {
+<A NAME="131"></A>    BigInteger result = cph.xor(getPaddingOfLength(key1.shiftLeft(key2.bitLength()+<FONT ID="IntegerLiteral">1</FONT>).or(key2), msgLength+mark.bitLength()));
+<A NAME="132"></A>    BigInteger mask = BigInteger.ONE.shiftLeft(mark.bitLength()).subtract(BigInteger.ONE);
+<A NAME="133"></A>    <FONT ID="Boolean">boolean</FONT> s = (mask.and(result).equals(mark)) ? <FONT ID="True">true</FONT> : <FONT ID="False">false</FONT>;
+<A NAME="134"></A>
+<A NAME="135"></A>    <FONT ID="If">if</FONT> (s) {
+<A NAME="136"></A>        <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher.DecryptOutput</A>(result.shiftRight(mark.bitLength()), <FONT ID="True">true</FONT>);
+<A NAME="137"></A>    }
+<A NAME="138"></A>    <FONT ID="Else">else</FONT>
+<A NAME="139"></A>        <FONT ID="Return">return</FONT> <FONT ID="New">new</FONT> <A HREF="../Cipher/Cipher.java.html">Cipher.DecryptOutput</A>(<FONT ID="Null">null</FONT>, <FONT ID="False">false</FONT>);
+<A NAME="140"></A>    }
+<A NAME="141"></A>
+<A NAME="142"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Class">class</FONT> DecryptOutput {
+<A NAME="143"></A>    <FONT ID="Public">public</FONT> BigInteger plaintext;
+<A NAME="144"></A>    <FONT ID="Public">public</FONT> <FONT ID="Boolean">boolean</FONT> succeed;
+<A NAME="145"></A>
+<A NAME="146"></A>    <FONT ID="Public">public</FONT> DecryptOutput(BigInteger p, <FONT ID="Boolean">boolean</FONT> s) {
+<A NAME="147"></A>        plaintext = p;
+<A NAME="148"></A>        succeed = s;
+<A NAME="149"></A>    }
+<A NAME="150"></A>    }
+<A NAME="151"></A>}
+<A NAME="152"></A></pre>
+</BODY>
+</HTML>

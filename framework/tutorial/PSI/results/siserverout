@@ -1,0 +1,31 @@
+Time (ms) Starting program: 1309514058713 (0.0, 0.0)
+Data:2 2 
+Product: 
+4 
+waiting for client to connect
+client has connected
+2
+Elapsed time (ms) on circuit preparation: 971 (0.2041015625, 0.009765625)
+Elapsed time (ms) on OT preparation: 1274 (12.9443359375, 8.9736328125)
+Elapsed time (ms) on sending labels for selfs inputs: 18 (0.021484375, 0.0)
+Elapsed time (ms) on sending labels for peers inputs: 58 (0.041015625, 6.6875)
+Elapsed time (ms) on circuit executing: 6 (0.1875, 0.0)
+Interpreting Results
+4
+Elapsed time (ms) on output labels received and interpreted: 79 (0.0, 0.193359375)
+Verifying results:
+output (verify): 
+4
+output (pp):	 
+4
+Elapsed time (ms) on sending labels for selfs inputs: 0 (0.021484375, 0.0)
+Elapsed time (ms) on sending labels for peers inputs: 100 (0.041015625, 6.6875)
+Elapsed time (ms) on circuit executing: 10 (0.1875, 0.0)
+Interpreting Results
+4
+Elapsed time (ms) on output labels received and interpreted: 34 (0.0, 0.193359375)
+Verifying results:
+output (verify): 
+4
+output (pp):	 
+4

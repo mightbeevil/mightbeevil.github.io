@@ -1,0 +1,128 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.Circuit (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">Circuit.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Abstract">abstract</FONT> <FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> Circuit <FONT ID="Implements">implements</FONT> <A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A> {
+<A NAME="9"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Boolean">boolean</FONT> isForGarbling;
+<A NAME="10"></A>
+<A NAME="11"></A>    <FONT ID="Public">public</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>[] inputWires;
+<A NAME="12"></A>    <FONT ID="Public">public</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>[] outputWires;
+<A NAME="13"></A>
+<A NAME="14"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Int">int</FONT> inDegree, outDegree;
+<A NAME="15"></A>    <FONT ID="Protected">protected</FONT> String name;
+<A NAME="16"></A>
+<A NAME="17"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> ObjectOutputStream oos = <FONT ID="Null">null</FONT>;
+<A NAME="18"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> ObjectInputStream  ois = <FONT ID="Null">null</FONT>;
+<A NAME="19"></A>
+<A NAME="20"></A>    <FONT ID="Private">private</FONT> <FONT ID="Int">int</FONT> inputWireCount = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Public">public</FONT> Circuit(<FONT ID="Int">int</FONT> inDegree, <FONT ID="Int">int</FONT> outDegree, String name) {
+<A NAME="23"></A>    <FONT ID="This">this</FONT>.inDegree = inDegree;
+<A NAME="24"></A>    <FONT ID="This">this</FONT>.outDegree = outDegree;
+<A NAME="25"></A>    <FONT ID="This">this</FONT>.name = name;
+<A NAME="26"></A>    
+<A NAME="27"></A>    inputWires = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>[inDegree];
+<A NAME="28"></A>    outputWires = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>[outDegree];
+<A NAME="29"></A>    }
+<A NAME="30"></A>
+<A NAME="31"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> setIOStream (ObjectInputStream ois, ObjectOutputStream oos) {
+<A NAME="32"></A>    Circuit.ois = ois;
+<A NAME="33"></A>    Circuit.oos = oos;
+<A NAME="34"></A>    }
+<A NAME="35"></A>    
+<A NAME="36"></A>    <FONT ID="Abstract">abstract</FONT> <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> build() <FONT ID="Throws">throws</FONT> Exception;
+<A NAME="37"></A>
+<A NAME="38"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> createInputWires() {
+<A NAME="39"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; inDegree; i++) {
+<A NAME="40"></A>        inputWires[i] = <FONT ID="New">new</FONT> <A HREF="../YaoGC/Wire.java.html">Wire</A>();
+<A NAME="41"></A>    }
+<A NAME="42"></A>    }
+<A NAME="43"></A>
+<A NAME="44"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> startExecuting(<FONT ID="Int">int</FONT>[] vals, <FONT ID="Boolean">boolean</FONT>[] invd, BigInteger[] glbs) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="45"></A>    <FONT ID="If">if</FONT> (vals.length != invd.length || 
+<A NAME="46"></A>        invd.length != glbs.length || 
+<A NAME="47"></A>        glbs.length != <FONT ID="This">this</FONT>.inDegree)
+<A NAME="48"></A>            <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Unmatched number of input labels."</FONT>);
+<A NAME="49"></A>
+<A NAME="50"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="This">this</FONT>.inDegree; i++) {
+<A NAME="51"></A>        inputWires[i].value = vals[i];
+<A NAME="52"></A>        inputWires[i].invd = invd[i];
+<A NAME="53"></A>        inputWires[i].setLabel(glbs[i]);
+<A NAME="54"></A>        inputWires[i].setReady();
+<A NAME="55"></A>    }
+<A NAME="56"></A>    }
+<A NAME="57"></A>
+<A NAME="58"></A>    <FONT ID="Public">public</FONT> <A HREF="../YaoGC/State.java.html">State</A> startExecuting(<A HREF="../YaoGC/State.java.html">State</A> s) {
+<A NAME="59"></A>    assert (s.getWidth() == inDegree) : <FONT ID="StringLiteral">"Unmatched number of input labels."</FONT> + s.getWidth() + <FONT ID="StringLiteral">" != "</FONT> + inDegree;
+<A NAME="60"></A>
+<A NAME="61"></A>        <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="This">this</FONT>.inDegree; i++) {
+<A NAME="62"></A>        <FONT ID="SingleLineComment">// assert (s.wires[i] != null) : "" + i;
+<A NAME="63"></A></FONT>        <FONT ID="SingleLineComment">// assert inputWires[i] != null : "" + i;
+<A NAME="64"></A></FONT>        inputWires[i].value = s.wires[i].value;
+<A NAME="65"></A>        inputWires[i].invd = s.wires[i].invd;
+<A NAME="66"></A>        inputWires[i].setLabel(s.wires[i].lbl);
+<A NAME="67"></A>        inputWires[i].setReady();
+<A NAME="68"></A>    }
+<A NAME="69"></A>
+<A NAME="70"></A>    <FONT ID="Return">return</FONT> State.fromWires(<FONT ID="This">this</FONT>.outputWires);
+<A NAME="71"></A>    }
+<A NAME="72"></A>
+<A NAME="73"></A>    <FONT ID="Public">public</FONT> BigInteger interpretOutputELabels(BigInteger[] eLabels) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="74"></A>    <FONT ID="If">if</FONT> (eLabels.length != outDegree)
+<A NAME="75"></A>        <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Length Error."</FONT>);
+<A NAME="76"></A>        
+<A NAME="77"></A>    BigInteger output = BigInteger.ZERO;
+<A NAME="78"></A>    <FONT ID="For">for</FONT> (<FONT ID="Int">int</FONT> i = <FONT ID="IntegerLiteral">0</FONT>; i &lt; <FONT ID="This">this</FONT>.outDegree; i++) {
+<A NAME="79"></A>        <FONT ID="If">if</FONT> (outputWires[i].value != Wire.UNKNOWN_SIG) {
+<A NAME="80"></A>        <FONT ID="If">if</FONT> (outputWires[i].value == <FONT ID="IntegerLiteral">1</FONT>)
+<A NAME="81"></A>            output = output.setBit(i);
+<A NAME="82"></A>        }
+<A NAME="83"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (eLabels[i].equals(outputWires[i].invd ? 
+<A NAME="84"></A>                       outputWires[i].lbl :
+<A NAME="85"></A>                       outputWires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)))) {
+<A NAME="86"></A>        output = output.setBit(i);
+<A NAME="87"></A>        }
+<A NAME="88"></A>        <FONT ID="Else">else</FONT> <FONT ID="If">if</FONT> (!eLabels[i].equals(outputWires[i].invd ? 
+<A NAME="89"></A>                    outputWires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)) :
+<A NAME="90"></A>                    outputWires[i].lbl)) 
+<A NAME="91"></A>        <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> Exception(<FONT ID="StringLiteral">"Bad Label encountered at ouputWire["</FONT> + i + <FONT ID="StringLiteral">"]:\n"</FONT> +
+<A NAME="92"></A>                    eLabels[i] + <FONT ID="StringLiteral">" is neither "</FONT> +
+<A NAME="93"></A>                    outputWires[i].lbl + <FONT ID="StringLiteral">" nor "</FONT> + 
+<A NAME="94"></A>                    outputWires[i].lbl.xor(Wire.R.shiftLeft(<FONT ID="IntegerLiteral">1</FONT>).setBit(<FONT ID="IntegerLiteral">0</FONT>)));
+<A NAME="95"></A>    }
+<A NAME="96"></A>
+<A NAME="97"></A>    <FONT ID="Return">return</FONT> output;
+<A NAME="98"></A>    }
+<A NAME="99"></A>
+<A NAME="100"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> update(<A HREF="../YaoGC/TransitiveObservable.java.html">TransitiveObservable</A> o, Object arg) {
+<A NAME="101"></A>    inputWireCount++;
+<A NAME="102"></A>    <FONT ID="If">if</FONT> (inputWireCount % inDegree == <FONT ID="IntegerLiteral">0</FONT>)
+<A NAME="103"></A>        execute();
+<A NAME="104"></A>    }
+<A NAME="105"></A>
+<A NAME="106"></A>    <FONT ID="Abstract">abstract</FONT> <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> compute();
+<A NAME="107"></A>    <FONT ID="Abstract">abstract</FONT> <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> execute();
+<A NAME="108"></A>}
+<A NAME="109"></A></pre>
+</BODY>
+</HTML>

@@ -1,0 +1,150 @@
+h1 { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue }
+h2 { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue }
+h3 { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue; background: #DDEEF0 }
+h4 { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue; top-padding: .2em }
+h5 { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue; top-padding: .2em }
+
+title { font-family: "Trebuchet MS", helvetica, sans-serif; color: darkblue }
+A:link {    color: blue }
+A:visited { color: darkblue }
+A:active {  color: green }
+A:hover {   color: red }
+
+body {
+  background: url("http://www.mightbeevil.org/fingerprints-didbygraham-edit.jpg") 50% 50%
+  repeat;
+}
+
+div {
+   background-color: #ffffff;
+   margin-left: 5%; margin-right: 5%; margin-top: 5%; margin-bottom: 5%;
+}
+
+body {
+   font-family: calibri,verdana,tahoma;
+   font-size: 12pt;
+   margin-left: 8%; margin-right: 8%; margin-top: 2%; margin-bottom: 2% 
+}
+
+h4 { margin-left: 0%; margin-right: 0% }
+h3 { margin-left: 0%; margin-right: 0% }
+h2 { margin-left: 0%; margin-right: 0% }
+h1 { margin-left: 0%; margin-right: 0% }
+
+p.narrow {
+  margin-left: 10%;
+  margin-right: 40%;
+}
+
+p.text {
+}
+
+p.text1 {
+   font-family: verdana,tahoma;
+   font-size: 9pt;
+}
+
+table.texttable {
+   font-size: 100%;
+}
+
+table.sidemap th, table.sidemap td {
+   font-size: 75%;
+}
+
+table.footer th, table.footer td {
+  font-family: verdana, tahoma;
+  font-size: 9pt;
+}
+
+
+div.footer {
+  font-family: verdana, tahoma;
+  font-size: 8pt;
+}
+
+div#narrow {
+  width: 680px;
+  margin: 0 auto;
+}
+
+div#narrowish {
+  width: 625px;
+  margin: 0 auto;
+}
+
+div#wide {
+  width: 850px;
+  margin: 0 auto;
+}
+
+div.quote {
+   text-align: right;
+   font-size: 80%;
+   margin-left: 150px;   
+   padding-bottom: 10px;
+}
+
+
+div.indented {
+     padding-left: 50px;
+}
+
+div.hanging {
+     padding-left: 25px;
+     text-indent: -25px;
+}
+
+div.hangingmore {
+     padding-left: 40px;
+     text-indent: -40px;
+    }
+
+div.offset {
+     padding-left: 25px;
+}
+
+div.border {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #ffffaa;
+      float: right;
+      width: 35%;
+}
+
+div.wideborder {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #ffffaa;
+      width: 85%;
+}
+
+div.greenborder {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #aaffaa;
+      float: right;
+      width: 55%;
+    }
+
+    div.answer {
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+
+    div.source {
+      text-align: right;
+      padding-right: 3px;
+      padding-top: 3px;
+      padding-bottom: 0px;
+    }
+
+
+
+
+

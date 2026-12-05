@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Test.TestSetIntersectionClient (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">TestSetIntersectionClient.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="SingleLineComment">// Copyright (C) 2010 by Yan Huang &lt;yhuang@virginia.edu&gt;
+<A NAME="2"></A></FONT>
+<A NAME="3"></A><FONT ID="Package">package</FONT> Test;
+<A NAME="4"></A>
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="6"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="7"></A>
+<A NAME="8"></A><FONT ID="Import">import</FONT> jargs.gnu.CmdLineParser;
+<A NAME="9"></A>
+<A NAME="10"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="11"></A><FONT ID="Import">import</FONT> Program.*;
+<A NAME="12"></A>
+<A NAME="13"></A><FONT ID="Class">class</FONT> TestSetIntersectionClient {
+<A NAME="14"></A>    <FONT ID="Static">static</FONT> <FONT ID="Int">int</FONT> n, l, nComm;
+<A NAME="15"></A>
+<A NAME="16"></A>    <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printUsage() {
+<A NAME="19"></A>    System.out.println(<FONT ID="StringLiteral">"Usage: java TestSetIntersectionClient [{-s, --server} servername] [{-r, --iteration} r]"</FONT>);
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> process_cmdline_args(String[] args) {
+<A NAME="23"></A>    CmdLineParser parser = <FONT ID="New">new</FONT> CmdLineParser();
+<A NAME="24"></A>    CmdLineParser.Option optionServerIPname = parser.addStringOption(<FONT ID="CharacerLiteral">'s'</FONT>, <FONT ID="StringLiteral">"server"</FONT>);
+<A NAME="25"></A>    CmdLineParser.Option optionIterCount = parser.addIntegerOption(<FONT ID="CharacerLiteral">'r'</FONT>, <FONT ID="StringLiteral">"iteration"</FONT>);
+<A NAME="26"></A>
+<A NAME="27"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="28"></A>        parser.parse(args);
+<A NAME="29"></A>    }
+<A NAME="30"></A>    <FONT ID="Catch">catch</FONT> (CmdLineParser.OptionException e) {
+<A NAME="31"></A>        System.err.println(e.getMessage());
+<A NAME="32"></A>        printUsage();
+<A NAME="33"></A>        System.exit(<FONT ID="IntegerLiteral">2</FONT>);
+<A NAME="34"></A>    }
+<A NAME="35"></A>
+<A NAME="36"></A>    ProgClient.serverIPname = (String) parser.getOptionValue(optionServerIPname, <FONT ID="New">new</FONT> String(<FONT ID="StringLiteral">"localhost"</FONT>));
+<A NAME="37"></A>    Program.iterCount = ((Integer) parser.getOptionValue(optionIterCount, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">1</FONT>))).intValue();
+<A NAME="38"></A>    }
+<A NAME="39"></A>
+<A NAME="40"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> main(String[] args) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="41"></A>    StopWatch.pointTimeStamp(<FONT ID="StringLiteral">"Starting program"</FONT>);
+<A NAME="42"></A>    process_cmdline_args(args);
+<A NAME="43"></A>
+<A NAME="44"></A>    SetIntersectionClient siclient = <FONT ID="New">new</FONT> SetIntersectionClient();
+<A NAME="45"></A>    siclient.run();
+<A NAME="46"></A>    }
+<A NAME="47"></A>}</pre>
+</BODY>
+</HTML>

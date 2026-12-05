@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>YaoGC.TransitiveObservable (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">TransitiveObservable.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="MultiLineComment">/*
+<A NAME="2"></A> *  Licensed to the Apache Software Foundation (ASF) under one or more
+<A NAME="3"></A> *  contributor license agreements.  See the NOTICE file distributed with
+<A NAME="4"></A> *  this work for additional information regarding copyright ownership.
+<A NAME="5"></A> *  The ASF licenses this file to You under the Apache License, Version 2.0
+<A NAME="6"></A> *  (the "License"); you may not use this file except in compliance with
+<A NAME="7"></A> *  the License.  You may obtain a copy of the License at
+<A NAME="8"></A> *
+<A NAME="9"></A> *     http://www.apache.org/licenses/LICENSE-2.0
+<A NAME="10"></A> *
+<A NAME="11"></A> *  Unless required by applicable law or agreed to in writing, software
+<A NAME="12"></A> *  distributed under the License is distributed on an "AS IS" BASIS,
+<A NAME="13"></A> *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+<A NAME="14"></A> *  See the License for the specific language governing permissions and
+<A NAME="15"></A> *  limitations under the License.
+<A NAME="16"></A> */</FONT>
+<A NAME="17"></A>   
+<A NAME="18"></A><FONT ID="Package">package</FONT> YaoGC;
+<A NAME="19"></A>
+<A NAME="20"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="21"></A>   
+<A NAME="22"></A><FONT ID="FormalComment">/**
+<A NAME="23"></A> * Observable is used to notify a group of Observer objects when a change
+<A NAME="24"></A> * occurs. On creation, the set of observers is empty. After a change occurred,
+<A NAME="25"></A> * the application can call the {@link #notifyObservers()} method. This will
+<A NAME="26"></A> * cause the invocation of the {@code update()} method of all registered
+<A NAME="27"></A> * Observers. The order of invocation is not specified. This implementation will
+<A NAME="28"></A> * call the Observers in the order they registered. Subclasses are completely
+<A NAME="29"></A> * free in what order they call the update methods.
+<A NAME="30"></A> *
+<A NAME="31"></A> * @see Observer
+<A NAME="32"></A> */</FONT>
+<A NAME="33"></A><FONT ID="Public">public</FONT> <FONT ID="Class">class</FONT> TransitiveObservable {
+<A NAME="34"></A>   
+<A NAME="35"></A>    List&lt;<A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A>&gt; observers = <FONT ID="New">new</FONT> ArrayList&lt;<A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A>&gt;();
+<A NAME="36"></A>   
+<A NAME="37"></A>    <FONT ID="Boolean">boolean</FONT> changed = <FONT ID="False">false</FONT>;
+<A NAME="38"></A>   
+<A NAME="39"></A>    List&lt;Socket&gt; exports = <FONT ID="New">new</FONT> ArrayList&lt;Socket&gt;();
+<A NAME="40"></A>    <FONT ID="Static">static</FONT> <FONT ID="Class">class</FONT> Socket {
+<A NAME="41"></A>    <A HREF="../YaoGC/Wire.java.html">Wire</A>[] wires;
+<A NAME="42"></A>    <FONT ID="Int">int</FONT>    idx;
+<A NAME="43"></A>
+<A NAME="44"></A>    <FONT ID="Public">public</FONT> Socket(<A HREF="../YaoGC/Wire.java.html">Wire</A>[] ws, <FONT ID="Int">int</FONT> i) {
+<A NAME="45"></A>        wires = ws;
+<A NAME="46"></A>        idx = i;
+<A NAME="47"></A>    }
+<A NAME="48"></A>
+<A NAME="49"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> updateSocket(<A HREF="../YaoGC/Wire.java.html">Wire</A> w) {
+<A NAME="50"></A>        wires[idx] = w;
+<A NAME="51"></A>    }
+<A NAME="52"></A>
+<A NAME="53"></A>    <FONT ID="Public">public</FONT> <FONT ID="Boolean">boolean</FONT> equals(Socket sock) {
+<A NAME="54"></A>        <FONT ID="If">if</FONT> (<FONT ID="This">this</FONT> == sock)
+<A NAME="55"></A>        <FONT ID="Return">return</FONT> <FONT ID="True">true</FONT>;
+<A NAME="56"></A>        
+<A NAME="57"></A>        <FONT ID="If">if</FONT> (sock != <FONT ID="Null">null</FONT>) {
+<A NAME="58"></A>        <FONT ID="Return">return</FONT> (wires == sock.wires) &amp;&amp; (idx == sock.idx);
+<A NAME="59"></A>        }
+<A NAME="60"></A>
+<A NAME="61"></A>        <FONT ID="Return">return</FONT> <FONT ID="False">false</FONT>;
+<A NAME="62"></A>    }
+<A NAME="63"></A>    }
+<A NAME="64"></A>
+<A NAME="65"></A>    <FONT ID="FormalComment">/**
+<A NAME="66"></A>     * Constructs a new {@code Observable} object.
+<A NAME="67"></A>     */</FONT>
+<A NAME="68"></A>    <FONT ID="Public">public</FONT> TransitiveObservable() {
+<A NAME="69"></A>    <FONT ID="Super">super</FONT>();
+<A NAME="70"></A>    }
+<A NAME="71"></A>   
+<A NAME="72"></A>    <FONT ID="FormalComment">/**
+<A NAME="73"></A>     * Adds the specified observer to the list of observers. If it is already
+<A NAME="74"></A>     * registered, it is not added a second time.
+<A NAME="75"></A>     * 
+<A NAME="76"></A>     * @param observer
+<A NAME="77"></A>     *            the Observer to add.
+<A NAME="78"></A>     */</FONT>
+<A NAME="79"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> addObserver(<A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A> observer, Socket sock) {
+<A NAME="80"></A>    <FONT ID="If">if</FONT> (observer == <FONT ID="Null">null</FONT>) {
+<A NAME="81"></A>        <FONT ID="Throw">throw</FONT> <FONT ID="New">new</FONT> NullPointerException();
+<A NAME="82"></A>    }
+<A NAME="83"></A>    <FONT ID="Synchronized">synchronized</FONT> (<FONT ID="This">this</FONT>) {
+<A NAME="84"></A>        <FONT ID="SingleLineComment">// if (!observers.contains(observer))
+<A NAME="85"></A></FONT>        observers.add(observer);
+<A NAME="86"></A>        exports.add(sock);
+<A NAME="87"></A>    }
+<A NAME="88"></A>    }
+<A NAME="89"></A>   
+<A NAME="90"></A>    <FONT ID="FormalComment">/**
+<A NAME="91"></A>     * Clears the changed flag for this {@code Observable}. After calling
+<A NAME="92"></A>     * {@code clearChanged()}, {@code hasChanged()} will return {@code false}.
+<A NAME="93"></A>     */</FONT>
+<A NAME="94"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> clearChanged() {
+<A NAME="95"></A>    changed = <FONT ID="False">false</FONT>;
+<A NAME="96"></A>    }
+<A NAME="97"></A>   
+<A NAME="98"></A>    <FONT ID="FormalComment">/**
+<A NAME="99"></A>     * Returns the number of observers registered to this {@code Observable}.
+<A NAME="100"></A>     * 
+<A NAME="101"></A>     * @return the number of observers.
+<A NAME="102"></A>     */</FONT>
+<A NAME="103"></A>    <FONT ID="Public">public</FONT> <FONT ID="Int">int</FONT> countObservers() {
+<A NAME="104"></A>    <FONT ID="Return">return</FONT> observers.size();
+<A NAME="105"></A>    }
+<A NAME="106"></A>   
+<A NAME="107"></A>    <FONT ID="FormalComment">/**
+<A NAME="108"></A>     * Removes the specified observer from the list of observers. Passing null
+<A NAME="109"></A>     * won't do anything.
+<A NAME="110"></A>     * 
+<A NAME="111"></A>     * @param observer
+<A NAME="112"></A>     *            the observer to remove.
+<A NAME="113"></A>     */</FONT>
+<A NAME="114"></A>    <FONT ID="Public">public</FONT> <FONT ID="Synchronized">synchronized</FONT> <FONT ID="Void">void</FONT> deleteObserver(<A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A> observer, Socket sock) {
+<A NAME="115"></A>    observers.remove(observer);
+<A NAME="116"></A>    exports.remove(sock);
+<A NAME="117"></A>    }
+<A NAME="118"></A>   
+<A NAME="119"></A>    <FONT ID="FormalComment">/**
+<A NAME="120"></A>     * Removes all observers from the list of observers.
+<A NAME="121"></A>     */</FONT>
+<A NAME="122"></A>    <FONT ID="Public">public</FONT> <FONT ID="Synchronized">synchronized</FONT> <FONT ID="Void">void</FONT> deleteObservers() {
+<A NAME="123"></A>    observers.clear();
+<A NAME="124"></A>    exports.clear();
+<A NAME="125"></A>    }
+<A NAME="126"></A>   
+<A NAME="127"></A>    <FONT ID="FormalComment">/**
+<A NAME="128"></A>     * Returns the changed flag for this {@code Observable}.
+<A NAME="129"></A>     * 
+<A NAME="130"></A>     * @return {@code true} when the changed flag for this {@code Observable} is
+<A NAME="131"></A>     *         set, {@code false} otherwise.
+<A NAME="132"></A>     */</FONT>
+<A NAME="133"></A>    <FONT ID="Public">public</FONT> <FONT ID="Boolean">boolean</FONT> hasChanged() {
+<A NAME="134"></A>    <FONT ID="Return">return</FONT> changed;
+<A NAME="135"></A>    }
+<A NAME="136"></A>   
+<A NAME="137"></A>    <FONT ID="FormalComment">/**
+<A NAME="138"></A>     * If {@code hasChanged()} returns {@code true}, calls the {@code update()}
+<A NAME="139"></A>     * method for every observer in the list of observers using null as the
+<A NAME="140"></A>     * argument. Afterwards, calls {@code clearChanged()}.
+<A NAME="141"></A>     * &lt;p&gt;
+<A NAME="142"></A>     * Equivalent to calling {@code notifyObservers(null)}.
+<A NAME="143"></A>     */</FONT>
+<A NAME="144"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> notifyObservers() {
+<A NAME="145"></A>    notifyObservers(<FONT ID="Null">null</FONT>);
+<A NAME="146"></A>    }
+<A NAME="147"></A>   
+<A NAME="148"></A>    <FONT ID="FormalComment">/**
+<A NAME="149"></A>     * If {@code hasChanged()} returns {@code true}, calls the {@code update()}
+<A NAME="150"></A>     * method for every Observer in the list of observers using the specified
+<A NAME="151"></A>     * argument. Afterwards calls {@code clearChanged()}.
+<A NAME="152"></A>     * 
+<A NAME="153"></A>     * @param data
+<A NAME="154"></A>     *            the argument passed to {@code update()}.
+<A NAME="155"></A>     */</FONT>
+<A NAME="156"></A>    @SuppressWarnings(<FONT ID="StringLiteral">"unchecked"</FONT>)
+<A NAME="157"></A>    <FONT ID="Public">public</FONT> <FONT ID="Void">void</FONT> notifyObservers(Object data) {
+<A NAME="158"></A>    <FONT ID="Int">int</FONT> size = <FONT ID="IntegerLiteral">0</FONT>;
+<A NAME="159"></A>    <A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A>[] arrays = <FONT ID="Null">null</FONT>;
+<A NAME="160"></A>    <FONT ID="Synchronized">synchronized</FONT> (<FONT ID="This">this</FONT>) {
+<A NAME="161"></A>        <FONT ID="If">if</FONT> (hasChanged()) {
+<A NAME="162"></A>        clearChanged();
+<A NAME="163"></A>        size = observers.size();
+<A NAME="164"></A>        arrays = <FONT ID="New">new</FONT> <A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A>[size];
+<A NAME="165"></A>        observers.toArray(arrays);
+<A NAME="166"></A>        }
+<A NAME="167"></A>    }
+<A NAME="168"></A>    <FONT ID="If">if</FONT> (arrays != <FONT ID="Null">null</FONT>) {
+<A NAME="169"></A>        <FONT ID="For">for</FONT> (<A HREF="../YaoGC/TransitiveObserver.java.html">TransitiveObserver</A> observer : arrays) {
+<A NAME="170"></A>        observer.update(<FONT ID="This">this</FONT>, data);
+<A NAME="171"></A>        }
+<A NAME="172"></A>    }
+<A NAME="173"></A>    }
+<A NAME="174"></A>   
+<A NAME="175"></A>    <FONT ID="FormalComment">/**
+<A NAME="176"></A>     * Sets the changed flag for this {@code Observable}. After calling
+<A NAME="177"></A>     * {@code setChanged()}, {@code hasChanged()} will return {@code true}.
+<A NAME="178"></A>     */</FONT>
+<A NAME="179"></A>    <FONT ID="Protected">protected</FONT> <FONT ID="Void">void</FONT> setChanged() {
+<A NAME="180"></A>    changed = <FONT ID="True">true</FONT>;
+<A NAME="181"></A>    }
+<A NAME="182"></A>}</pre>
+</BODY>
+</HTML>

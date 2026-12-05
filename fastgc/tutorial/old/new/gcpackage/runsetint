@@ -1,0 +1,11 @@
+#!/bin/bash
+
+####################
+# Set-Intersection #
+####################
+
+java -ea -cp dist/MultiTM.jar:extlibs/jargs.jar:extlibs/commons-io-1.4.jar Test.TestMultiTMServer >results/siserverout &
+
+sleep 0.8
+
+java -ea -cp dist/MultiTM.jar:extlibs/commons-io-1.4.jar:extlibs/jargs.jar Test.TestMultiTMClient --server localhost -r 2 >results/siclientout & 

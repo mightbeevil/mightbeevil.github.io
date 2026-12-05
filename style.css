@@ -1,0 +1,260 @@
+h1 { font-family: "Cabin Sketch", "Trebuchet MS", helvetica, sans-serif; font-size: 48pt; margin-bottom: 0pt; text-align: center; color: black; }
+h2 { font-family: "Cabin Sketch", "Trebuchet MS", helvetica, sans-serif; color: darkblue; font-size: 24pt; margin-top: 12pt; margin-bottom: 0pt; text-align: center}
+h3 { font-family: 'Open Sans', Calibri, "Trebuchet MS", helvetica, sans-serif; color: darkblue; background: #DDEEF0 }
+h4 { font-family:  'Open Sans', Calibri, "Trebuchet MS", helvetica, sans-serif; color: darkblue; top-padding: .2em }
+h5 { font-family:  'Open Sans', Calibri, "Trebuchet MS", helvetica, sans-serif; color: darkblue; top-padding: .2em }
+
+title { font-family: "Cabin Sketch", "Trebuchet MS", helvetica, sans-serif; color: darkblue }
+A:link {    color: blue }
+A:visited { color: darkblue }
+A:active {  color: green }
+A:hover {   color: red }
+
+body {
+  background: url("//www.mightbeevil.org/fingerprints-didbygraham-edit.jpg") 50% 50%
+  repeat;
+}
+
+div {
+   background-color: #ffffff;
+   margin-left: 5%; margin-right: 5%; margin-top: 5%; margin-bottom: 5%;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+   font-size: 14pt;
+   margin-left: 8%; margin-right: 8%; margin-top: 2%; margin-bottom: 2% 
+}
+
+h4 { margin-left: 0%; margin-right: 0% }
+h3 { margin-left: 0%; margin-right: 0% }
+h2 { margin-left: 0%; margin-right: 0% }
+h1 { margin-left: 0%; margin-right: 0% }
+
+p.narrow {
+  margin-left: 10%;
+  margin-right: 40%;
+}
+
+p.text {
+}
+
+p.text1 {
+   font-family: verdana,tahoma;
+   font-size: 9pt;
+}
+
+table.texttable {
+   font-size: 100%;
+}
+
+table.sidemap th, table.sidemap td {
+   font-size: 75%;
+}
+
+table.footer th, table.footer td {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11pt;
+}
+
+
+div.footer {
+  font-family: verdana, tahoma;
+  font-size: 8pt;
+}
+
+div#container {
+  margin: 10px 10px 10px 10px;
+}
+
+div#narrow {
+  width: 750px;
+  margin: 0 auto;
+}
+
+div#narrowish {
+  width: 625px;
+  margin: 0 auto;
+}
+
+div#wide {
+  width: 850px;
+  margin: 0 auto;
+}
+
+div.quote {
+   text-align: right;
+   font-size: 80%;
+   margin-left: 150px;   
+   padding-bottom: 10px;
+}
+
+
+div.indented {
+     padding-left: 50px;
+}
+
+div.hanging {
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+     padding-left: 25px;
+     text-indent: -25px;
+}
+
+div.hangingmore {
+     padding-left: 40px;
+     text-indent: -40px;
+    }
+
+div.offset {
+     padding-left: 25px;
+}
+
+div.border {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #ffffaa;
+      float: right;
+      width: 35%;
+}
+
+div.wideborder {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #ffffaa;
+      width: 85%;
+}
+
+div.greenborder {
+      font-size: 80%;
+      border: 2px solid;
+      padding: 8px;
+      background: #aaffaa;
+      float: right;
+      width: 55%;
+    }
+
+div.yellowborder {
+      font-size: 90%;
+      border: 2px solid;
+      padding: 8px;
+      background: #ffffaa;
+      float: center;
+      width: 80%;
+    }
+
+    div.answer {
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+
+    div.source {
+      text-align: right;
+      padding-right: 3px;
+      padding-top: 3px;
+      padding-bottom: 0px;
+    }
+
+
+/* http://stopdesign.com/eg/buttons/3.0/code.html */
+   /* Start custom button CSS here
+    ---------------------------------------- */
+    .btn {
+      display:inline-block;
+      background:none;
+      margin:0;
+      padding:3px 0;
+      border-width:0;
+      overflow:visible;
+      font:100%/1.2 Calibri, "Trebuchet MS",Sans-serif;
+      text-decoration:none;
+      color:#333;
+      }
+    * html button.btn {
+      padding-bottom:1px;
+      }
+    /* Immediately below is a temporary hack to serve the 
+       following margin values only to Gecko browsers
+       Gecko browsers add an extra 3px of left/right 
+       padding to button elements which can't be overriden.
+       Thus, we use -3px of left/right margin to overcome this. */
+    html:not([lang*=""]) button.btn {
+      margin:0 -3px;
+      }
+    .btn span {
+      background:#ddd url(bg-button.gif) repeat-x 0 0;
+      margin:0;
+      padding:3px 0;
+      border-left:1px solid #bbb;
+      border-right:1px solid #aaa;
+      }
+    * html .btn span {
+      padding-top:0;
+      }
+    .btn span span {
+      position:relative;
+      padding:3px .4em;
+      border-width:0;
+      border-top:1px solid #bbb;
+      border-bottom:1px solid #aaa;
+      }
+    
+    /* pill classes only needed if using pill style buttons ( LEFT |
+    CENTER | RIGHT ) */
+    button.pill-l span {
+      border-right-width:0;
+      }
+    button.pill-l span span {
+      border-right:1px solid #bbb;
+      }
+    button.pill-c span {
+      border-right-style:none;
+      border-left-color:#fff;
+      }
+    button.pill-c span span {
+      border-right:1px solid #bbb;
+      }
+    button.pill-r span {
+      border-left-color:#fff;
+      }
+    
+    /* only needed if implementing separate hover/focus/active state for
+    buttons */
+    .btn:hover span, .btn:hover span span, .btn:focus span, .btn:focus
+    span span {
+      cursor:pointer; /* important for any clickable/pressable element
+    */
+      border-color:#9cf !important;
+      color:#000;
+      }
+    .btn:active span {
+      background-position:0 -400px;
+      outline:none;
+      }
+    .btn:focus, .btn:active {
+      outline:none; /* doesn't seem to be respected for <button>, only
+    <a> */
+      }
+ 
+    /* use if one button should be the 'primary' button */
+    .primary {
+      font-weight:bold;
+      color:#000;
+      }
+
+span.code {
+  font-family: "Courier New";
+  font-size: 12pt;
+}
+
+div.codeexample {
+  font-family: "Courier New";
+  font-size: 12pt;
+  margin-left: 50px;
+  margin-right: 50px;
+} 

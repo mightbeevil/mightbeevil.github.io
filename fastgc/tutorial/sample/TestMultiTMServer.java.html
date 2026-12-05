@@ -1,0 +1,145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<HTML>
+<HEAD>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../stylesheet.css" TITLE="Style">
+<META NAME="GENERATOR" CONTENT="Java2HTML Version 1.5">
+<TITLE>Test.TestMultiTMServer (Java2HTML)</TITLE>
+</HEAD>
+<BODY><TABLE id="Header" border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2" width="33%">&nbsp;</td>
+<td align="center" colspan="2" width="33%">
+<font size="4">TestMultiTMServer.java</font>
+</td>
+<td align="right" colspan="2" width="33%">&nbsp;</td>
+</tr>
+</TABLE>
+<pre ID="Classes">
+<A NAME="1"></A><FONT ID="Package">package</FONT> Test;
+<A NAME="2"></A>
+<A NAME="3"></A><FONT ID="Import">import</FONT> java.util.*;
+<A NAME="4"></A><FONT ID="Import">import</FONT> java.math.*;
+<A NAME="5"></A><FONT ID="Import">import</FONT> java.io.*;
+<A NAME="6"></A>
+<A NAME="7"></A><FONT ID="Import">import</FONT> jargs.gnu.CmdLineParser;
+<A NAME="8"></A>
+<A NAME="9"></A><FONT ID="Import">import</FONT> <A HREF="../YaoGC/Wire.java.html">YaoGC.Wire</A>;
+<A NAME="10"></A><FONT ID="Import">import</FONT> Utils.*;
+<A NAME="11"></A><FONT ID="Import">import</FONT> Program.*;
+<A NAME="12"></A>
+<A NAME="13"></A><FONT ID="Class">class</FONT> TestMultiTMServer {
+<A NAME="14"></A>    <FONT ID="Static">static</FONT> BigInteger x, y;
+<A NAME="15"></A>    <FONT ID="Static">static</FONT> Boolean u;
+<A NAME="16"></A>    <FONT ID="Static">static</FONT> Random rnd = <FONT ID="New">new</FONT> Random();
+<A NAME="17"></A>
+<A NAME="18"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> printUsage() {
+<A NAME="19"></A>    System.out.println(<FONT ID="StringLiteral">"Usage: java TestMultiTMServer [{-L, --bit-length} L] [{-n} n] [{-j, --joint-size} j] [{-w, --wire-bitlength} w] [{-u, --use-data-file}]"</FONT>);
+<A NAME="20"></A>    }
+<A NAME="21"></A>
+<A NAME="22"></A>    <FONT ID="Private">private</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> process_cmdline_args(String[] args) {
+<A NAME="23"></A>    CmdLineParser parser = <FONT ID="New">new</FONT> CmdLineParser();
+<A NAME="24"></A><FONT ID="SingleLineComment">//  CmdLineParser.Option optionL = parser.addIntegerOption('L', "bit-length");
+<A NAME="25"></A></FONT><FONT ID="SingleLineComment">//  CmdLineParser.Option optionN = parser.addIntegerOption('n', "set-size");
+<A NAME="26"></A></FONT><FONT ID="SingleLineComment">//  CmdLineParser.Option optionNComm = parser.addIntegerOption('j', "jont-size");
+<A NAME="27"></A></FONT>    CmdLineParser.Option optionWireBL = parser.addIntegerOption(<FONT ID="CharacerLiteral">'w'</FONT>, <FONT ID="StringLiteral">"wire-bitlength"</FONT>);
+<A NAME="28"></A><FONT ID="SingleLineComment">//  CmdLineParser.Option optionData = parser.addBooleanOption('u', "use-data-file");
+<A NAME="29"></A></FONT>
+<A NAME="30"></A>    <FONT ID="Try">try</FONT> {
+<A NAME="31"></A>        parser.parse(args);
+<A NAME="32"></A>    }
+<A NAME="33"></A>    <FONT ID="Catch">catch</FONT> (CmdLineParser.OptionException e) {
+<A NAME="34"></A>        System.err.println(e.getMessage());
+<A NAME="35"></A>        printUsage();
+<A NAME="36"></A>        System.exit(<FONT ID="IntegerLiteral">2</FONT>);
+<A NAME="37"></A>    }
+<A NAME="38"></A>
+<A NAME="39"></A><FONT ID="SingleLineComment">//  N = ((Integer) parser.getOptionValue(optionN, new Integer(4))).intValue();
+<A NAME="40"></A></FONT><FONT ID="SingleLineComment">//  L = ((Integer) parser.getOptionValue(optionL, new Integer(5))).intValue();
+<A NAME="41"></A></FONT><FONT ID="SingleLineComment">//  nComm = ((Integer) parser.getOptionValue(optionNComm, new Integer(2))).intValue();
+<A NAME="42"></A></FONT>    Wire.labelBitLength = ((Integer) parser.getOptionValue(optionWireBL, <FONT ID="New">new</FONT> Integer(<FONT ID="IntegerLiteral">80</FONT>))).intValue();
+<A NAME="43"></A><FONT ID="SingleLineComment">//  u = (Boolean) parser.getOptionValue(optionData, new Boolean(false));
+<A NAME="44"></A></FONT>    }
+<A NAME="45"></A>
+<A NAME="46"></A><FONT ID="MultiLineComment">/*   static boolean isDuplicated(BigInteger[] x, int k) {
+<A NAME="47"></A>    for (int i = 0; i &lt; k; i++)
+<A NAME="48"></A>        if (x[i].equals(x[k]))
+<A NAME="49"></A>        return true;
+<A NAME="50"></A>
+<A NAME="51"></A>    return false;
+<A NAME="52"></A>    }*/</FONT>
+<A NAME="53"></A>
+<A NAME="54"></A> <FONT ID="MultiLineComment">/*   static boolean isDuplicated(BigInteger[] x, int end, BigInteger v) {
+<A NAME="55"></A>    for (int i = 0; i &lt; end; i++)
+<A NAME="56"></A>        if (x[i] == v)
+<A NAME="57"></A>        return true;
+<A NAME="58"></A>
+<A NAME="59"></A>    return false;
+<A NAME="60"></A>    }*/</FONT>
+<A NAME="61"></A>
+<A NAME="62"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> generateData() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="63"></A>        x = <FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">2</FONT>, rnd);
+<A NAME="64"></A>        y = <FONT ID="New">new</FONT> BigInteger(<FONT ID="IntegerLiteral">2</FONT>, rnd);
+<A NAME="65"></A>        System.out.println(<FONT ID="StringLiteral">"Data:"</FONT>+x+<FONT ID="StringLiteral">" "</FONT>+y+<FONT ID="StringLiteral">" "</FONT>);
+<A NAME="66"></A>        System.out.println(<FONT ID="StringLiteral">"Product: "</FONT>);
+<A NAME="67"></A><FONT ID="SingleLineComment">//  for (int i = 0; i &lt; nComm; i++) {
+<A NAME="68"></A></FONT>        BigInteger val = x.multiply(y);
+<A NAME="69"></A><FONT ID="SingleLineComment">//      do {
+<A NAME="70"></A></FONT><FONT ID="SingleLineComment">//      val = new BigInteger(L, rnd);
+<A NAME="71"></A></FONT><FONT ID="SingleLineComment">//      } while (isDuplicated(x, N, val) || isDuplicated(y, N, val));
+<A NAME="72"></A></FONT>
+<A NAME="73"></A><FONT ID="SingleLineComment">//      x[i] = val;
+<A NAME="74"></A></FONT><FONT ID="SingleLineComment">//      y[i] = val;
+<A NAME="75"></A></FONT>        System.out.print(val + <FONT ID="StringLiteral">" "</FONT>);
+<A NAME="76"></A>
+<A NAME="77"></A>    <FONT ID="SingleLineComment">// //shuffling
+<A NAME="78"></A></FONT>    <FONT ID="SingleLineComment">// for (int i = 2; i &lt; N; i++) {
+<A NAME="79"></A></FONT>    <FONT ID="SingleLineComment">//     int k = rnd.nextInt(i-1);
+<A NAME="80"></A></FONT>    <FONT ID="SingleLineComment">//     BigInteger tmp = x[k]; x[k] = x[i]; x[i] = tmp;
+<A NAME="81"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="82"></A></FONT>    System.out.println();
+<A NAME="83"></A>    }
+<A NAME="84"></A>
+<A NAME="85"></A>    <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> readDataFile() <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="86"></A>    FileInputStream ifs = <FONT ID="New">new</FONT> FileInputStream(<FONT ID="StringLiteral">"data"</FONT>);
+<A NAME="87"></A>    Scanner s = <FONT ID="New">new</FONT> Scanner(ifs);
+<A NAME="88"></A><FONT ID="SingleLineComment">//  N = s.nextInt();
+<A NAME="89"></A></FONT><FONT ID="SingleLineComment">//  System.out.println(N);
+<A NAME="90"></A></FONT><FONT ID="SingleLineComment">//  for (int i = 0; i &lt; 1; i++) {
+<A NAME="91"></A></FONT>        x = s.nextBigInteger();
+<A NAME="92"></A>        y = s.nextBigInteger();
+<A NAME="93"></A>        System.out.print(x + <FONT ID="StringLiteral">", "</FONT>);
+<A NAME="94"></A>        System.out.println(y);
+<A NAME="95"></A><FONT ID="SingleLineComment">//  }
+<A NAME="96"></A></FONT>    }
+<A NAME="97"></A>
+<A NAME="98"></A>   <FONT ID="SingleLineComment">// static void localSorting() {
+<A NAME="99"></A></FONT>        <FONT ID="SingleLineComment">// Arrays.sort(x);
+<A NAME="100"></A></FONT>        <FONT ID="SingleLineComment">// Arrays.sort(y);
+<A NAME="101"></A></FONT>    <FONT ID="SingleLineComment">// for (int i = 0; i &lt; N/2; i++) {
+<A NAME="102"></A></FONT>        <FONT ID="SingleLineComment">// y[i] = y[i].xor(y[N-1-i]); 
+<A NAME="103"></A></FONT>        <FONT ID="SingleLineComment">// y[N-1-i] = y[i].xor(y[N-1-i]);
+<A NAME="104"></A></FONT>        <FONT ID="SingleLineComment">// y[i] = y[i].xor(y[N-1-i]);
+<A NAME="105"></A></FONT>    <FONT ID="SingleLineComment">// }
+<A NAME="106"></A></FONT>
+<A NAME="107"></A>    <FONT ID="SingleLineComment">// System.out.println(Arrays.toString(x));
+<A NAME="108"></A></FONT>    <FONT ID="SingleLineComment">// System.out.println(Arrays.toString(y));
+<A NAME="109"></A></FONT>
+<A NAME="110"></A>
+<A NAME="111"></A>    <FONT ID="Public">public</FONT> <FONT ID="Static">static</FONT> <FONT ID="Void">void</FONT> main(String[] args) <FONT ID="Throws">throws</FONT> Exception {
+<A NAME="112"></A>    StopWatch.pointTimeStamp(<FONT ID="StringLiteral">"Starting program"</FONT>);
+<A NAME="113"></A>    process_cmdline_args(args);
+<A NAME="114"></A>
+<A NAME="115"></A><FONT ID="SingleLineComment">//  if (u == false)
+<A NAME="116"></A></FONT>        generateData();
+<A NAME="117"></A><FONT ID="SingleLineComment">//  else 
+<A NAME="118"></A></FONT><FONT ID="SingleLineComment">//      readDataFile();
+<A NAME="119"></A></FONT>    
+<A NAME="120"></A>
+<A NAME="121"></A><FONT ID="SingleLineComment">//  localSorting();
+<A NAME="122"></A></FONT>
+<A NAME="123"></A>    MultiTMServer siserver = <FONT ID="New">new</FONT> MultiTMServer(x, y);
+<A NAME="124"></A>    siserver.run();
+<A NAME="125"></A>    }
+<A NAME="126"></A>}</pre>
+</BODY>
+</HTML>

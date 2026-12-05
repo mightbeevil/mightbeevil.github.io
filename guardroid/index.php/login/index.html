@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- insert CSS for Default Concrete Theme //-->
+<link rel="stylesheet" href="http://guardroid.tianhao.info/concrete/css/ccm.default.theme.css+ccm.base.css,qv==b609b1c1b05cd56761ee07e15a187d46.pagespeed.cc.bfGsO0q0Ku.css" type="text/css"/>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>GUARDroid -- A Smartphone Security Research Project by CS students of UVA :: Login</title>
+<meta name="description" content=""/>
+<meta name="generator" content="concrete5 - 5.4.1.1"/>
+<script type="text/javascript">var CCM_DISPATCHER_FILENAME='/index.php';var CCM_CID=5;var CCM_EDIT_MODE=false;var CCM_ARRANGE_MODE=false;var CCM_IMAGE_PATH="/concrete/images";var CCM_TOOLS_PATH="/index.php/tools/required";var CCM_REL="";</script>
+<link rel="shortcut icon" href="/files/4713/1127/8831/favico.png" type="image/x-icon"/>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3VJREFUeNpkU19oW1Uc/s65N7lNvE2bbPln1zbJsq4BQ5bVOYUJjlrccJU51oEvPgwVmTjMiz6MPYjI5h70qQ/TwqCCDkSwMnG4OjtoRUfItqhrSazNmrVLmyZNmv/3r+fWbiJ+cDiHe873+93vO9/hhoaGMD4+jtHRUZzyeFDMZJ49NjLySYPjrh86cMATCYUsbpcrdPLw4Ys9q6sTv8Tj8pkLF2C1WhEOh8GDoa2tbXMgl8OtTCY9wnHRfRx305xIdMo837L19elfF4vTS4uLNcFkMggwsVnXdVCjgLEw8NH6uuWVaPTT0NWrfn887nem0/au2VmPc2bGezKVeomPRk9fmprCQxBCQAlbOBwOLOXzKKVSr59IJoc1pxNaVxdUtqewQaNRmDIZ4T1ZPv/55cshg2xIMBpzgUAA99fW8M3k5GMDS0tn+1ZWdtaWl6HV66AWC6ggQFpY2CzkNptNPwjC3Fyh8Pv0jRuy1+UCr5pMArlyZeyY1fpM9/ODHcRuh0jwfzCVVBTxttcbU778IvZjqXxOD4XG+O1ul+fF2fTRHbeTovB4D1YnJvCQT/7lboK32RAZHArIt27jhT0DL5dN/BiPpkoaT3S0Kv1esWV+AN0nAhyBbqbQ3RbmOAVNroMuN0BVDk2LDqWdQytgUYisG9fIPux3Qr+ewYaYBffkNmagFaSmQN1jB52vQO3vAHenCH2HG3ykHbLYA7WdNZI08MSAplFlwM5qcdCM+90uQPOy7lUFpNCCGmZ7FQl6xIHWc3bomgh6T6WEHeGbktTEoq5u0zpRD+5CY+on0Jn8ZhGjg+5moZnIMgl1oGWFVSAQ5inqZa3GdTMJ68X8g/cT2VMBl2fgxP3y8fC13M7alml0y0B9y1DbvTQ+29j1bXZR+OO7+fhXb55+Glz/7t14LfbOXcHXM/n9rz937AsEnjJVq2Y0m1DCYYVlltBKhZBgUEvvjeQ+/jMVe+v8h5cc9s6cqqqgmqZhbySCM7EYgn7/B2+srBzZ8PnqNubFxWBw/De//w5zANeCwZl3E4n9Z2Ox6ePDw+jt7YWiKP+8hTpLnYFzLLLRhYW5hiwzVxVUS6W83Gw0jN8vlcuVo4VC9lVGNiBJ0iOZjyCxN0Gczupf3d1zyuCgcndtLZES25P8wYPaLJC0+3yAqv4noH8LMAAwZmwvGINENAAAAABJRU5ErkJggg==" type="image/x-icon"/>
+<script type="text/javascript" src="http://guardroid.tianhao.info/concrete/js/jquery.js,qv=b609b1c1b05cd56761ee07e15a187d46.pagespeed.jm.fJ_6UN6xpQ.js"></script>
+<script type="text/javascript" src="http://guardroid.tianhao.info/concrete/js/ccm.base.js,qv=b609b1c1b05cd56761ee07e15a187d46.pagespeed.jm.0716Y6kwWP.js"></script>
+</head>
+<body>
+<div id="ccm-logo"><img src="/concrete/images/logo_menu.png" width="49" height="49" alt="Concrete CMS"/></div>
+<div id="ccm-theme-wrapper">
+<div style="position: relative">
+<h1>Sign in to GUARDroid -- A Smartphone Security Research Project by CS students of UVA</h1>
+<div class="ccm-form">
+<form method="post" action="/index.php/login/do_login/">
+<div>
+<label for="uName">	Username	</label><br/>
+<input type="text" name="uName" id="uName" class="ccm-input-text">
+</div>
+<br>
+<div>
+<label for="uPassword">Password</label><br/>
+<input type="password" name="uPassword" id="uPassword" class="ccm-input-text">
+</div>
+<hr/>
+<input type="checkbox" class="ccm-input-checkbox" name="uMaintainLogin" id="uMaintainLogin" value="1"/> <label for="uMaintainLogin">Remember Me</label>
+<div class="ccm-button">
+<input type="submit" class="ccm-input-submit " id="submit" name="submit" value="Sign In &gt;"/>	</div>
+<input type="hidden" name="rcID" value=""/>
+</form>
+</div>
+<div class="ccm-form">
+<h2 style="margin-top:32px">Forgot Your Password?</h2>
+<p>If you've forgotten your password, enter your email address below. We will reset it to a new password, and send the new one to you.</p>
+</div>
+<div class="ccm-form">
+<a name="forgot_password"></a>
+<form method="post" action="/index.php/login/forgot_password/">
+<label for="uEmail">Email Address</label><br/>
+<input type="hidden" name="rcID" value=""/>
+<input type="text" name="uEmail" value="" class="ccm-input-text">
+<div class="ccm-button">
+<input type="submit" class="ccm-input-submit " id="submit" name="submit" value="Reset and Email Password &gt;"/>	</div>
+</form>
+</div>
+<script type="text/javascript">document.getElementById("uName").focus();</script>
+</div>
+</div>
+</body>
+</html>

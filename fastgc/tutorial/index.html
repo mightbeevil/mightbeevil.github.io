@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!--#include virtual="/preheader.html"-->
+<title>Might Be Evil - Secure Computation Framework - Tutorial - Overview</title>
+</head>
+
+<body>
+<div id="narrow" bgcolor="white">
+<div>
+<h1><font size="+4">
+Tutorial
+</font>
+</h1>
+<p>
+This tutorial explain how to create privacy-preserving applications
+using our secure computation framework.  For background on the
+framework, read this paper:
+<blockquote>
+Yan Huang, David Evans, Jonathan Katz, and Lior Malka.  <a
+href="http://www.cs.virginia.edu/evans/pubs/usenix2011/"><em>Faster
+Secure Two-Party Computation Using Garbled Circuits</em></a>, <a
+href="http://www.usenix.org/events/sec11/">20th USENIX Security
+Symposium</a>, San Francisco, CA.  8-12 August 2011.  [<a
+href="http://www.mightbeevil.com/usenix11.pdf">PDF</a>, 16 pages]
+</blockquote>
+
+</p>
+
+<h3>Expected Background</h3>
+<p>
+This tutorial assumes you have a high-level understanding of secure
+computation (if not, read <a
+href="http://www.cs.virginia.edu/evans/pubs/usenix2011/">the paper
+linked above</a>), and that you have already installed the <a  href="http://www.oracle.com/technetwork/java/javase/downloads/index.html">Java
+ JDK</a> and <A href="http://ant.apache.org/">Apache Ant</a> on your
+ computer and you are familiar with using Apache Ant to build and run programs.
+</p>
+
+<h3>Building a Privacy-Preserving Application</h3>
+<p>
+There are three main steps to building a privacy-preserving application,
+desiging binary circuits for the parts of the computation that must be
+performed securely, building programs that execute the circuit as part
+of a privacy-preserving application, and running the application.
+</p>
+
+<p>
+<b>Creating Circuits.</b>  First, you need to have the required binary circuits to compute your
+function. We have a library of existing circuits in package <tt>YaoGC</tt>, and they can be found under folder
+<tt>src/YaoGC</tt>.  If the required circuit is not here, you can create
+your own binary circuit following these instructions: <a
+href="composite.html">Creating a Composite Circuit</a>.</p>
+
+<p>
+<b>Generating Client and Server Programs.</b>  Then, you need the programs that execute and compute the circuit for
+both the circuit generator and the circuit evaluator.   We can view
+either as the client, and the other as the server.  They communicate
+through a common program.  They can be constructed by following
+these instructions: <a href="program.html">Making Client and Server Programs</a>.</p>
+<p>
+<b>Running the Application.</b>  To run the application, you need to
+  create client and server test programs. For testing, follow the
+  instructions on <a href="testcase.html">Making Test Cases</a>. After 
+  successful testing, you can create your own applications using the
+  programs you just defined in other ways.
+  </p>
+  
+<h4>Author</h4>
+<p>
+This tutorial was written by Jiamin Chen, with help from Yan Huang.
+</p>
+
+<!--#include virtual="/footer.html"-->
